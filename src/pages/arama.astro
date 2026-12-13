@@ -1,0 +1,731 @@
+---
+import PortalLayout from '../layouts/PortalLayout.astro';
+import { withBase } from '../utils/url';
+
+const pagefindScriptUrl = withBase('/pagefind/pagefind.js');
+const baseUrl = withBase('/');
+---
+
+<PortalLayout
+  title="Tam Metin Arama"
+  description="Hz. Ömer Akademik Portalı tam metin arama motoru: ansiklopedi maddeleri, 15 kaynak eser, sempozyum tebliğleri ve hadis külliyatı içinde fasetli arama."
+>
+  <header class="page-header">
+    <h1>Tam Metin Arama</h1>
+    <p class="page-lead">
+      Ansiklopedi maddeleri, kaynak kitaplar, sempozyum bildirileri ve hadis külliyatı içinde Türkçe tam metin arama ve faset filtreleme.
+    </p>
+  </header>
+
+  <form id="search-form" class="search-bar-box" role="search">
+    <label for="search-input" class="search-bar-label">
+      Aranacak kelime veya ifade (Kısayol: <kbd>/</kbd>)
+    </label>
+    <div class="search-bar-row">
+      <input
+        id="search-input"
+        name="q"
+        type="search"
+        class="search-input"
+        placeholder="Örn. Risâletü'l-Kazâ, Sevâd, Beytülmâl, şûra, Yermük..."
+        autocomplete="off"
+      />
+      <button type="submit" class="btn-primary search-submit-btn">Ara</button>
+      <button type="button" id="search-clear-btn" class="btn-secondary" hidden>
+        Temizle
+      </button>
+    </div>
+  </form>
+
+  <div id="pagefind-unavailable" class="dev-notice" hidden>
+    <h2>Arama indeksi henüz oluşturulmamış</h2>
+    <p>
+      Geliştirme sunucusunda (<code>astro dev</code>) tam metin arama indeksi yer almaz. Arama motorunu yerel olarak etkinleştirmek için üretim derlemesini çalıştırın:
+    </p>
+    <pre><code>npm run build && npm run preview</code></pre>
+  </div>
+
+  <div class="search-workspace" id="search-workspace">
+    <aside class="facets-rail" aria-label="Arama filtreleri">
+      <div class="facets-header">
+        <h2 class="facets-heading">Filtreler</h2>
+        <button type="button" id="facets-reset-btn" class="text-btn" hidden>
+          Tümünü temizle
+        </button>
+      </div>
+      <div id="facets-container" class="facets-container">
+        <p class="facets-loading">Filtre seçenekleri yükleniyor...</p>
+      </div>
+    </aside>
+
+    <section class="results-col" aria-label="Arama sonuçları">
+      <div id="search-status" class="search-status" role="status" aria-live="polite">
+        Arama dizini hazırlanıyor...
+      </div>
+
+      <div id="search-initial" class="search-empty-box" hidden>
+        <p>
+          Aramaya başlamak için yukarıdaki kutuya bir kavram, şahıs, yer veya kitap bölümü adı yazın ya da soldaki filtrelerden bir kaynak türü seçin.
+        </p>
+      </div>
+
+      <div id="search-zero" class="search-empty-box" hidden>
+        <p>
+          Girilen terim ve seçili filtrelerle eşleşen bir kayıt bulunamadı. Yazımı kontrol edebilir, daha genel bir kavram deneyebilir veya seçili filtreleri kaldırabilirsiniz.
+        </p>
+        <button type="button" id="zero-reset-btn" class="btn-secondary">
+          Aramayı ve filtreleri sıfırla
+        </button>
+      </div>
+
+      <ol id="search-results" class="editorial-list results-list"></ol>
+
+      <div id="search-more-wrap" class="search-more-wrap" hidden>
+        <button type="button" id="search-more-btn" class="btn-secondary">
+          Daha fazla sonuç yükle
+        </button>
+      </div>
+    </section>
+  </div>
+</PortalLayout>
+
+<script define:vars={{ pagefindScriptUrl, baseUrl }}>
+  (function () {
+    const FACET_ORDER = ['tur', 'eser', 'yazar', 'koleksiyon', 'rol'];
+    const FACET_LABELS = {
+      tur: 'Kaynak Türü',
+      eser: 'Eser',
+      yazar: 'Yazar',
+      koleksiyon: 'Hadis Koleksiyonu',
+      rol: 'Hadis Rolü',
+    };
+    const PAGE_SIZE = 20;
+
+    const form = document.getElementById('search-form');
+    const input = document.getElementById('search-input');
+    const clearBtn = document.getElementById('search-clear-btn');
+    const facetsResetBtn = document.getElementById('facets-reset-btn');
+    const zeroResetBtn = document.getElementById('zero-reset-btn');
+    const facetsContainer = document.getElementById('facets-container');
+    const statusEl = document.getElementById('search-status');
+    const initialEl = document.getElementById('search-initial');
+    const zeroEl = document.getElementById('search-zero');
+    const resultsEl = document.getElementById('search-results');
+    const moreWrapEl = document.getElementById('search-more-wrap');
+    const moreBtn = document.getElementById('search-more-btn');
+    const unavailableEl = document.getElementById('pagefind-unavailable');
+    const workspaceEl = document.getElementById('search-workspace');
+
+    let pagefind = null;
+    let availableFilters = {};
+    let selectedFilters = {};
+    let currentQuery = '';
+    let currentResultHandles = [];
+    let renderedCount = 0;
+    let searchSeq = 0;
+    let debounceTimer = null;
+
+    function readStateFromUrl() {
+      const params = new URLSearchParams(window.location.search);
+      currentQuery = params.get('q') || '';
+      if (input instanceof HTMLInputElement) {
+        input.value = currentQuery;
+      }
+
+      const nextFilters = {};
+      const allKeys = new Set([...FACET_ORDER, ...Object.keys(availableFilters)]);
+      for (const key of allKeys) {
+        const vals = params.getAll(key).filter(Boolean);
+        if (vals.length > 0) {
+          nextFilters[key] = vals;
+        }
+      }
+      selectedFilters = nextFilters;
+    }
+
+    function writeStateToUrl() {
+      const url = new URL(window.location.href);
+      url.search = '';
+      const trimmed = currentQuery.trim();
+      if (trimmed) {
+        url.searchParams.set('q', trimmed);
+      }
+      for (const [key, vals] of Object.entries(selectedFilters)) {
+        for (const val of vals) {
+          url.searchParams.append(key, val);
+        }
+      }
+      window.history.replaceState({}, '', url.toString());
+    }
+
+    function hasActiveFilters() {
+      return Object.values(selectedFilters).some((vals) => vals && vals.length > 0);
+    }
+
+    function updateControlVisibility() {
+      const hasQuery = currentQuery.trim().length > 0;
+      const hasFacets = hasActiveFilters();
+      if (clearBtn) clearBtn.hidden = !hasQuery && !hasFacets;
+      if (facetsResetBtn) facetsResetBtn.hidden = !hasFacets;
+    }
+
+    function buildPagefindFilterPayload() {
+      const payload = {};
+      for (const [key, vals] of Object.entries(selectedFilters)) {
+        if (!vals || vals.length === 0) continue;
+        payload[key] = vals.length === 1 ? vals[0] : { any: vals };
+      }
+      return payload;
+    }
+
+    function renderFacets(dynamicCounts) {
+      if (!facetsContainer) return;
+      facetsContainer.textContent = '';
+
+      const keys = Array.from(
+        new Set([...FACET_ORDER, ...Object.keys(availableFilters)])
+      ).filter((k) => availableFilters[k] && Object.keys(availableFilters[k]).length > 0);
+
+      if (keys.length === 0) {
+        const p = document.createElement('p');
+        p.className = 'facets-loading';
+        p.textContent = 'Bu dizinde tanımlı filtre bulunmuyor.';
+        facetsContainer.appendChild(p);
+        return;
+      }
+
+      for (const key of keys) {
+        const baseMap = availableFilters[key] || {};
+        const countMap = (dynamicCounts && dynamicCounts[key]) || baseMap;
+        const selectedSet = new Set(selectedFilters[key] || []);
+
+        const details = document.createElement('details');
+        details.className = 'facet-group';
+        if (key === 'tur' || selectedSet.size > 0 || keys.length <= 2) {
+          details.open = true;
+        }
+
+        const summary = document.createElement('summary');
+        summary.className = 'facet-summary';
+        const labelText = FACET_LABELS[key] || key;
+        summary.textContent =
+          selectedSet.size > 0 ? `${labelText} (${selectedSet.size} seçili)` : labelText;
+        details.appendChild(summary);
+
+        const fieldset = document.createElement('fieldset');
+        fieldset.className = 'facet-fieldset';
+        const legend = document.createElement('legend');
+        legend.className = 'sr-only';
+        legend.textContent = labelText;
+        fieldset.appendChild(legend);
+
+        const entries = Object.entries(baseMap).sort((a, b) => {
+          const countDiff = (countMap[b[0]] ?? b[1]) - (countMap[a[0]] ?? a[1]);
+          if (countDiff !== 0) return countDiff;
+          return a[0].localeCompare(b[0], 'tr-TR');
+        });
+
+        for (const [value, totalCount] of entries) {
+          const liveCount = countMap[value] ?? 0;
+          const row = document.createElement('label');
+          row.className = 'facet-option';
+
+          const checkbox = document.createElement('input');
+          checkbox.type = 'checkbox';
+          checkbox.checked = selectedSet.has(value);
+          checkbox.addEventListener('change', () => {
+            const next = new Set(selectedFilters[key] || []);
+            if (checkbox.checked) next.add(value);
+            else next.delete(value);
+
+            if (next.size > 0) selectedFilters[key] = Array.from(next);
+            else delete selectedFilters[key];
+
+            writeStateToUrl();
+            executeSearch();
+          });
+
+          const textSpan = document.createElement('span');
+          textSpan.className = 'facet-option-label';
+          textSpan.textContent = value;
+
+          const countSpan = document.createElement('span');
+          countSpan.className = 'facet-option-count';
+          countSpan.textContent = String(dynamicCounts ? liveCount : totalCount);
+
+          row.appendChild(checkbox);
+          row.appendChild(textSpan);
+          row.appendChild(countSpan);
+          fieldset.appendChild(row);
+        }
+
+        details.appendChild(fieldset);
+        facetsContainer.appendChild(details);
+      }
+    }
+
+    function uniqueValues(arr) {
+      if (!Array.isArray(arr)) return [];
+      return Array.from(new Set(arr.map((v) => String(v || '').trim()).filter(Boolean)));
+    }
+
+    function createResultElement(data) {
+      const li = document.createElement('li');
+      li.className = 'result-item';
+
+      const metaParts = [];
+      const turVals = uniqueValues(data.filters?.tur);
+      if (turVals.length > 0) metaParts.push(turVals.join(', '));
+
+      const koleksiyonVals = uniqueValues(data.filters?.koleksiyon);
+      if (koleksiyonVals.length > 0) {
+        metaParts.push(koleksiyonVals.join(', '));
+      } else if (data.meta?.kaynak) {
+        metaParts.push(String(data.meta.kaynak).trim());
+      } else {
+        const eserVals = uniqueValues(data.filters?.eser);
+        if (eserVals.length > 0) metaParts.push(eserVals.join(', '));
+      }
+
+      const rolVals = uniqueValues(data.filters?.rol);
+      if (rolVals.length > 0) metaParts.push(rolVals.join(', '));
+
+      const yazarText = data.meta?.yazar
+        ? String(data.meta.yazar).trim()
+        : uniqueValues(data.filters?.yazar).join(', ');
+      if (yazarText) metaParts.push(yazarText);
+
+      const dedupedMeta = Array.from(new Set(metaParts.filter(Boolean)));
+      if (dedupedMeta.length > 0) {
+        const metaP = document.createElement('p');
+        metaP.className = 'result-meta';
+        metaP.textContent = dedupedMeta.join(' · ');
+        li.appendChild(metaP);
+      }
+
+      const h3 = document.createElement('h3');
+      h3.className = 'result-title';
+      const link = document.createElement('a');
+      link.href = data.url;
+      link.textContent = data.meta?.title || data.url;
+      h3.appendChild(link);
+      li.appendChild(h3);
+
+      if (data.excerpt) {
+        const excerptP = document.createElement('p');
+        excerptP.className = 'result-excerpt';
+        excerptP.innerHTML = data.excerpt;
+        li.appendChild(excerptP);
+      }
+
+      if (Array.isArray(data.sub_results) && data.sub_results.length > 1) {
+        const subList = document.createElement('ul');
+        subList.className = 'sub-results-list';
+        const extras = data.sub_results.slice(0, 3);
+        for (const sub of extras) {
+          if (!sub.url || sub.url === data.url) continue;
+          const subLi = document.createElement('li');
+          const subA = document.createElement('a');
+          subA.href = sub.url;
+          subA.textContent = sub.title || 'Bölüm başlığı';
+          subLi.appendChild(subA);
+          subList.appendChild(subLi);
+        }
+        if (subList.children.length > 0) {
+          li.appendChild(subList);
+        }
+      }
+
+      return li;
+    }
+
+    async function appendNextPage(seq) {
+      if (!resultsEl) return;
+      const slice = currentResultHandles.slice(renderedCount, renderedCount + PAGE_SIZE);
+      if (slice.length === 0) return;
+
+      const loaded = await Promise.all(slice.map((handle) => handle.data()));
+      if (seq !== searchSeq) return;
+
+      for (const item of loaded) {
+        resultsEl.appendChild(createResultElement(item));
+      }
+      renderedCount += loaded.length;
+
+      if (moreWrapEl) {
+        moreWrapEl.hidden = renderedCount >= currentResultHandles.length;
+      }
+      if (moreBtn) {
+        const remaining = currentResultHandles.length - renderedCount;
+        moreBtn.textContent = `Sonraki ${Math.min(PAGE_SIZE, remaining)} sonucu yükle (kalan ${remaining})`;
+      }
+    }
+
+    async function executeSearch() {
+      if (!pagefind) return;
+      const seq = ++searchSeq;
+      updateControlVisibility();
+
+      const trimmed = currentQuery.trim();
+      const filterPayload = buildPagefindFilterPayload();
+      const hasFilters = Object.keys(filterPayload).length > 0;
+
+      if (!trimmed && !hasFilters) {
+        currentResultHandles = [];
+        renderedCount = 0;
+        if (resultsEl) resultsEl.textContent = '';
+        if (moreWrapEl) moreWrapEl.hidden = true;
+        if (zeroEl) zeroEl.hidden = true;
+        if (initialEl) initialEl.hidden = false;
+        if (statusEl) {
+          statusEl.textContent = 'Arama terimi girin veya filtre seçin.';
+        }
+        renderFacets(null);
+        return;
+      }
+
+      if (initialEl) initialEl.hidden = true;
+      if (zeroEl) zeroEl.hidden = true;
+      if (statusEl) statusEl.textContent = 'Aranıyor...';
+
+      const searchTerm = trimmed || null;
+      const response = await pagefind.search(searchTerm, {
+        filters: filterPayload,
+      });
+      if (seq !== searchSeq) return;
+
+      currentResultHandles = response.results || [];
+      renderedCount = 0;
+      if (resultsEl) resultsEl.textContent = '';
+
+      renderFacets(response.filters || null);
+
+      const total = currentResultHandles.length;
+      if (total === 0) {
+        if (moreWrapEl) moreWrapEl.hidden = true;
+        if (zeroEl) zeroEl.hidden = false;
+        if (statusEl) statusEl.textContent = 'Eşleşen sonuç bulunamadı.';
+        return;
+      }
+
+      if (statusEl) {
+        statusEl.textContent = `${total.toLocaleString('tr-TR')} sonuç bulundu.`;
+      }
+      await appendNextPage(seq);
+    }
+
+    function resetAll() {
+      currentQuery = '';
+      selectedFilters = {};
+      if (input instanceof HTMLInputElement) input.value = '';
+      writeStateToUrl();
+      executeSearch();
+    }
+
+    form?.addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (debounceTimer) clearTimeout(debounceTimer);
+      if (input instanceof HTMLInputElement) currentQuery = input.value;
+      writeStateToUrl();
+      executeSearch();
+    });
+
+    input?.addEventListener('input', () => {
+      if (!(input instanceof HTMLInputElement)) return;
+      currentQuery = input.value;
+      updateControlVisibility();
+      if (debounceTimer) clearTimeout(debounceTimer);
+      debounceTimer = setTimeout(() => {
+        writeStateToUrl();
+        executeSearch();
+      }, 200);
+    });
+
+    input?.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && input instanceof HTMLInputElement && input.value) {
+        e.preventDefault();
+        currentQuery = '';
+        input.value = '';
+        writeStateToUrl();
+        executeSearch();
+      }
+    });
+
+    clearBtn?.addEventListener('click', resetAll);
+    facetsResetBtn?.addEventListener('click', () => {
+      selectedFilters = {};
+      writeStateToUrl();
+      executeSearch();
+    });
+    zeroResetBtn?.addEventListener('click', resetAll);
+    moreBtn?.addEventListener('click', () => appendNextPage(searchSeq));
+
+    window.addEventListener('popstate', () => {
+      readStateFromUrl();
+      executeSearch();
+    });
+
+    async function init() {
+      try {
+        pagefind = await import(/* @vite-ignore */ pagefindScriptUrl);
+        if (typeof pagefind.options === 'function') {
+          await pagefind.options({ baseUrl });
+        }
+        if (typeof pagefind.init === 'function') {
+          await pagefind.init();
+        }
+        availableFilters = (await pagefind.filters()) || {};
+        readStateFromUrl();
+        await executeSearch();
+      } catch (err) {
+        if (unavailableEl) unavailableEl.hidden = false;
+        if (workspaceEl) workspaceEl.hidden = true;
+      }
+    }
+
+    init();
+  })();
+</script>
+
+<style>
+  .page-header {
+    padding-bottom: 1.35rem;
+    border-bottom: 1px solid var(--rule);
+    margin-bottom: 1.5rem;
+  }
+
+  .page-header h1 {
+    margin-bottom: 0.5rem;
+  }
+
+  .page-lead {
+    max-width: 68ch;
+    color: var(--text-secondary);
+    font-size: var(--text-body);
+    margin: 0;
+  }
+
+  .search-bar-box {
+    padding: 1.15rem;
+    border: 1px solid var(--rule);
+    background-color: var(--bg-surface);
+    margin-bottom: 1.75rem;
+  }
+
+  .search-bar-label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+  }
+
+  .search-bar-label kbd {
+    display: inline-block;
+    padding: 0.05rem 0.35rem;
+    border: 1px solid var(--rule-strong);
+    border-radius: 2px;
+    background-color: var(--bg-page);
+    font-family: var(--font-sans);
+    font-size: 0.9em;
+  }
+
+  .search-bar-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    align-items: stretch;
+  }
+
+  .search-input {
+    flex: 1 1 16rem;
+    min-width: 0;
+    min-height: 2.75rem;
+    padding: 0.5rem 0.85rem;
+    border: 1px solid var(--rule-strong);
+    border-radius: var(--radius-control);
+    background-color: var(--bg-page);
+    color: var(--text-primary);
+  }
+
+  .search-submit-btn {
+    min-height: 2.75rem;
+    padding-inline: 1.4rem;
+    font-weight: 600;
+  }
+
+  .dev-notice {
+    border: 1px solid var(--rule-strong);
+    background-color: var(--bg-surface);
+    padding: 1.25rem 1.5rem;
+    max-width: 68ch;
+  }
+
+  .dev-notice h2 {
+    margin-bottom: 0.5rem;
+  }
+
+  .dev-notice pre {
+    overflow-x: auto;
+    padding: 0.75rem 1rem;
+    border: 1px solid var(--rule);
+    background-color: var(--bg-page);
+    margin: 0.5rem 0 0;
+  }
+
+  .search-workspace {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2rem;
+    align-items: start;
+  }
+
+  @media (min-width: 900px) {
+    .search-workspace {
+      grid-template-columns: minmax(15rem, 18.5rem) minmax(0, 1fr);
+      gap: 2.5rem;
+    }
+  }
+
+  .facets-rail {
+    min-width: 0;
+    border-top: 1px solid var(--rule);
+    padding-top: 0.75rem;
+  }
+
+  .facets-header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.5rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .facets-heading {
+    font-size: var(--text-h3);
+    margin: 0;
+  }
+
+  .text-btn {
+    border: 0;
+    background: transparent;
+    padding: 0.25rem 0;
+    color: var(--accent);
+    text-decoration: underline;
+    font-weight: 600;
+  }
+
+  .facets-loading {
+    color: var(--text-secondary);
+  }
+
+  .facets-container :global(.facet-group) {
+    border-top: 1px solid var(--rule);
+    padding-block: 0.65rem;
+  }
+
+  .facets-container :global(.facet-group:last-child) {
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .facets-container :global(.facet-summary) {
+    cursor: pointer;
+    font-weight: 600;
+    color: var(--text-primary);
+    padding-block: 0.25rem;
+  }
+
+  .facets-container :global(.facet-fieldset) {
+    border: 0;
+    margin: 0.5rem 0 0;
+    padding: 0;
+    max-height: 16rem;
+    overflow-y: auto;
+  }
+
+  .facets-container :global(.facet-option) {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.5rem;
+    padding-block: 0.28rem;
+    cursor: pointer;
+    line-height: 1.35;
+  }
+
+  .facets-container :global(.facet-option input) {
+    margin-top: 0.2rem;
+    flex-shrink: 0;
+  }
+
+  .facets-container :global(.facet-option-label) {
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .facets-container :global(.facet-option-count) {
+    color: var(--text-secondary);
+    font-variant-numeric: tabular-nums;
+    flex-shrink: 0;
+  }
+
+  .results-col {
+    min-width: 0;
+  }
+
+  .search-status {
+    color: var(--text-secondary);
+    margin-bottom: 1rem;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .search-empty-box {
+    padding: 1.5rem 1.25rem;
+    border: 1px solid var(--rule);
+    background-color: var(--bg-surface);
+    max-width: 66ch;
+  }
+
+  .search-empty-box p:last-child {
+    margin-bottom: 0;
+  }
+
+  .results-list :global(.result-item) {
+    min-width: 0;
+  }
+
+  .results-list :global(.result-meta) {
+    margin: 0 0 0.3rem;
+    color: var(--brass);
+    font-size: 0.94rem;
+  }
+
+  .results-list :global(.result-title) {
+    margin: 0 0 0.45rem;
+  }
+
+  .results-list :global(.result-excerpt) {
+    margin: 0;
+    max-width: 68ch;
+    color: var(--text-secondary);
+  }
+
+  .results-list :global(.result-excerpt mark) {
+    background-color: color-mix(in srgb, var(--brass) 28%, transparent);
+    color: var(--text-primary);
+    padding: 0 0.15em;
+    font-weight: 600;
+  }
+
+  .results-list :global(.sub-results-list) {
+    margin: 0.6rem 0 0;
+    padding-inline-start: 1.15rem;
+    color: var(--text-secondary);
+  }
+
+  .results-list :global(.sub-results-list li + li) {
+    margin-top: 0.25rem;
+  }
+
+  .search-more-wrap {
+    margin-top: 1.5rem;
+  }
+</style>

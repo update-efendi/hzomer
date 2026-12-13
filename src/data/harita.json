@@ -1,0 +1,952 @@
+[
+  {
+    "id": "mekke",
+    "name": "Mekke",
+    "region": "Hicaz",
+    "x": 480.1,
+    "y": 570.9,
+    "labelPos": "right",
+    "phase": "Hilâfet Merkezi",
+    "phases": [
+      "634–636 Şam Cephesi",
+      "636–638 Irak & Kudüs",
+      "639–642 Mısır",
+      "642–644 İran & Doğu"
+    ],
+    "categories": [
+      "İdari Merkez"
+    ],
+    "hijri": "H. 13–23",
+    "gregorian": "634–644 M.",
+    "commanders": "Nâfi b. Abdülhâris (Mekke Valisi)",
+    "significance": "Hz. Ömer'in doğum yeri ve Kureyş'in Adîoğulları kabilesi içinde sefâret görevini yürüttüğü şehir. Hilâfet döneminde her yıl hac mevsimi valiler ve halkla doğrudan denetim ve istişare buluşmalarının yapıldığı manevî merkez oldu.",
+    "sources": [
+      "Sallâbî, Hz. Ömer, Mekke Hayatı",
+      "Köse, Hz. Ömer",
+      "Sempozyum C.2"
+    ],
+    "links": [
+      {
+        "label": "Ansiklopedi: Hayatı ve Nesebi",
+        "path": "/ansiklopedi/01-hayati-ve-nesebi/"
+      },
+      {
+        "label": "Sallâbî: Ömer'in Mekke Hayatı",
+        "path": "/kutuphane/sallabi/omer-r-a-in-mekke-hayati-2/"
+      }
+    ],
+    "lat": 21.4225,
+    "lng": 39.8262,
+    "modernLocation": "Mekke, Suudi Arabistan"
+  },
+  {
+    "id": "medine",
+    "name": "Medine",
+    "region": "Hicaz (Başkent)",
+    "x": 473.6,
+    "y": 483.7,
+    "labelPos": "right",
+    "phase": "Hilâfet Merkezi",
+    "phases": [
+      "634–636 Şam Cephesi",
+      "636–638 Irak & Kudüs",
+      "639–642 Mısır",
+      "642–644 İran & Doğu"
+    ],
+    "categories": [
+      "İdari Merkez"
+    ],
+    "hijri": "H. 13–23",
+    "gregorian": "634–644 M.",
+    "commanders": "Emîrü'l-Mü'minîn Hz. Ömer b. Hattâb (Merkez Komuta)",
+    "significance": "Hilâfet başkenti, Şûrâ Meclisi, Dîvân teşkilatı ve Beytülmal'in merkezi. Tüm cephelere stratejik talimatlar, takviyeler, kadı ve vali tayinleri buradan yönetildi; 26 Zilhicce H. 23'te suikast ve Hücre-i Saâdet'e defin burada gerçekleşti.",
+    "sources": [
+      "Sallâbî, Hz. Ömer",
+      "Temmâvî, Modern Sistemler",
+      "Balcı, Diplomasi"
+    ],
+    "links": [
+      {
+        "label": "Ansiklopedi: Hilâfete Seçilmesi ve Yönetim",
+        "path": "/ansiklopedi/04-hilafete-secilmesi-ve-yonetim/"
+      },
+      {
+        "label": "Temmâvî: İdarî Teşkilat ve Şûrâ",
+        "path": "/kutuphane/temmavi-sistemler/ii-bolum-2-fasil-idari-teskilat-ve-sura/"
+      }
+    ],
+    "lat": 24.4672,
+    "lng": 39.6111,
+    "modernLocation": "Medine, Suudi Arabistan"
+  },
+  {
+    "id": "ecnadeyn",
+    "name": "Ecnâdeyn",
+    "region": "Filistin / Şam",
+    "x": 321.3,
+    "y": 291.7,
+    "labelPos": "left",
+    "phase": "634–636 Şam Cephesi",
+    "phases": [
+      "634–636 Şam Cephesi"
+    ],
+    "categories": [
+      "Fetih & Muharebe"
+    ],
+    "hijri": "Cemâziyelevvel H. 13",
+    "gregorian": "Temmuz 634 M.",
+    "commanders": "Amr b. Âs, Hâlid b. Velîd, Ebû Ubeyde b. Cerrâh",
+    "significance": "Remle ile Beytü'l-Cibrîn arasında Bizans ordusuna karşı kazanılan ilk büyük meydan zaferi. Filistin içlerinin ve Kudüs yolunun açılmasında dönüm noktası oldu.",
+    "sources": [
+      "Balcı, Hz. Ömer Döneminde Diplomasi",
+      "Sallâbî, Şam Fetihleri"
+    ],
+    "links": [
+      {
+        "label": "Balcı: Bizans ile İlişkiler",
+        "path": "/kutuphane/balci-diplomasi/ii-bolum-bizans-imparatorlugu-ile-iliskiler/"
+      },
+      {
+        "label": "Sallâbî: Şam Fetihleri",
+        "path": "/kutuphane/sallabi/sam-fetihleri/"
+      }
+    ],
+    "lat": 31.685,
+    "lng": 34.95,
+    "modernLocation": "Beyt Cibrîn – Remle Arası (İsrail / Batı Şeria Sınırı)"
+  },
+  {
+    "id": "sam",
+    "name": "Şam (Dımaşk)",
+    "region": "Suriye",
+    "x": 379.1,
+    "y": 221.4,
+    "labelPos": "right",
+    "phase": "634–636 Şam Cephesi",
+    "phases": [
+      "634–636 Şam Cephesi"
+    ],
+    "categories": [
+      "Fetih & Muharebe",
+      "İdari Merkez",
+      "Diplomatik Antlaşma"
+    ],
+    "hijri": "Recep H. 14",
+    "gregorian": "Ağustos–Eylül 635 M.",
+    "commanders": "Ebû Ubeyde b. Cerrâh, Hâlid b. Velîd, Yezîd b. Ebî Süfyân, Muâviye b. Ebî Süfyân",
+    "significance": "Ebû Ubeyde'nin barış (sulh) ve Hâlid b. Velîd'in doğu kapısından kuvvetle girmesi üzerine yapılan antlaşmayla teslim alındı. Sonrasında Suriye vilayetinin ana idarî merkezi oldu.",
+    "sources": [
+      "Nu'mânî, Bütün Yönleriyle Hz. Ömer",
+      "Sallâbî, Şam Fetihleri",
+      "Balcı, Diplomasi"
+    ],
+    "links": [
+      {
+        "label": "Nu'mânî: Suriye, Şam, Yermük ve Kudüs",
+        "path": "/kutuphane/numani-hz-omer/ix-bolum-2-suriye-sam-yermuk-ve-kudus/"
+      },
+      {
+        "label": "Azimli: Şam Cephesi",
+        "path": "/kutuphane/azimli-farkli-okumak/iv-bolum-sam-cephesi/"
+      }
+    ],
+    "lat": 33.5138,
+    "lng": 36.2765,
+    "modernLocation": "Şam (Dımaşk), Suriye"
+  },
+  {
+    "id": "humus",
+    "name": "Humus",
+    "region": "Orta Suriye",
+    "x": 389.5,
+    "y": 190.6,
+    "labelPos": "right",
+    "phase": "634–636 Şam Cephesi",
+    "phases": [
+      "634–636 Şam Cephesi"
+    ],
+    "categories": [
+      "Fetih & Muharebe",
+      "Diplomatik Antlaşma"
+    ],
+    "hijri": "H. 14–15",
+    "gregorian": "635–636 M.",
+    "commanders": "Ebû Ubeyde b. Cerrâh, Hâlid b. Velîd",
+    "significance": "Yermük Savaşı öncesinde Müslümanlar şehirden taktiksel olarak çekilirken, koruyamayacakları gerekçesiyle halktan aldıkları cizyeyi iade ettiler; bu eman ahlâkı yerli halkın Müslümanlara meyletmesine yol açtı.",
+    "sources": [
+      "Balcı, Hz. Ömer Döneminde Diplomasi",
+      "Ağırakça, Hz. Ömer"
+    ],
+    "links": [
+      {
+        "label": "Balcı: Barışa Yönelik Dış Politika",
+        "path": "/kutuphane/balci-diplomasi/i-bolum-barisa-yonelik-dis-politika-uygulamalari/"
+      }
+    ],
+    "lat": 34.7324,
+    "lng": 36.7137,
+    "modernLocation": "Humus, Suriye"
+  },
+  {
+    "id": "yermuk",
+    "name": "Yermük",
+    "region": "Ürdün / Güney Suriye",
+    "x": 370.4,
+    "y": 250.3,
+    "labelPos": "right",
+    "phase": "634–636 Şam Cephesi",
+    "phases": [
+      "634–636 Şam Cephesi"
+    ],
+    "categories": [
+      "Fetih & Muharebe"
+    ],
+    "hijri": "Recep H. 15",
+    "gregorian": "Ağustos 636 M.",
+    "commanders": "Ebû Ubeyde b. Cerrâh, Hâlid b. Velîd, Amr b. Âs, Şürahbîl b. Hasene",
+    "significance": "İmparator Herakleios'un büyük Bizans ordusunun kesin yenilgiye uğratıldığı meydan savaşı. Suriye ve Filistin üzerindeki Bizans egemenliğini kalıcı biçimde sona erdirdi.",
+    "sources": [
+      "Sallâbî, Şam Fetihleri",
+      "Nu'mânî, Suriye, Şam, Yermük",
+      "Azimli, Şam Cephesi"
+    ],
+    "links": [
+      {
+        "label": "Ansiklopedi: Fetihler ve Askerî Teşkilat",
+        "path": "/ansiklopedi/09-fetihler-ve-askeri-teskilat/"
+      },
+      {
+        "label": "Nu'mânî: Suriye, Şam, Yermük ve Kudüs",
+        "path": "/kutuphane/numani-hz-omer/ix-bolum-2-suriye-sam-yermuk-ve-kudus/"
+      }
+    ],
+    "lat": 32.785,
+    "lng": 35.93,
+    "modernLocation": "Yermük Vadisi (Ürdün – Suriye Sınırı)"
+  },
+  {
+    "id": "halep",
+    "name": "Halep",
+    "region": "Kuzey Suriye",
+    "x": 404.9,
+    "y": 140.6,
+    "labelPos": "right",
+    "phase": "636–638 Irak & Kudüs",
+    "phases": [
+      "636–638 Irak & Kudüs"
+    ],
+    "categories": [
+      "Fetih & Muharebe",
+      "Diplomatik Antlaşma"
+    ],
+    "hijri": "H. 16",
+    "gregorian": "637 M.",
+    "commanders": "Ebû Ubeyde b. Cerrâh, Iyâz b. Ganm, Hâlid b. Velîd",
+    "significance": "Kınnesrîn'in alınmasının ardından teslim olan Kuzey Suriye merkezlerinden biri; şehir halkıyla can ve mal emniyeti antlaşması yapıldı.",
+    "sources": [
+      "Sallâbî, Şam Fetihleri",
+      "Sempozyum C.1"
+    ],
+    "links": [
+      {
+        "label": "Sallâbî: Şam Fetihleri",
+        "path": "/kutuphane/sallabi/sam-fetihleri/"
+      }
+    ],
+    "lat": 36.2021,
+    "lng": 37.1343,
+    "modernLocation": "Halep, Suriye"
+  },
+  {
+    "id": "antakya",
+    "name": "Antakya",
+    "region": "Kuzey Suriye / Anadolu Sınırı",
+    "x": 365.2,
+    "y": 148.6,
+    "labelPos": "left",
+    "phase": "636–638 Irak & Kudüs",
+    "phases": [
+      "636–638 Irak & Kudüs"
+    ],
+    "categories": [
+      "Fetih & Muharebe"
+    ],
+    "hijri": "H. 16",
+    "gregorian": "637 M.",
+    "commanders": "Ebû Ubeyde b. Cerrâh",
+    "significance": "Doğu Akdeniz'in kadim Bizans merkezi ve Anadolu geçitlerinin başlangıcı. Fethi sonrasında Anadolu sınırındaki Sugûr hattının güvenliği sağlandı.",
+    "sources": [
+      "Sempozyum C.1: Anadolu Fetihlerine Giden Yolda",
+      "Balcı, Diplomasi"
+    ],
+    "links": [
+      {
+        "label": "Sempozyum C.1: Anadolu Fetihleri ve el-Cezîre",
+        "path": "/kutuphane/sempozyum-1/hz-omer-doneminde-13-23-634-644-anadolu-fetihlerine-giden-yolda/"
+      }
+    ],
+    "lat": 36.2026,
+    "lng": 36.1604,
+    "modernLocation": "Antakya (Hatay, Türkiye)"
+  },
+  {
+    "id": "kinnesrin",
+    "name": "Kınnesrîn",
+    "region": "Kuzey Suriye",
+    "x": 400.4,
+    "y": 164.6,
+    "labelPos": "right",
+    "phase": "636–638 Irak & Kudüs",
+    "phases": [
+      "636–638 Irak & Kudüs"
+    ],
+    "categories": [
+      "Fetih & Muharebe",
+      "İdari Merkez"
+    ],
+    "hijri": "H. 16",
+    "gregorian": "637 M.",
+    "commanders": "Hâlid b. Velîd, Ebû Ubeyde b. Cerrâh",
+    "significance": "Kuzey Suriye'nin askerî cünd merkezlerinden biri olarak teşkilatlandırıldı; Hâlid b. Velîd buradaki başarısının ardından kısa süre valilik yaptı.",
+    "sources": [
+      "Ağırakça, Hz. Hâlid'in Azli",
+      "Sempozyum C.2"
+    ],
+    "links": [
+      {
+        "label": "Ağırakça: Hz. Hâlid'in Azli",
+        "path": "/kutuphane/agirakca-hz-omer/ii-bolum-2-kisim-hz-halid-ibnu-l-velid-in-azli/"
+      }
+    ],
+    "lat": 35.987,
+    "lng": 37.008,
+    "modernLocation": "el-İs / Kınnesrîn (Halep Güneyi, Suriye)"
+  },
+  {
+    "id": "kudus",
+    "name": "Kudüs (İlya)",
+    "region": "Filistin",
+    "x": 347.3,
+    "y": 276.9,
+    "labelPos": "right",
+    "phase": "636–638 Irak & Kudüs",
+    "phases": [
+      "636–638 Irak & Kudüs"
+    ],
+    "categories": [
+      "Fetih & Muharebe",
+      "Diplomatik Antlaşma"
+    ],
+    "hijri": "H. 16–17",
+    "gregorian": "637–638 M.",
+    "commanders": "Hz. Ömer b. Hattâb, Amr b. Âs, Ebû Ubeyde b. Cerrâh",
+    "significance": "Patrik Sofronios'un şehri bizzat halifeye teslim etme isteği üzerine Hz. Ömer Medine'den gelerek şehri teslim aldı ve dinî özgürlükler ile kiliselerin dokunulmazlığını teminat altına alan Kudüs Emannamesi'ni ilân etti.",
+    "sources": [
+      "Sempozyum C.1: Kudüs'ün Fethi",
+      "Nu'mânî, Suriye, Şam, Yermük ve Kudüs",
+      "Balcı, Diplomasi"
+    ],
+    "links": [
+      {
+        "label": "Dizin: Kudüs Emannamesi Metni",
+        "path": "/dizin/?sekme=belgeler"
+      },
+      {
+        "label": "Sempozyum C.1: Kudüs'ün Müslümanlar Tarafından Fethi",
+        "path": "/kutuphane/sempozyum-1/hz-omer-doneminde-kudus-un-muslumanlar-tarafindan-fethi/"
+      }
+    ],
+    "lat": 31.7767,
+    "lng": 35.2345,
+    "modernLocation": "Kudüs"
+  },
+  {
+    "id": "kopru",
+    "name": "Köprü (Cisr)",
+    "region": "Fırat Kıyısı / Irak",
+    "x": 599.2,
+    "y": 260.0,
+    "labelPos": "left",
+    "phase": "636–638 Irak & Kudüs",
+    "phases": [
+      "636–638 Irak & Kudüs"
+    ],
+    "categories": [
+      "Fetih & Muharebe"
+    ],
+    "hijri": "Şaban H. 13",
+    "gregorian": "Ekim 634 M.",
+    "commanders": "Ebû Ubeyd es-Sekafî, Müsennâ b. Hârise",
+    "significance": "Fırat üzerindeki dar köprünün karşı yakasında Sâsânîlerin filli ordusuna karşı verilen ve Ebû Ubeyd'in şehit düştüğü ağır yenilgi. Hz. Ömer bunun üzerine Irak cephesine seferberlik ilân etti.",
+    "sources": [
+      "Nu'mânî, Irak Fetihleri ve Büveyb",
+      "Sempozyum C.1, Irak Fetihleri"
+    ],
+    "links": [
+      {
+        "label": "Nu'mânî: Irak Fetihleri ve Büveyb",
+        "path": "/kutuphane/numani-hz-omer/vii-viii-bolum-irak-fetihleri-ve-buveyb/"
+      }
+    ],
+    "lat": 31.95,
+    "lng": 44.45,
+    "modernLocation": "Mervâha / Fırat Kıyısı (Kûfe Yakını, Irak)"
+  },
+  {
+    "id": "hire",
+    "name": "Hîre",
+    "region": "Fırat Havzası / Irak",
+    "x": 602.7,
+    "y": 284.0,
+    "labelPos": "left",
+    "phase": "636–638 Irak & Kudüs",
+    "phases": [
+      "636–638 Irak & Kudüs"
+    ],
+    "categories": [
+      "Diplomatik Antlaşma",
+      "Fetih & Muharebe"
+    ],
+    "hijri": "H. 12–14",
+    "gregorian": "633–635 M.",
+    "commanders": "Hâlid b. Velîd, Müsennâ b. Hârise, Sa'd b. Ebî Vakkâs",
+    "significance": "Lahmîlerin eski merkezi olan Hîre halkıyla cizye antlaşması yapıldı; cizye hukukunda yaşlı ve düşkün gayrimüslimlerin Beytülmal'den desteklenmesi örnekleri Irak hattında teşekkül etti.",
+    "sources": [
+      "Balcı, İran İlişkileri",
+      "Sempozyum C.2: Hıristiyanlarla Münasebetler"
+    ],
+    "links": [
+      {
+        "label": "Balcı: İran (Sâsânî) ile İlişkiler",
+        "path": "/kutuphane/balci-diplomasi/ii-bolum-iran-sasani-imparatorlugu-ile-iliskiler/"
+      }
+    ],
+    "lat": 31.8833,
+    "lng": 44.5,
+    "modernLocation": "el-Hîre (Necef Güneydoğusu, Irak)"
+  },
+  {
+    "id": "buveyb",
+    "name": "Büveyb",
+    "region": "Fırat Kıyısı / Irak",
+    "x": 617.7,
+    "y": 298.0,
+    "labelPos": "right",
+    "phase": "636–638 Irak & Kudüs",
+    "phases": [
+      "636–638 Irak & Kudüs"
+    ],
+    "categories": [
+      "Fetih & Muharebe"
+    ],
+    "hijri": "Ramazan H. 14",
+    "gregorian": "Ekim 635 M.",
+    "commanders": "Müsennâ b. Hârise eş-Şeybânî",
+    "significance": "Köprü yenilgisinin telafisi niteliğindeki bu zaferde Sâsânî komutanı Mihrân öldürüldü ve Irak cephesindeki inisiyatif yeniden Müslümanlara geçti.",
+    "sources": [
+      "Nu'mânî, Irak Fetihleri ve Büveyb",
+      "Sempozyum C.1: Irak Fetihleri"
+    ],
+    "links": [
+      {
+        "label": "Sempozyum C.1: Hz. Ömer Dönemi Irak Fetihleri",
+        "path": "/kutuphane/sempozyum-1/hz-omer-donemi-irak-fetihleri/"
+      }
+    ],
+    "lat": 31.6,
+    "lng": 44.4,
+    "modernLocation": "Büveyb (el-Hîre – Kûfe Yakını, Irak)"
+  },
+  {
+    "id": "kadisiye",
+    "name": "Kadisiye",
+    "region": "Sevâd / Güney Irak",
+    "x": 594.7,
+    "y": 309.1,
+    "labelPos": "left",
+    "phase": "636–638 Irak & Kudüs",
+    "phases": [
+      "636–638 Irak & Kudüs"
+    ],
+    "categories": [
+      "Fetih & Muharebe"
+    ],
+    "hijri": "H. 14–15",
+    "gregorian": "636 M.",
+    "commanders": "Sa'd b. Ebî Vakkâs, Ka'kâ b. Amr, Nu'mân b. Mukarrin",
+    "significance": "Dört gün süren meydan savaşında Rüstem Ferruhzâd komutasındaki Sâsânî merkez ordusu mağlup edildi. Savaş öncesinde Medâin'e diplomatik elçilik heyeti gönderilerek barış/İslâm/cizye seçenekleri sunuldu.",
+    "sources": [
+      "Sallâbî, Kadisiye Meydan Savaşı",
+      "Nu'mânî, Kadisiye ve Celûlâ",
+      "Sarıcık, Adalet Timsali"
+    ],
+    "links": [
+      {
+        "label": "Sallâbî: Kadisiye Meydan Savaşı",
+        "path": "/kutuphane/sallabi/kadisiye-meydan-savasi/"
+      },
+      {
+        "label": "Nu'mânî: Kadisiye ve Celûlâ Fetihleri",
+        "path": "/kutuphane/numani-hz-omer/ix-bolum-1-kadisiye-ve-celula-fetihleri/"
+      }
+    ],
+    "lat": 31.5667,
+    "lng": 44.4833,
+    "modernLocation": "Kadisiye (Necef Güneybatısı, Irak)"
+  },
+  {
+    "id": "medain",
+    "name": "Medâin (Tizpon)",
+    "region": "Dicle Kıyısı / Irak",
+    "x": 621.1,
+    "y": 233.4,
+    "labelPos": "left",
+    "phase": "636–638 Irak & Kudüs",
+    "phases": [
+      "636–638 Irak & Kudüs"
+    ],
+    "categories": [
+      "Fetih & Muharebe"
+    ],
+    "hijri": "Safer H. 16",
+    "gregorian": "Mart 637 M.",
+    "commanders": "Sa'd b. Ebî Vakkâs, Selmân-ı Fârisî",
+    "significance": "Sâsânî İmparatorluğu'nun başkenti ve Eyvân-ı Kisrâ sarayı Dicle Nehri geçilerek fethedildi. Sevâd topraklarının haraca bağlanması içtihadı bu fethin hemen ardından şekillendi.",
+    "sources": [
+      "Bursalı, Kadisiye Zaferi ve İran'ın Hazineleri",
+      "Sallâbî, Irak Fetihleri"
+    ],
+    "links": [
+      {
+        "label": "Sallâbî: Irak ve Doğu Bölgesi Fetihleri",
+        "path": "/kutuphane/sallabi/irak-ve-dogu-bolgesi-nde-gerceklesen-feti-hleri-n-iki-nci-merhal/"
+      },
+      {
+        "label": "Sempozyum C.3: Sevâd Arazisi Uygulaması",
+        "path": "/kutuphane/sempozyum-3/gai-yorum-acisindan-hz-omer-in-sevad-arazisi-ile-ilgili-uygulama/"
+      }
+    ],
+    "lat": 33.0936,
+    "lng": 44.5806,
+    "modernLocation": "Medâin / Tizpon (Selmân-ı Pâk, Bağdat Güneyi, Irak)"
+  },
+  {
+    "id": "celula",
+    "name": "Celûlâ",
+    "region": "Diyâlâ / Doğu Irak",
+    "x": 630.3,
+    "y": 199.4,
+    "labelPos": "left",
+    "phase": "636–638 Irak & Kudüs",
+    "phases": [
+      "636–638 Irak & Kudüs"
+    ],
+    "categories": [
+      "Fetih & Muharebe"
+    ],
+    "hijri": "Zilkade H. 16",
+    "gregorian": "Aralık 637 M.",
+    "commanders": "Hâşim b. Utbe, Ka'kâ b. Amr",
+    "significance": "Medâin'den çekilen Sâsânî birliklerinin Celûlâ'da kurduğu savunma hattı uzun kuşatma sonunda yarıldı ve Irak'ın doğu sınırı emniyete alındı.",
+    "sources": [
+      "Nu'mânî, Kadisiye ve Celûlâ Fetihleri",
+      "Sallâbî, Irak Fetihleri"
+    ],
+    "links": [
+      {
+        "label": "Nu'mânî: Kadisiye ve Celûlâ Fetihleri",
+        "path": "/kutuphane/numani-hz-omer/ix-bolum-1-kadisiye-ve-celula-fetihleri/"
+      }
+    ],
+    "lat": 34.275,
+    "lng": 45.16,
+    "modernLocation": "Celûlâ (Diyâlâ Vilayeti, Irak)"
+  },
+  {
+    "id": "hulvan",
+    "name": "Hulvân",
+    "region": "Zagros Geçidi",
+    "x": 665.1,
+    "y": 202.3,
+    "labelPos": "right",
+    "phase": "636–638 Irak & Kudüs",
+    "phases": [
+      "636–638 Irak & Kudüs"
+    ],
+    "categories": [
+      "Fetih & Muharebe"
+    ],
+    "hijri": "H. 16–17",
+    "gregorian": "637–638 M.",
+    "commanders": "Ka'kâ b. Amr, Cerîr b. Abdullah",
+    "significance": "Mezopotamya ovası ile İran yaylasını birbirine bağlayan Zagros geçidindeki kilit sınır noktası; Hz. Ömer bir süre burayı İran ile doğal sınır olarak tutmak istedi.",
+    "sources": [
+      "Sallâbî, Doğu'da ve Irak Bölgesindeki Fetihler",
+      "Nu'mânî, Hz. Ömer"
+    ],
+    "links": [
+      {
+        "label": "Sallâbî: Doğu'da ve Irak'taki Fetihler",
+        "path": "/kutuphane/sallabi/dogu-da-ve-irak-bolgesindeki-fetihler/"
+      }
+    ],
+    "lat": 34.46,
+    "lng": 45.86,
+    "modernLocation": "Serpol-i Zehâb / Hulvân (Kirmanşah Batısı, İran)"
+  },
+  {
+    "id": "kufe",
+    "name": "Kûfe (Emsâr)",
+    "region": "Irak",
+    "x": 627.7,
+    "y": 265.7,
+    "labelPos": "right",
+    "phase": "636–638 Irak & Kudüs",
+    "phases": [
+      "636–638 Irak & Kudüs"
+    ],
+    "categories": [
+      "Yeni Şehirler (Emsâr)",
+      "İdari Merkez"
+    ],
+    "hijri": "H. 17",
+    "gregorian": "638 M.",
+    "commanders": "Sa'd b. Ebî Vakkâs (Kurucu Vali), Şüreyh el-Kâdî (Kadı)",
+    "significance": "Hz. Ömer'in şehir planlama talimatlarıyla kurulan örnek ordugâh şehir (emsâr). Merkezî ulu cami, Dâru'l-İmâre, geniş yollar ve kabile mahalleleriyle kuruldu; İbn Mes'ûd'un muallimliğiyle büyük bir fıkıh ve ilim merkezi oldu.",
+    "sources": [
+      "Sallâbî, Şehirlerin Gelişmesi",
+      "Sempozyum C.2: Şehir Kurucusu Hz. Ömer"
+    ],
+    "links": [
+      {
+        "label": "Ansiklopedi: Şehirleşme, Bayındırlık ve Eğitim",
+        "path": "/ansiklopedi/12-sehirlesme-bayindirlik-egitim/"
+      },
+      {
+        "label": "Sempozyum C.2: Bir Şehir Kurucusu Hz. Ömer",
+        "path": "/kutuphane/sempozyum-2/bir-sehir-kurucusu-ve-bayindirlik-faaliyetleri-yonuyle-hz-omer/"
+      }
+    ],
+    "lat": 32.0294,
+    "lng": 44.4008,
+    "modernLocation": "Kûfe (Necef Yakını, Irak)"
+  },
+  {
+    "id": "basra",
+    "name": "Basra (Emsâr)",
+    "region": "Güney Irak",
+    "x": 716.1,
+    "y": 311.1,
+    "labelPos": "left",
+    "phase": "636–638 Irak & Kudüs",
+    "phases": [
+      "636–638 Irak & Kudüs"
+    ],
+    "categories": [
+      "Yeni Şehirler (Emsâr)",
+      "İdari Merkez"
+    ],
+    "hijri": "H. 14–17",
+    "gregorian": "635–638 M.",
+    "commanders": "Utbe b. Gazvân (Kurucu), Ebû Mûsâ el-Eş'arî (Vali ve Kadı)",
+    "significance": "Basra Körfezi ve Hûzistan-Fâris harekâtlarının askerî ve idarî üssü olarak kuruldu. Hz. Ömer, Basra valisi ve kadısı Ebû Mûsâ el-Eş'arî'ye meşhur Risâletü'l-Kazâ mektubunu göndermiştir.",
+    "sources": [
+      "Sallâbî, Şehirlerin Gelişmesi",
+      "Sempozyum C.2: Ebû Mûsâ el-Eş'arî ile İlişkileri"
+    ],
+    "links": [
+      {
+        "label": "Sempozyum C.2: Basra Valisi Ebû Mûsâ ile İlişkileri",
+        "path": "/kutuphane/sempozyum-2/hz-omer-in-basra-valisi-ebu-musa-el-es-ari-ile-iliskileri/"
+      },
+      {
+        "label": "Dizin: Risâletü'l-Kazâ",
+        "path": "/dizin/?sekme=belgeler"
+      }
+    ],
+    "lat": 30.5085,
+    "lng": 47.7804,
+    "modernLocation": "Basra (eski Zübeyr Yakını), Irak"
+  },
+  {
+    "id": "el-cezire",
+    "name": "el-Cezîre (Rakka)",
+    "region": "Yukarı Mezopotamya",
+    "x": 455.8,
+    "y": 155.7,
+    "labelPos": "right",
+    "phase": "639–642 Mısır",
+    "phases": [
+      "639–642 Mısır"
+    ],
+    "categories": [
+      "Fetih & Muharebe",
+      "Diplomatik Antlaşma"
+    ],
+    "hijri": "H. 18–19",
+    "gregorian": "639–640 M.",
+    "commanders": "Iyâz b. Ganm",
+    "significance": "Şam ile Irak cephelerini birleştiren ve Anadolu'ya açılan Yukarı Fırat-Dicle havzası (Rakka, Harran, Ruha, Nusaybin) sulh antlaşmalarıyla fethedildi.",
+    "sources": [
+      "Sempozyum C.1: El-Cezire Futuhatı",
+      "Nu'mânî, Halid'in Azli, Emvas ve Cezire"
+    ],
+    "links": [
+      {
+        "label": "Sempozyum C.1: Anadolu Fetihlerine Giden Yolda el-Cezîre",
+        "path": "/kutuphane/sempozyum-1/hz-omer-doneminde-13-23-634-644-anadolu-fetihlerine-giden-yolda/"
+      }
+    ],
+    "lat": 35.95,
+    "lng": 39.0167,
+    "modernLocation": "Rakka ve Yukarı Fırat Havzası (Suriye – Türkiye Sınırı)"
+  },
+  {
+    "id": "babilon",
+    "name": "Babilon (Mısır)",
+    "region": "Nil Deltası Girişi / Mısır",
+    "x": 214.9,
+    "y": 317.4,
+    "labelPos": "left",
+    "phase": "639–642 Mısır",
+    "phases": [
+      "639–642 Mısır"
+    ],
+    "categories": [
+      "Fetih & Muharebe",
+      "Diplomatik Antlaşma"
+    ],
+    "hijri": "H. 19–20",
+    "gregorian": "640–Nisan 641 M.",
+    "commanders": "Amr b. Âs, Zübeyr b. Avvâm",
+    "significance": "Nil üzerindeki müstahkem Bizans kalesi yedi aylık kuşatmanın ardından Zübeyr b. Avvâm'ın surlara tırmanmasıyla düştü ve Mukavkıs ile antlaşma müzakereleri yürütüldü.",
+    "sources": [
+      "Sempozyum C.1: Müslümanların Mısır'ı Fethi",
+      "Balcı, Afrika ile İlişkiler"
+    ],
+    "links": [
+      {
+        "label": "Sempozyum C.1: Müslümanların Mısır'ı Fethi",
+        "path": "/kutuphane/sempozyum-1/hz-omer-doneminde-muslumanlarin-misir-i-fethi/"
+      }
+    ],
+    "lat": 30.0061,
+    "lng": 31.23,
+    "modernLocation": "Babilon Kalesi (Eski Kahire / Mısır el-Kadîme, Mısır)"
+  },
+  {
+    "id": "fustat",
+    "name": "Fustat (Emsâr)",
+    "region": "Mısır",
+    "x": 237.2,
+    "y": 333.7,
+    "labelPos": "right",
+    "phase": "639–642 Mısır",
+    "phases": [
+      "639–642 Mısır"
+    ],
+    "categories": [
+      "Yeni Şehirler (Emsâr)",
+      "İdari Merkez"
+    ],
+    "hijri": "H. 20–21",
+    "gregorian": "641–642 M.",
+    "commanders": "Amr b. Âs",
+    "significance": "Hz. Ömer'in \"Müslümanlar ile Medine arasına deniz/su girmesin\" talimatıyla İskenderiye yerine Babilon yakınında kurulan ordugâh şehir ve Mısır vilayet merkezi; Amr b. Âs Camii ve Nil-Kızıldeniz kanalı burada inşa edildi.",
+    "sources": [
+      "Sallâbî, Mısır ve Libya Fetihleri",
+      "Azimli, Mısır'ın Fethi",
+      "Sempozyum C.2"
+    ],
+    "links": [
+      {
+        "label": "Sallâbî: Mısır ve Libya Fetihleri",
+        "path": "/kutuphane/sallabi/misir-ve-li-bya-feti-hleri/"
+      },
+      {
+        "label": "Azimli: Mısır'ın Fethi",
+        "path": "/kutuphane/azimli-farkli-okumak/v-bolum-misir-in-fethi/"
+      }
+    ],
+    "lat": 30.0,
+    "lng": 31.236,
+    "modernLocation": "Fustat (Eski Kahire, Mısır)"
+  },
+  {
+    "id": "iskenderiye",
+    "name": "İskenderiye",
+    "region": "Akdeniz Kıyısı / Mısır",
+    "x": 186.0,
+    "y": 291.4,
+    "labelPos": "left",
+    "phase": "639–642 Mısır",
+    "phases": [
+      "639–642 Mısır"
+    ],
+    "categories": [
+      "Fetih & Muharebe",
+      "Diplomatik Antlaşma"
+    ],
+    "hijri": "H. 20–21",
+    "gregorian": "641–642 M.",
+    "commanders": "Amr b. Âs",
+    "significance": "Bizans'ın Mısır'daki başkenti ve ana donanma limanı, 11 aylık mütareke ve antlaşma şartlarıyla teslim alındı. Ardından Mısır tahılı Âmü'r-Ramâde kıtlığının izlerini gidermek ve Hicaz'ı beslemek üzere Medine'ye sevk edildi.",
+    "sources": [
+      "Balcı, Afrika ile İlişkiler",
+      "Sempozyum C.2: İskenderiye Kütüphanesi İddiası"
+    ],
+    "links": [
+      {
+        "label": "Balcı: Afrika ile İlişkiler",
+        "path": "/kutuphane/balci-diplomasi/ii-bolum-afrika-ile-iliskiler/"
+      },
+      {
+        "label": "Sempozyum C.2: İskenderiye Kütüphanesinin Yakılması İddiası",
+        "path": "/kutuphane/sempozyum-2/hz-omer-ve-iskenderiye-kutuphanesinin-yakilmasi-iddiasi/"
+      }
+    ],
+    "lat": 31.2001,
+    "lng": 29.9187,
+    "modernLocation": "İskenderiye, Mısır"
+  },
+  {
+    "id": "nihavend",
+    "name": "Nihâvend",
+    "region": "Batı İran (Cibâl)",
+    "x": 733.6,
+    "y": 206.0,
+    "labelPos": "right",
+    "phase": "642–644 İran & Doğu",
+    "phases": [
+      "642–644 İran & Doğu"
+    ],
+    "categories": [
+      "Fetih & Muharebe"
+    ],
+    "hijri": "H. 21",
+    "gregorian": "642 M.",
+    "commanders": "Nu'mân b. Mukarrin (şehit), Huzeyfe b. Yemân",
+    "significance": "Kaynaklarda \"Fethü'l-Fütûh\" (Fetihler Fetihi) olarak anılan kesin zafer. Sâsânîlerin merkezî direnişini kırarak İran yaylasının kapılarını İslâm ordularına açtı.",
+    "sources": [
+      "Sallâbî, Nihavent Savaşı",
+      "Nu'mânî, İran, Azerbaycan ve Horasan"
+    ],
+    "links": [
+      {
+        "label": "Sallâbî: Nihavent Savaşı (Fetihler Fetihi)",
+        "path": "/kutuphane/sallabi/nihavent-savasi-fetihler-fetihi-h-21/"
+      },
+      {
+        "label": "Nu'mânî: İran, Azerbaycan ve Horasan",
+        "path": "/kutuphane/numani-hz-omer/ix-bolum-4-iran-azerbaycan-ve-horasan/"
+      }
+    ],
+    "lat": 34.1886,
+    "lng": 48.3769,
+    "modernLocation": "Nihâvend (Hemedan Güneyi, İran)"
+  },
+  {
+    "id": "isfahan",
+    "name": "İsfahan",
+    "region": "Orta İran",
+    "x": 831.5,
+    "y": 250.0,
+    "labelPos": "left",
+    "phase": "642–644 İran & Doğu",
+    "phases": [
+      "642–644 İran & Doğu"
+    ],
+    "categories": [
+      "Fetih & Muharebe",
+      "Diplomatik Antlaşma"
+    ],
+    "hijri": "H. 21–22",
+    "gregorian": "642–643 M.",
+    "commanders": "Abdullah b. Abdullah b. Itbân, Ebû Mûsâ el-Eş'arî",
+    "significance": "Nihâvend sonrası İran içlerine yönelik harekâtın kilit şehri; yapılan sulh antlaşmasıyla vergi ve güvenlik statüsü belirlendi.",
+    "sources": [
+      "Sallâbî, Acem Diyarlarına Yayılma",
+      "Balcı, İran ile İlişkiler"
+    ],
+    "links": [
+      {
+        "label": "Sallâbî: Acem Diyarlarına Yayılma",
+        "path": "/kutuphane/sallabi/acem-diyarlarina-yayilma-besinci-merhale/"
+      }
+    ],
+    "lat": 32.6539,
+    "lng": 51.666,
+    "modernLocation": "İsfahan, İran"
+  },
+  {
+    "id": "rey",
+    "name": "Rey",
+    "region": "Kuzey İran",
+    "x": 824.4,
+    "y": 165.7,
+    "labelPos": "left",
+    "phase": "642–644 İran & Doğu",
+    "phases": [
+      "642–644 İran & Doğu"
+    ],
+    "categories": [
+      "Fetih & Muharebe",
+      "Diplomatik Antlaşma"
+    ],
+    "hijri": "H. 22",
+    "gregorian": "643 M.",
+    "commanders": "Nuaym b. Mukarrin",
+    "significance": "Horasan yolunu tutan stratejik şehir, Nuaym b. Mukarrin komutasındaki birlikler tarafından fethedilerek Taberistan kapısına kadar eman antlaşmaları yapıldı.",
+    "sources": [
+      "Sallâbî, Acem Diyarlarına Yayılma",
+      "Nu'mânî, İran, Azerbaycan ve Horasan"
+    ],
+    "links": [
+      {
+        "label": "Nu'mânî: İran, Azerbaycan ve Horasan",
+        "path": "/kutuphane/numani-hz-omer/ix-bolum-4-iran-azerbaycan-ve-horasan/"
+      }
+    ],
+    "lat": 35.5978,
+    "lng": 51.4342,
+    "modernLocation": "Rey (Tahran Güneyi, İran)"
+  },
+  {
+    "id": "azerbaycan",
+    "name": "Azerbaycan",
+    "region": "Kuzeybatı İran / Kafkas Eşiği",
+    "x": 731.2,
+    "y": 90.0,
+    "labelPos": "left",
+    "phase": "642–644 İran & Doğu",
+    "phases": [
+      "642–644 İran & Doğu"
+    ],
+    "categories": [
+      "Fetih & Muharebe",
+      "Diplomatik Antlaşma"
+    ],
+    "hijri": "H. 22",
+    "gregorian": "643 M.",
+    "commanders": "Huzeyfe b. Yemân, Utbe b. Ferkad, Bukeyr b. Abdullah",
+    "significance": "Huzeyfe b. Yemân ve Utbe b. Ferkad'ın harekâtıyla Azerbaycan merzubanıyla cizye, ibadet özgürlüğü ve askerî geçiş güvenliği esaslı tarihî sulh antlaşması imzalandı.",
+    "sources": [
+      "Balcı, İran ve Asya İlişkileri",
+      "Nu'mânî, İran, Azerbaycan ve Horasan",
+      "Haksal, Hilafet Dönemi"
+    ],
+    "links": [
+      {
+        "label": "Balcı: İran (Sâsânî) ile İlişkiler",
+        "path": "/kutuphane/balci-diplomasi/ii-bolum-iran-sasani-imparatorlugu-ile-iliskiler/"
+      },
+      {
+        "label": "Haksal: Hilafet Dönemi 6. Kısım",
+        "path": "/kutuphane/haksal-hak-dilli/hilafet-donemi-6-kisim-turkler-le-savas/"
+      }
+    ],
+    "lat": 38.2498,
+    "lng": 48.2933,
+    "modernLocation": "Erdebîl ve Azerbaycan Bölgesi (Kuzeybatı İran)"
+  }
+]

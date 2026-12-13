@@ -1,0 +1,266 @@
+---
+import '../styles/tokens.css';
+import '../styles/base.css';
+import { withBase, isActiveNav } from '../utils/url';
+
+interface Props {
+  title: string;
+  description?: string;
+  currentPath?: string;
+}
+
+const {
+  title,
+  description = 'Hz. Ömer (r.a.) hakkında kapsamlı akademik ansiklopedi, kütüphane, hadis külliyatı ve araştırma portalı.',
+  currentPath = Astro.url.pathname,
+} = Astro.props;
+
+const fullTitle = title.includes('Hz. Ömer Akademik Portalı')
+  ? title
+  : `${title} — Hz. Ömer Akademik Portalı`;
+
+const navItems = [
+  { label: 'Ansiklopedi', path: '/ansiklopedi/' },
+  { label: 'Kütüphane', path: '/kutuphane/' },
+  { label: 'Hadisler', path: '/hadisler/' },
+  { label: 'Sempozyum', path: '/sempozyum/' },
+  { label: 'Kronoloji', path: '/kronoloji/' },
+  { label: 'Harita', path: '/harita/' },
+  { label: 'Dizin', path: '/dizin/' },
+  { label: 'Yer İmleri', path: '/yer-imleri/' },
+];
+
+const searchHref = withBase('/arama/');
+---
+
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light dark" />
+    <script is:inline>
+      (function () {
+        var meta = document.querySelector('meta[name="color-scheme"]');
+        try {
+          var theme = localStorage.getItem('hz_omer_theme');
+          if (theme === 'light' || theme === 'sepia' || theme === 'dark') {
+            document.documentElement.setAttribute('data-theme', theme);
+            if (meta) meta.setAttribute('content', theme === 'dark' ? 'dark' : 'light');
+          } else {
+            document.documentElement.removeAttribute('data-theme');
+            if (meta) meta.setAttribute('content', 'light dark');
+          }
+          var scale = localStorage.getItem('hz_omer_font_scale');
+          if (scale && !isNaN(Number(scale))) {
+            var clamped = Math.min(1.35, Math.max(0.85, Number(scale)));
+            document.documentElement.style.setProperty('--reader-font-scale', String(clamped));
+          }
+        } catch (e) {}
+      })();
+    </script>
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" type="image/svg+xml" href={withBase('/favicon.svg')} />
+    <slot name="head" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">İçeriğe atla</a>
+
+    <header class="site-header">
+      <div class="portal-container site-header-inner">
+        <a href={withBase('/')} class="site-brand">Hz. Ömer Akademik Portalı</a>
+
+        <nav class="site-nav-desktop" aria-label="Ana gezinme">
+          {navItems.map((item) => (
+            <a
+              href={withBase(item.path)}
+              class="site-nav-link"
+              aria-current={isActiveNav(currentPath, item.path) ? 'page' : undefined}
+            >
+              {item.label}
+            </a>
+          ))}
+        </nav>
+
+        <div class="site-header-utils">
+          <a
+            href={searchHref}
+            class="header-search-link"
+            aria-label="Portal içinde ara (Kısayol: /)"
+            data-search-trigger
+          >
+            <span>Arama</span>
+            <kbd class="header-kbd" aria-hidden="true">/</kbd>
+          </a>
+
+          <div class="theme-switcher" role="group" aria-label="Görünüm teması">
+            <button type="button" class="theme-btn" data-theme-choice="system" aria-pressed="true">
+              Sistem
+            </button>
+            <button type="button" class="theme-btn" data-theme-choice="light" aria-pressed="false">
+              Açık
+            </button>
+            <button type="button" class="theme-btn" data-theme-choice="sepia" aria-pressed="false">
+              Sepya
+            </button>
+            <button type="button" class="theme-btn" data-theme-choice="dark" aria-pressed="false">
+              Koyu
+            </button>
+          </div>
+        </div>
+
+        <details class="mobile-nav-details">
+          <summary class="mobile-nav-summary">Menü</summary>
+          <div class="mobile-nav-panel">
+            <nav aria-label="Mobil gezinme">
+              <ul class="mobile-nav-list">
+                {navItems.map((item) => (
+                  <li>
+                    <a
+                      href={withBase(item.path)}
+                      aria-current={isActiveNav(currentPath, item.path) ? 'page' : undefined}
+                    >
+                      {item.label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+            <div class="mobile-nav-controls">
+              <a href={searchHref} class="header-search-link" data-search-trigger>
+                <span>Arama</span>
+                <kbd class="header-kbd" aria-hidden="true">/</kbd>
+              </a>
+              <div class="theme-switcher" role="group" aria-label="Görünüm teması">
+                <button type="button" class="theme-btn" data-theme-choice="system" aria-pressed="true">
+                  Sistem
+                </button>
+                <button type="button" class="theme-btn" data-theme-choice="light" aria-pressed="false">
+                  Açık
+                </button>
+                <button type="button" class="theme-btn" data-theme-choice="sepia" aria-pressed="false">
+                  Sepya
+                </button>
+                <button type="button" class="theme-btn" data-theme-choice="dark" aria-pressed="false">
+                  Koyu
+                </button>
+              </div>
+            </div>
+          </div>
+        </details>
+      </div>
+    </header>
+
+    <main id="main-content" class="portal-main" tabindex="-1">
+      <div class="portal-container">
+        <slot />
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="portal-container site-footer-grid">
+        <div>
+          <p class="site-footer-title">Hz. Ömer Akademik Portalı</p>
+          <p class="site-footer-note">
+            Ticari olmayan, açık erişimli akademik inceleme ve okuma arşivi. Kaynak eserler, sempozyum tebliğleri ve hadis rivayetleri özgün metin bütünlüğü korunarak sunulmaktadır.
+          </p>
+        </div>
+        <nav aria-label="Alt gezinme">
+          <ul class="site-footer-links">
+            {navItems.map((item) => (
+              <li>
+                <a href={withBase(item.path)}>{item.label}</a>
+              </li>
+            ))}
+            <li>
+              <a href={searchHref}>Arama</a>
+            </li>
+          </ul>
+        </nav>
+      </div>
+    </footer>
+
+    <script define:vars={{ searchHref }}>
+      (function () {
+        const THEME_KEY = 'hz_omer_theme';
+        const meta = document.querySelector('meta[name="color-scheme"]');
+
+        function applyTheme(choice) {
+          const valid = choice === 'light' || choice === 'sepia' || choice === 'dark';
+          if (valid) {
+            document.documentElement.setAttribute('data-theme', choice);
+            if (meta) meta.setAttribute('content', choice === 'dark' ? 'dark' : 'light');
+            try {
+              localStorage.setItem(THEME_KEY, choice);
+            } catch {}
+          } else {
+            document.documentElement.removeAttribute('data-theme');
+            if (meta) meta.setAttribute('content', 'light dark');
+            try {
+              localStorage.removeItem(THEME_KEY);
+            } catch {}
+          }
+          syncThemeButtons(valid ? choice : 'system');
+        }
+
+        function syncThemeButtons(active) {
+          document.querySelectorAll('[data-theme-choice]').forEach((btn) => {
+            const isMatch = btn.getAttribute('data-theme-choice') === active;
+            btn.setAttribute('aria-pressed', isMatch ? 'true' : 'false');
+          });
+        }
+
+        let initial = 'system';
+        try {
+          const stored = localStorage.getItem(THEME_KEY);
+          if (stored === 'light' || stored === 'sepia' || stored === 'dark') {
+            initial = stored;
+          }
+        } catch {}
+        syncThemeButtons(initial);
+
+        document.querySelectorAll('[data-theme-choice]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const choice = btn.getAttribute('data-theme-choice') || 'system';
+            applyTheme(choice);
+          });
+        });
+
+        window.addEventListener('storage', (e) => {
+          if (e.key === THEME_KEY) {
+            const val = e.newValue;
+            if (val === 'light' || val === 'sepia' || val === 'dark') {
+              applyTheme(val);
+            } else {
+              applyTheme('system');
+            }
+          }
+        });
+
+        // Keyboard shortcut `/` to jump to search
+        document.addEventListener('keydown', (e) => {
+          if (e.key !== '/' || e.metaKey || e.ctrlKey || e.altKey) return;
+          const target = e.target;
+          if (
+            target instanceof HTMLElement &&
+            (target.tagName === 'INPUT' ||
+              target.tagName === 'TEXTAREA' ||
+              target.tagName === 'SELECT' ||
+              target.isContentEditable)
+          ) {
+            return;
+          }
+          const pageSearchInput = document.querySelector('.pagefind-ui__search-input, #search-input');
+          if (pageSearchInput instanceof HTMLElement) {
+            e.preventDefault();
+            pageSearchInput.focus();
+            return;
+          }
+          e.preventDefault();
+          window.location.href = searchHref;
+        });
+      })();
+    </script>
+  </body>
+</html>

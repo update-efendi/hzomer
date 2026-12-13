@@ -1,0 +1,384 @@
+---
+interface Props {
+  bookSlug: string;
+  bookTitle: string;
+  chapterSlug: string;
+  title: string;
+  author: string;
+  href: string;
+  citation: {
+    isnad: string;
+    apa: string;
+    footnote: string;
+  };
+}
+
+const {
+  bookSlug,
+  bookTitle,
+  chapterSlug,
+  title,
+  author,
+  href,
+  citation,
+} = Astro.props;
+
+const bookmarkPayload = JSON.stringify({
+  bookSlug,
+  bookTitle,
+  chapterSlug,
+  title,
+  author,
+  href,
+});
+---
+
+<div class="reader-toolbar" id="okuma-araclari" aria-label="Okuma araçları">
+  <div class="reader-toolbar-group">
+    <span class="reader-toolbar-label" id="font-scale-heading">Yazı boyutu</span>
+    <div class="font-scale-controls" role="group" aria-labelledby="font-scale-heading">
+      <button
+        type="button"
+        class="font-scale-btn"
+        data-font-action="decrease"
+        aria-label="Yazı boyutunu küçült"
+      >
+        A-
+      </button>
+      <button
+        type="button"
+        class="font-scale-btn"
+        data-font-action="reset"
+        aria-label="Varsayılan yazı boyutuna dön"
+      >
+        A
+      </button>
+      <button
+        type="button"
+        class="font-scale-btn"
+        data-font-action="increase"
+        aria-label="Yazı boyutunu büyüt"
+      >
+        A+
+      </button>
+      <span class="font-scale-readout" data-font-readout aria-live="polite">%100</span>
+    </div>
+  </div>
+
+  <div class="reader-toolbar-group toolbar-action-stack">
+    <button
+      type="button"
+      class="toolbar-action-btn"
+      data-bookmark-btn
+      data-bookmark-meta={bookmarkPayload}
+      aria-pressed="false"
+    >
+      <span data-bookmark-label>Yer İmlerine Ekle</span>
+    </button>
+
+    <button
+      type="button"
+      class="toolbar-action-btn"
+      data-citation-open
+      aria-haspopup="dialog"
+    >
+      <span>Atıf Kopyala</span>
+    </button>
+  </div>
+</div>
+
+<dialog id="citation-dialog" closedby="any" aria-labelledby="citation-dialog-title">
+  <div class="citation-dialog-inner">
+    <div class="citation-dialog-header">
+      <h1 id="citation-dialog-title">Atıf Biçimleri</h1>
+      <form method="dialog">
+        <button type="submit" class="btn-secondary">Kapat</button>
+      </form>
+    </div>
+
+    <div class="citation-tabs">
+      <div
+        class="editorial-tablist"
+        role="tablist"
+        focusgroup="tablist nomemory"
+        aria-label="Atıf biçimi seçimi"
+      >
+        <button
+          type="button"
+          class="editorial-tab"
+          role="tab"
+          id="tab-isnad"
+          aria-selected="true"
+          tabindex="0"
+          focusgroupstart
+          data-citation-tab="isnad"
+        >
+          İSNAD 2
+        </button>
+        <button
+          type="button"
+          class="editorial-tab"
+          role="tab"
+          id="tab-apa"
+          aria-selected="false"
+          tabindex="-1"
+          data-citation-tab="apa"
+        >
+          APA 7
+        </button>
+        <button
+          type="button"
+          class="editorial-tab"
+          role="tab"
+          id="tab-footnote"
+          aria-selected="false"
+          tabindex="-1"
+          data-citation-tab="footnote"
+        >
+          Dipnot
+        </button>
+      </div>
+
+      <div role="tabpanel" id="panel-isnad" aria-labelledby="tab-isnad" tabindex="0" data-citation-panel="isnad">
+        <div class="citation-panel-wrap">
+          <div class="citation-box" data-citation-text="isnad">{citation.isnad}</div>
+          <div class="citation-copy-row">
+            <button type="button" class="btn-primary" data-copy-format="isnad">
+              İSNAD 2 Kopyala
+            </button>
+            <span class="citation-status" data-copy-status role="status" aria-live="polite"></span>
+          </div>
+        </div>
+      </div>
+
+      <div role="tabpanel" id="panel-apa" aria-labelledby="tab-apa" hidden data-citation-panel="apa">
+        <div class="citation-panel-wrap">
+          <div class="citation-box" data-citation-text="apa">{citation.apa}</div>
+          <div class="citation-copy-row">
+            <button type="button" class="btn-primary" data-copy-format="apa">
+              APA 7 Kopyala
+            </button>
+            <span class="citation-status" data-copy-status role="status" aria-live="polite"></span>
+          </div>
+        </div>
+      </div>
+
+      <div role="tabpanel" id="panel-footnote" aria-labelledby="tab-footnote" hidden data-citation-panel="footnote">
+        <div class="citation-panel-wrap">
+          <div class="citation-box" data-citation-text="footnote">{citation.footnote}</div>
+          <div class="citation-copy-row">
+            <button type="button" class="btn-primary" data-copy-format="footnote">
+              Dipnot Kopyala
+            </button>
+            <span class="citation-status" data-copy-status role="status" aria-live="polite"></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</dialog>
+
+<script>
+  (function () {
+    const FONT_KEY = 'hz_omer_font_scale';
+    const BOOKMARK_KEY = 'hz_omer_bookmarks';
+    const MIN_SCALE = 0.85;
+    const MAX_SCALE = 1.35;
+    const STEP = 0.1;
+
+    function getScale(): number {
+      try {
+        const stored = Number(localStorage.getItem(FONT_KEY));
+        if (!Number.isNaN(stored) && stored >= MIN_SCALE && stored <= MAX_SCALE) {
+          return Math.round(stored * 100) / 100;
+        }
+      } catch {}
+      return 1;
+    }
+
+    function applyScale(scale: number) {
+      const clamped = Math.round(Math.min(MAX_SCALE, Math.max(MIN_SCALE, scale)) * 100) / 100;
+      document.documentElement.style.setProperty('--reader-font-scale', String(clamped));
+      const readout = document.querySelector('[data-font-readout]');
+      if (readout) {
+        readout.textContent = `%${Math.round(clamped * 100)}`;
+      }
+      try {
+        localStorage.setItem(FONT_KEY, String(clamped));
+      } catch {}
+    }
+
+    applyScale(getScale());
+
+    document.querySelectorAll('[data-font-action]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const action = btn.getAttribute('data-font-action');
+        const current = getScale();
+        if (action === 'decrease') applyScale(current - STEP);
+        else if (action === 'increase') applyScale(current + STEP);
+        else applyScale(1);
+      });
+    });
+
+    interface BookmarkItem {
+      bookSlug: string;
+      bookTitle: string;
+      chapterSlug: string;
+      title: string;
+      author: string;
+      href: string;
+      savedAt?: string;
+    }
+
+    function loadBookmarks(): BookmarkItem[] {
+      try {
+        const raw = localStorage.getItem(BOOKMARK_KEY);
+        if (!raw) return [];
+        const parsed = JSON.parse(raw);
+        return Array.isArray(parsed) ? parsed : [];
+      } catch {
+        return [];
+      }
+    }
+
+    function saveBookmarks(list: BookmarkItem[]) {
+      try {
+        localStorage.setItem(BOOKMARK_KEY, JSON.stringify(list));
+      } catch {}
+    }
+
+    const bookmarkBtn = document.querySelector<HTMLButtonElement>('[data-bookmark-btn]');
+    if (bookmarkBtn) {
+      const rawMeta = bookmarkBtn.getAttribute('data-bookmark-meta');
+      const meta: BookmarkItem | null = rawMeta ? JSON.parse(rawMeta) : null;
+      const labelEl = bookmarkBtn.querySelector('[data-bookmark-label]');
+
+      const syncBookmarkUi = () => {
+        if (!meta) return;
+        const list = loadBookmarks();
+        const exists = list.some(
+          (item) => item.bookSlug === meta.bookSlug && item.chapterSlug === meta.chapterSlug
+        );
+        bookmarkBtn.setAttribute('aria-pressed', exists ? 'true' : 'false');
+        if (labelEl) {
+          labelEl.textContent = exists ? 'Yer İmlerinde Kayıtlı' : 'Yer İmlerine Ekle';
+        }
+      };
+
+      syncBookmarkUi();
+
+      bookmarkBtn.addEventListener('click', () => {
+        if (!meta) return;
+        const list = loadBookmarks();
+        const idx = list.findIndex(
+          (item) => item.bookSlug === meta.bookSlug && item.chapterSlug === meta.chapterSlug
+        );
+        if (idx >= 0) {
+          list.splice(idx, 1);
+        } else {
+          list.unshift({
+            ...meta,
+            savedAt: new Date().toISOString(),
+          });
+        }
+        saveBookmarks(list);
+        syncBookmarkUi();
+      });
+
+      window.addEventListener('storage', (e) => {
+        if (e.key === BOOKMARK_KEY) syncBookmarkUi();
+      });
+    }
+
+    const dialog = document.getElementById('citation-dialog') as HTMLDialogElement | null;
+    const openBtn = document.querySelector<HTMLButtonElement>('[data-citation-open]');
+
+    if (dialog && openBtn) {
+      openBtn.addEventListener('click', () => {
+        dialog.showModal();
+      });
+
+      // Fallback light-dismiss for browsers without <dialog closedby="any">
+      if (!('closedBy' in HTMLDialogElement.prototype)) {
+        const isOutside = (e: PointerEvent) => {
+          const r = dialog.getBoundingClientRect();
+          return (
+            e.clientX < r.left ||
+            e.clientX > r.right ||
+            e.clientY < r.top ||
+            e.clientY > r.bottom
+          );
+        };
+        let pressedOutside = false;
+        dialog.addEventListener('pointerdown', (e) => {
+          pressedOutside = isOutside(e);
+        });
+        dialog.addEventListener('pointerup', (e) => {
+          if (pressedOutside && isOutside(e)) dialog.close();
+        });
+      }
+
+      const tabs = Array.from(dialog.querySelectorAll<HTMLButtonElement>('[data-citation-tab]'));
+      const panels = Array.from(dialog.querySelectorAll<HTMLElement>('[data-citation-panel]'));
+
+      const selectTab = (selectedTab: HTMLButtonElement, moveFocus = false) => {
+        const targetFormat = selectedTab.getAttribute('data-citation-tab');
+        tabs.forEach((tab) => {
+          const isSelected = tab === selectedTab;
+          tab.setAttribute('aria-selected', isSelected ? 'true' : 'false');
+          tab.tabIndex = isSelected ? 0 : -1;
+          tab.toggleAttribute('focusgroupstart', isSelected);
+        });
+
+        panels.forEach((panel) => {
+          const match = panel.getAttribute('data-citation-panel') === targetFormat;
+          if (match) {
+            panel.removeAttribute('hidden');
+            panel.tabIndex = 0;
+          } else {
+            panel.setAttribute('hidden', 'until-found');
+            panel.removeAttribute('tabindex');
+          }
+          const status = panel.querySelector('[data-copy-status]');
+          if (status) status.textContent = '';
+        });
+
+        if (moveFocus) selectedTab.focus();
+      };
+
+      tabs.forEach((tab, index) => {
+        tab.addEventListener('click', () => selectTab(tab));
+        tab.addEventListener('keydown', (e) => {
+          let nextIdx: number | null = null;
+          if (e.key === 'ArrowRight') nextIdx = (index + 1) % tabs.length;
+          else if (e.key === 'ArrowLeft') nextIdx = (index - 1 + tabs.length) % tabs.length;
+          else if (e.key === 'Home') nextIdx = 0;
+          else if (e.key === 'End') nextIdx = tabs.length - 1;
+
+          if (nextIdx !== null) {
+            e.preventDefault();
+            selectTab(tabs[nextIdx], true);
+          }
+        });
+      });
+
+      dialog.querySelectorAll<HTMLButtonElement>('[data-copy-format]').forEach((btn) => {
+        btn.addEventListener('click', async () => {
+          const fmt = btn.getAttribute('data-copy-format');
+          const textEl = dialog.querySelector<HTMLElement>(`[data-citation-text="${fmt}"]`);
+          const panel = btn.closest('[data-citation-panel]');
+          const status = panel?.querySelector<HTMLElement>('[data-copy-status]');
+          const text = textEl?.textContent?.trim() || '';
+          if (!text) return;
+
+          try {
+            await navigator.clipboard.writeText(text);
+            if (status) status.textContent = 'Panoya kopyalandı.';
+          } catch {
+            if (status) status.textContent = 'Kopyalanamadı; metni seçip kopyalayabilirsiniz.';
+          }
+        });
+      });
+    }
+  })();
+</script>

@@ -1,0 +1,407 @@
+---
+import PortalLayout from '../../layouts/PortalLayout.astro';
+import { withBase } from '../../utils/url';
+import symposium from '../../data/symposium.json';
+
+const volumes = [1, 2, 3];
+const themes = Array.from(new Set(symposium.map((p) => p.theme))).sort((a, b) =>
+  a.localeCompare(b, 'tr-TR')
+);
+const totalWords = symposium.reduce((sum, p) => sum + (p.wordCount || 0), 0);
+---
+
+<PortalLayout
+  title="Uluslararası Hz. Ömer Sempozyumu Tebliğleri"
+  description={`Uluslararası Hz. Ömer Sempozyumu (Sivas, 2018) 1., 2. ve 3. ciltte yer alan ${symposium.length} akademik bildirinin cilt, tema ve yazar dizini.`}
+>
+  <header class="page-header">
+    <h1>Uluslararası Hz. Ömer Sempozyumu (Sivas, 2018)</h1>
+    <p class="page-lead">
+      Sivas Cumhuriyet Üniversitesi İlahiyat Fakültesi tarafından düzenlenen sempozyumun üç cildinde yer alan {symposium.length} akademik tebliğ ({totalWords.toLocaleString('tr-TR')} kelime). Bildiri başlıklarına tıklayarak tam metin okuma görünümüne geçebilirsiniz.
+    </p>
+    <div class="volume-links">
+      <a href={withBase('/kutuphane/sempozyum-1/')}>1. Cilt Künyesi</a>
+      <a href={withBase('/kutuphane/sempozyum-2/')}>2. Cilt Künyesi</a>
+      <a href={withBase('/kutuphane/sempozyum-3/')}>3. Cilt Künyesi</a>
+    </div>
+  </header>
+
+  <section class="symposium-controls" aria-label="Tebliğ filtreleme araçları">
+    <div class="controls-row">
+      <div class="control-search">
+        <label for="symposium-search" class="control-label">
+          Başlık, yazar veya özette ara
+        </label>
+        <input
+          id="symposium-search"
+          type="search"
+          class="control-input"
+          placeholder="Örn. Feyda, Azimli, istişare, bey'at, muvâfakât..."
+          autocomplete="off"
+        />
+      </div>
+
+      <div class="control-theme">
+        <label for="symposium-theme" class="control-label">Tema</label>
+        <select id="symposium-theme" class="control-select">
+          <option value="">Tüm temalar ({symposium.length})</option>
+          {themes.map((theme) => {
+            const count = symposium.filter((p) => p.theme === theme).length;
+            return (
+              <option value={theme}>
+                {theme} ({count})
+              </option>
+            );
+          })}
+        </select>
+      </div>
+    </div>
+
+    <div class="volume-filter-row">
+      <div class="volume-filter-group" role="group" aria-label="Cilt filtresi">
+        <button
+          type="button"
+          class="filter-btn"
+          data-volume-filter="all"
+          aria-pressed="true"
+        >
+          Tümü ({symposium.length})
+        </button>
+        {volumes.map((vol) => {
+          const count = symposium.filter((p) => p.volume === vol).length;
+          return (
+            <button
+              type="button"
+              class="filter-btn"
+              data-volume-filter={String(vol)}
+              aria-pressed="false"
+            >
+              {vol}. Cilt ({count})
+            </button>
+          );
+        })}
+      </div>
+
+      <button type="button" id="symposium-reset" class="btn-secondary" hidden>
+        Filtreleri Sıfırla
+      </button>
+    </div>
+
+    <p id="symposium-count" class="results-count" aria-live="polite">
+      {symposium.length} tebliğ gösteriliyor.
+    </p>
+  </section>
+
+  <ul class="editorial-list symposium-list" id="symposium-list">
+    {symposium.map((paper) => {
+      const readingMinutes = Math.max(1, Math.round((paper.wordCount || 0) / 200));
+      const searchBlob = [paper.title, paper.author, paper.theme, paper.abstract]
+        .join(' ')
+        .toLocaleLowerCase('tr-TR');
+
+      return (
+        <li
+          class="symposium-item"
+          data-volume={String(paper.volume)}
+          data-theme={paper.theme}
+          data-search={searchBlob}
+        >
+          <div class="symposium-item-meta">
+            <span class="meta-volume">{paper.volume}. Cilt</span>
+            <span aria-hidden="true">·</span>
+            <span class="meta-theme">{paper.theme}</span>
+            <span aria-hidden="true">·</span>
+            <span>{paper.wordCount.toLocaleString('tr-TR')} kelime ({readingMinutes} dk)</span>
+          </div>
+
+          <h2 class="symposium-item-title">
+            <a href={withBase(paper.href)}>{paper.title}</a>
+          </h2>
+
+          <p class="symposium-item-author">{paper.author}</p>
+
+          {paper.abstract && <p class="symposium-item-abstract">{paper.abstract}</p>}
+        </li>
+      );
+    })}
+  </ul>
+
+  <div id="symposium-empty" class="empty-state" hidden>
+    <p>Seçili cilt, tema veya arama ifadesiyle eşleşen sempozyum tebliği bulunamadı.</p>
+    <button type="button" id="symposium-empty-reset" class="btn-secondary">
+      Tüm tebliğleri göster
+    </button>
+  </div>
+</PortalLayout>
+
+<script>
+  (function () {
+    const searchInput = document.getElementById('symposium-search') as HTMLInputElement | null;
+    const themeSelect = document.getElementById('symposium-theme') as HTMLSelectElement | null;
+    const resetBtn = document.getElementById('symposium-reset') as HTMLButtonElement | null;
+    const emptyResetBtn = document.getElementById('symposium-empty-reset') as HTMLButtonElement | null;
+    const countEl = document.getElementById('symposium-count');
+    const emptyEl = document.getElementById('symposium-empty');
+    const listEl = document.getElementById('symposium-list');
+    const items = Array.from(document.querySelectorAll<HTMLElement>('.symposium-item'));
+    const volBtns = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-volume-filter]'));
+
+    let activeVol = 'all';
+    let activeTheme = '';
+    let query = '';
+
+    function readParams() {
+      const params = new URLSearchParams(window.location.search);
+      const cilt = params.get('cilt') || 'all';
+      const tema = params.get('tema') || '';
+      const q = params.get('q') || '';
+
+      activeVol = volBtns.some((b) => b.getAttribute('data-volume-filter') === cilt) ? cilt : 'all';
+      activeTheme = tema;
+      query = q;
+
+      if (themeSelect) {
+        const hasOption = Array.from(themeSelect.options).some((opt) => opt.value === tema);
+        activeTheme = hasOption ? tema : '';
+        themeSelect.value = activeTheme;
+      }
+      if (searchInput) searchInput.value = q;
+    }
+
+    function syncUrl() {
+      const url = new URL(window.location.href);
+      if (activeVol && activeVol !== 'all') url.searchParams.set('cilt', activeVol);
+      else url.searchParams.delete('cilt');
+
+      if (activeTheme) url.searchParams.set('tema', activeTheme);
+      else url.searchParams.delete('tema');
+
+      const trimmed = query.trim();
+      if (trimmed) url.searchParams.set('q', trimmed);
+      else url.searchParams.delete('q');
+
+      window.history.replaceState({}, '', url.toString());
+    }
+
+    function applyFilters(updateHistory = true) {
+      const normQuery = query.trim().toLocaleLowerCase('tr-TR');
+      let visibleCount = 0;
+
+      volBtns.forEach((btn) => {
+        const isMatch = btn.getAttribute('data-volume-filter') === activeVol;
+        btn.setAttribute('aria-pressed', isMatch ? 'true' : 'false');
+      });
+
+      items.forEach((item) => {
+        const vol = item.getAttribute('data-volume') || '';
+        const theme = item.getAttribute('data-theme') || '';
+        const blob = item.getAttribute('data-search') || '';
+
+        const volOk = activeVol === 'all' || vol === activeVol;
+        const themeOk = !activeTheme || theme === activeTheme;
+        const queryOk = !normQuery || blob.includes(normQuery);
+        const show = volOk && themeOk && queryOk;
+
+        item.hidden = !show;
+        if (show) visibleCount++;
+      });
+
+      const hasFilter = activeVol !== 'all' || activeTheme !== '' || normQuery.length > 0;
+      if (resetBtn) resetBtn.hidden = !hasFilter;
+      if (listEl) listEl.hidden = visibleCount === 0;
+      if (emptyEl) emptyEl.hidden = visibleCount > 0;
+      if (countEl) countEl.textContent = `${visibleCount} tebliğ gösteriliyor.`;
+
+      if (updateHistory) syncUrl();
+    }
+
+    function resetAll() {
+      activeVol = 'all';
+      activeTheme = '';
+      query = '';
+      if (themeSelect) themeSelect.value = '';
+      if (searchInput) searchInput.value = '';
+      applyFilters(true);
+    }
+
+    volBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        activeVol = btn.getAttribute('data-volume-filter') || 'all';
+        applyFilters(true);
+      });
+    });
+
+    themeSelect?.addEventListener('change', () => {
+      activeTheme = themeSelect.value;
+      applyFilters(true);
+    });
+
+    searchInput?.addEventListener('input', () => {
+      query = searchInput.value;
+      applyFilters(true);
+    });
+
+    resetBtn?.addEventListener('click', resetAll);
+    emptyResetBtn?.addEventListener('click', resetAll);
+
+    window.addEventListener('popstate', () => {
+      readParams();
+      applyFilters(false);
+    });
+
+    readParams();
+    applyFilters(false);
+  })();
+</script>
+
+<style>
+  .page-header {
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid var(--rule);
+    margin-bottom: 1.5rem;
+  }
+
+  .page-header h1 {
+    margin-bottom: 0.6rem;
+  }
+
+  .page-lead {
+    max-width: 68ch;
+    color: var(--text-secondary);
+    font-size: var(--text-body);
+    margin-bottom: 0.85rem;
+  }
+
+  .volume-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.25rem;
+    font-weight: 600;
+  }
+
+  .symposium-controls {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .controls-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+  }
+
+  @media (min-width: 720px) {
+    .controls-row {
+      grid-template-columns: minmax(0, 2fr) minmax(14rem, 1fr);
+      align-items: end;
+    }
+  }
+
+  .control-search,
+  .control-theme {
+    min-width: 0;
+  }
+
+  .control-label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 0.4rem;
+  }
+
+  .control-input,
+  .control-select {
+    width: 100%;
+    min-width: 0;
+    min-height: 2.65rem;
+    padding: 0.45rem 0.75rem;
+    border: 1px solid var(--rule-strong);
+    border-radius: var(--radius-control);
+    background-color: var(--bg-page);
+    color: var(--text-primary);
+  }
+
+  .volume-filter-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+  }
+
+  .volume-filter-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+  }
+
+  .filter-btn {
+    min-height: 2.35rem;
+    padding: 0.35rem 0.8rem;
+    border: 1px solid var(--rule-strong);
+    border-radius: var(--radius-control);
+    background-color: var(--bg-page);
+    color: var(--text-secondary);
+    transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+  }
+
+  .filter-btn:hover,
+  .filter-btn:focus-visible {
+    color: var(--text-primary);
+    border-color: var(--accent);
+  }
+
+  .filter-btn[aria-pressed="true"] {
+    background-color: var(--accent);
+    border-color: var(--accent);
+    color: var(--accent-contrast);
+    font-weight: 600;
+  }
+
+  .results-count {
+    margin: 0;
+    color: var(--text-secondary);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .symposium-item-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 0.55rem;
+    color: var(--text-secondary);
+    margin-bottom: 0.35rem;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .meta-volume {
+    color: var(--brass);
+    font-weight: 600;
+  }
+
+  .symposium-item-title {
+    margin: 0 0 0.3rem;
+  }
+
+  .symposium-item-author {
+    margin: 0 0 0.45rem;
+    color: var(--text-primary);
+    font-weight: 600;
+  }
+
+  .symposium-item-abstract {
+    margin: 0;
+    max-width: 70ch;
+    color: var(--text-secondary);
+  }
+
+  .empty-state {
+    padding: 2rem 1rem;
+    border-top: 1px solid var(--rule);
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .empty-state p {
+    margin-bottom: 0.85rem;
+  }
+</style>

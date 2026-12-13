@@ -1,0 +1,38 @@
+{
+  "bookSlug": "temmavi-sistemler",
+  "bookTitle": "Hz. Ömer ve Modern Sistemler",
+  "author": "Prof. Dr. Süleyman Muhammed et-Temmâvî",
+  "slug": "kapak-ve-kunye",
+  "title": "Kapak ve Künye",
+  "chapterAuthor": "Prof. Dr. Süleyman Muhammed et-Temmâvî",
+  "wordCount": 11,
+  "readingMinutes": 1,
+  "html": "<h2 id=\"hz-omer-ve-modern-sistemler\">HZ. ÖMER VE MODERN SİSTEMLER</h2>\n<h2 id=\"s-muhammed-et-temmavi\">S. Muhammed et Temmavi</h2>\n<h2 id=\"kayihan-yayinlari\">KAYIHAN YAYINLARI</h2>",
+  "toc": [
+    {
+      "id": "hz-omer-ve-modern-sistemler",
+      "text": "HZ. ÖMER VE MODERN SİSTEMLER",
+      "level": 2
+    },
+    {
+      "id": "s-muhammed-et-temmavi",
+      "text": "S. Muhammed et Temmavi",
+      "level": 2
+    },
+    {
+      "id": "kayihan-yayinlari",
+      "text": "KAYIHAN YAYINLARI",
+      "level": 2
+    }
+  ],
+  "citation": {
+    "isnad": "Prof. Dr. Süleyman Muhammed et-Temmâvî, Hz. Ömer ve Modern Sistemler, Kayıhan Yayınları Tercümesi (Kayıhan Yayınları, 1988), \"Kapak ve Künye\".",
+    "apa": "Prof. Dr. Süleyman Muhammed et-Temmâvî (1988). Kapak ve Künye. İçinde Hz. Ömer ve Modern Sistemler. Kayıhan Yayınları.",
+    "footnote": "Prof. Dr. Süleyman Muhammed et-Temmâvî, Hz. Ömer ve Modern Sistemler, Kayıhan Yayınları Tercümesi, Kayıhan Yayınları, 1988, \"Kapak ve Künye\"."
+  },
+  "prev": null,
+  "next": {
+    "slug": "takdim-ve-mutercimin-notu",
+    "title": "Takdim ve Mütercimin Notu"
+  }
+}

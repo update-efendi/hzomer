@@ -1,0 +1,441 @@
+---
+import { getCollection } from 'astro:content';
+import PortalLayout from '../../layouts/PortalLayout.astro';
+import { withBase } from '../../utils/url';
+
+const entries = (await getCollection('ansiklopedi')).sort(
+  (a, b) => a.data.order - b.data.order
+);
+
+function countWords(markdown: string | undefined): number {
+  if (!markdown) return 0;
+  const plain = markdown
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/\[([^\]]+)\]\([^)]+\)/g, '$1')
+    .replace(/[#*_`>|-]+/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+  return plain ? plain.split(' ').length : 0;
+}
+
+const enriched = entries.map((entry) => {
+  const wordCount = countWords(entry.body);
+  const readingMinutes = Math.max(1, Math.round(wordCount / 200));
+  return {
+    ...entry,
+    wordCount,
+    readingMinutes,
+  };
+});
+
+const totalWords = enriched.reduce((sum, item) => sum + item.wordCount, 0);
+
+const periods: string[] = [];
+for (const item of enriched) {
+  if (!periods.includes(item.data.period)) {
+    periods.push(item.data.period);
+  }
+}
+
+const keywordCounts = new Map<string, number>();
+for (const item of enriched) {
+  for (const kw of item.data.keywords) {
+    keywordCounts.set(kw, (keywordCounts.get(kw) ?? 0) + 1);
+  }
+}
+const topKeywords = Array.from(keywordCounts.entries())
+  .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], 'tr'))
+  .slice(0, 14)
+  .map(([kw]) => kw);
+---
+
+<PortalLayout
+  title="Tematik Hz. Ömer Ansiklopedisi"
+  description="Hz. Ömer b. Hattâb'ın hayatını, hilâfetini, adalet ve devlet teşkilatını, fetihlerini, fıkıh mirasını ve farklı rivayet yaklaşımlarını inceleyen tematik ansiklopedi maddeleri."
+>
+  <section class="ansiklopedi-header">
+    <h1>Tematik Hz. Ömer Ansiklopedisi</h1>
+    <p class="ansiklopedi-intro">
+      Klasik siyer, tabakat ve tarih kaynakları ile çağdaş akademik araştırmalar ışığında hazırlanmış
+      {' '}{enriched.length} tematik madde ({totalWords.toLocaleString('tr-TR')} kelime). Her madde,
+      kaynak eserlerdeki farklı yaklaşımları ve doğrudan kütüphane bölüm bağlantılarını içerir.
+    </p>
+  </section>
+
+  <section class="ansiklopedi-filters" aria-label="Madde filtreleri">
+    <div class="filter-row">
+      <span class="filter-label" id="period-filter-label">Dönem ve tema:</span>
+      <div class="filter-btn-group" role="group" aria-labelledby="period-filter-label">
+        <button
+          type="button"
+          class="filter-btn"
+          data-period-btn=""
+          aria-pressed="true"
+        >
+          Tümü ({enriched.length})
+        </button>
+        {periods.map((period) => {
+          const count = enriched.filter((e) => e.data.period === period).length;
+          return (
+            <button
+              type="button"
+              class="filter-btn"
+              data-period-btn={period}
+              aria-pressed="false"
+            >
+              {period} ({count})
+            </button>
+          );
+        })}
+      </div>
+    </div>
+
+    {topKeywords.length > 0 && (
+      <div class="filter-row">
+        <span class="filter-label" id="keyword-filter-label">Konu başlıkları:</span>
+        <div class="filter-btn-group" role="group" aria-labelledby="keyword-filter-label">
+          <button
+            type="button"
+            class="filter-btn"
+            data-keyword-btn=""
+            aria-pressed="true"
+          >
+            Tüm konular
+          </button>
+          {topKeywords.map((kw) => (
+            <button
+              type="button"
+              class="filter-btn"
+              data-keyword-btn={kw}
+              aria-pressed="false"
+            >
+              {kw}
+            </button>
+          ))}
+        </div>
+      </div>
+    )}
+
+    <div class="filter-status-row">
+      <p class="filter-status" data-filter-status role="status" aria-live="polite">
+        {enriched.length} madde listeleniyor.
+      </p>
+      <button
+        type="button"
+        class="filter-reset-btn"
+        data-filter-reset
+        hidden
+      >
+        Filtreleri sıfırla
+      </button>
+    </div>
+  </section>
+
+  <ol class="editorial-list ansiklopedi-list" data-ansiklopedi-list>
+    {enriched.map((entry) => {
+      const orderLabel = String(entry.data.order).padStart(2, '0');
+      const href = withBase(`/ansiklopedi/${entry.data.slug}/`);
+      return (
+        <li
+          class="ansiklopedi-item"
+          data-period={entry.data.period}
+          data-keywords={entry.data.keywords.join('|')}
+        >
+          <div class="ansiklopedi-item-meta">
+            <span class="ansiklopedi-order">Madde {orderLabel}</span>
+            <span aria-hidden="true">·</span>
+            <span>{entry.data.period}</span>
+            <span aria-hidden="true">·</span>
+            <span>Yaklaşık {entry.readingMinutes} dk okuma ({entry.wordCount.toLocaleString('tr-TR')} kelime)</span>
+          </div>
+
+          <h2 class="ansiklopedi-item-title">
+            <a href={href}>{entry.data.title}</a>
+          </h2>
+
+          <p class="ansiklopedi-item-subtitle">{entry.data.subtitle}</p>
+          <p class="ansiklopedi-item-summary">{entry.data.summary}</p>
+
+          <p class="ansiklopedi-item-keywords">
+            <span class="keywords-heading">Kavramlar:</span>{' '}
+            {entry.data.keywords.join(', ')}
+          </p>
+        </li>
+      );
+    })}
+  </ol>
+
+  <p class="ansiklopedi-empty" data-empty-state hidden>
+    Seçilen dönem ve konu ölçütlerine uyan ansiklopedi maddesi bulunamadı.
+  </p>
+</PortalLayout>
+
+<style>
+  .ansiklopedi-header {
+    max-width: var(--measure-prose);
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .ansiklopedi-header h1 {
+    margin-bottom: 0.75rem;
+  }
+
+  .ansiklopedi-intro {
+    color: var(--text-secondary);
+    font-size: var(--text-body);
+    line-height: 1.6;
+    margin: 0;
+  }
+
+  .ansiklopedi-filters {
+    padding-block: 1.25rem;
+    border-bottom: 1px solid var(--rule);
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+  }
+
+  .filter-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.5rem 0.9rem;
+  }
+
+  .filter-label {
+    color: var(--text-secondary);
+    font-weight: 600;
+    min-width: 9rem;
+  }
+
+  .filter-btn-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    flex: 1 1 20rem;
+  }
+
+  .filter-btn {
+    min-height: 2.25rem;
+    padding: 0.35rem 0.75rem;
+    border: 1px solid var(--rule-strong);
+    border-radius: var(--radius-control);
+    background-color: var(--bg-page);
+    color: var(--text-primary);
+    line-height: 1.25;
+    transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+  }
+
+  .filter-btn:hover,
+  .filter-btn:focus-visible {
+    background-color: var(--bg-surface);
+    border-color: var(--accent);
+  }
+
+  .filter-btn[aria-pressed="true"] {
+    background-color: var(--accent);
+    border-color: var(--accent);
+    color: var(--accent-contrast);
+    font-weight: 600;
+  }
+
+  .filter-status-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding-top: 0.25rem;
+  }
+
+  .filter-status {
+    margin: 0;
+    color: var(--text-secondary);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .filter-reset-btn {
+    border: 0;
+    background: transparent;
+    padding: 0.25rem 0.4rem;
+    color: var(--accent);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+
+  .filter-reset-btn:hover,
+  .filter-reset-btn:focus-visible {
+    color: var(--accent-hover);
+  }
+
+  .ansiklopedi-list {
+    border-top: 0;
+  }
+
+  .ansiklopedi-item {
+    padding-block: 1.5rem;
+  }
+
+  .ansiklopedi-item[hidden] {
+    display: none;
+  }
+
+  .ansiklopedi-item-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 0.55rem;
+    color: var(--text-secondary);
+    font-variant-numeric: tabular-nums;
+    margin-bottom: 0.45rem;
+  }
+
+  .ansiklopedi-order {
+    color: var(--brass);
+    font-weight: 600;
+  }
+
+  .ansiklopedi-item-title {
+    margin-bottom: 0.35rem;
+  }
+
+  .ansiklopedi-item-title a {
+    color: var(--text-primary);
+    text-decoration: none;
+  }
+
+  .ansiklopedi-item-title a:hover,
+  .ansiklopedi-item-title a:focus-visible {
+    color: var(--accent);
+    text-decoration: underline;
+  }
+
+  .ansiklopedi-item-subtitle {
+    font-family: var(--font-serif);
+    color: var(--text-secondary);
+    font-size: var(--text-body);
+    margin-bottom: 0.55rem;
+  }
+
+  .ansiklopedi-item-summary {
+    max-width: var(--measure-prose);
+    margin-bottom: 0.65rem;
+  }
+
+  .ansiklopedi-item-keywords {
+    color: var(--text-secondary);
+    margin: 0;
+  }
+
+  .keywords-heading {
+    font-weight: 600;
+  }
+
+  .ansiklopedi-empty {
+    padding-block: 2rem;
+    color: var(--text-secondary);
+  }
+</style>
+
+<script>
+  (function () {
+    const periodBtns = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-period-btn]'));
+    const keywordBtns = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-keyword-btn]'));
+    const items = Array.from(document.querySelectorAll<HTMLLIElement>('.ansiklopedi-item'));
+    const statusEl = document.querySelector<HTMLElement>('[data-filter-status]');
+    const resetBtn = document.querySelector<HTMLButtonElement>('[data-filter-reset]');
+    const emptyEl = document.querySelector<HTMLElement>('[data-empty-state]');
+
+    if (items.length === 0) return;
+
+    let selectedPeriod = '';
+    let selectedKeyword = '';
+
+    function readFromUrl() {
+      const params = new URLSearchParams(window.location.search);
+      const donem = params.get('donem') || '';
+      const konu = params.get('konu') || '';
+      selectedPeriod = periodBtns.some((b) => (b.dataset.periodBtn || '') === donem) ? donem : '';
+      selectedKeyword = keywordBtns.some((b) => (b.dataset.keywordBtn || '') === konu) ? konu : '';
+    }
+
+    function writeToUrl() {
+      const url = new URL(window.location.href);
+      if (selectedPeriod) url.searchParams.set('donem', selectedPeriod);
+      else url.searchParams.delete('donem');
+
+      if (selectedKeyword) url.searchParams.set('konu', selectedKeyword);
+      else url.searchParams.delete('konu');
+
+      window.history.replaceState({}, '', url.toString());
+    }
+
+    function applyFilter(updateUrl: boolean) {
+      let visibleCount = 0;
+
+      for (const item of items) {
+        const itemPeriod = item.dataset.period || '';
+        const itemKeywords = (item.dataset.keywords || '').split('|').filter(Boolean);
+
+        const matchPeriod = !selectedPeriod || itemPeriod === selectedPeriod;
+        const matchKeyword = !selectedKeyword || itemKeywords.includes(selectedKeyword);
+        const visible = matchPeriod && matchKeyword;
+
+        item.hidden = !visible;
+        if (visible) visibleCount += 1;
+      }
+
+      for (const btn of periodBtns) {
+        btn.setAttribute('aria-pressed', (btn.dataset.periodBtn || '') === selectedPeriod ? 'true' : 'false');
+      }
+      for (const btn of keywordBtns) {
+        btn.setAttribute('aria-pressed', (btn.dataset.keywordBtn || '') === selectedKeyword ? 'true' : 'false');
+      }
+
+      const isFiltered = Boolean(selectedPeriod || selectedKeyword);
+      if (resetBtn) resetBtn.hidden = !isFiltered;
+      if (emptyEl) emptyEl.hidden = visibleCount > 0;
+
+      if (statusEl) {
+        if (isFiltered) {
+          const parts = [];
+          if (selectedPeriod) parts.push(`Dönem: ${selectedPeriod}`);
+          if (selectedKeyword) parts.push(`Konu: ${selectedKeyword}`);
+          statusEl.textContent = `${visibleCount} / ${items.length} madde gösteriliyor (${parts.join(', ')}).`;
+        } else {
+          statusEl.textContent = `${items.length} madde listeleniyor.`;
+        }
+      }
+
+      if (updateUrl) writeToUrl();
+    }
+
+    periodBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        selectedPeriod = btn.dataset.periodBtn || '';
+        applyFilter(true);
+      });
+    });
+
+    keywordBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        selectedKeyword = btn.dataset.keywordBtn || '';
+        applyFilter(true);
+      });
+    });
+
+    resetBtn?.addEventListener('click', () => {
+      selectedPeriod = '';
+      selectedKeyword = '';
+      applyFilter(true);
+    });
+
+    window.addEventListener('popstate', () => {
+      readFromUrl();
+      applyFilter(false);
+    });
+
+    readFromUrl();
+    applyFilter(false);
+  })();
+</script>

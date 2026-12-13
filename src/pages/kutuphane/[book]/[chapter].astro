@@ -1,0 +1,83 @@
+---
+import fs from 'node:fs';
+import path from 'node:path';
+import ReaderLayout from '../../../layouts/ReaderLayout.astro';
+import catalog from '../../../data/catalog.json';
+
+interface ChapterData {
+  bookSlug: string;
+  bookTitle: string;
+  author: string;
+  slug: string;
+  title: string;
+  chapterAuthor?: string;
+  wordCount: number;
+  readingMinutes: number;
+  html: string;
+  toc: Array<{ id: string; text: string; level: number }>;
+  citation: {
+    isnad: string;
+    apa: string;
+    footnote: string;
+  };
+  prev: { slug: string; title: string } | null;
+  next: { slug: string; title: string } | null;
+}
+
+export function getStaticPaths() {
+  const paths = [];
+  for (const book of catalog.books) {
+    for (const chapter of book.chapters) {
+      paths.push({
+        params: {
+          book: book.slug,
+          chapter: chapter.slug,
+        },
+        props: {
+          book,
+          chapterSlug: chapter.slug,
+        },
+      });
+    }
+  }
+  return paths;
+}
+
+const { book, chapterSlug } = Astro.props;
+const chapterPath = path.resolve(
+  process.cwd(),
+  'src/data/books',
+  book.slug,
+  `${chapterSlug}.json`
+);
+const data = JSON.parse(fs.readFileSync(chapterPath, 'utf8')) as ChapterData;
+const authorFilter = data.chapterAuthor || book.author;
+---
+
+<ReaderLayout
+  title={data.title}
+  description={`${book.title}: ${data.title} (${authorFilter})`}
+  bookTitle={data.bookTitle || book.title}
+  bookSlug={book.slug}
+  chapterSlug={data.slug}
+  author={data.author || book.author}
+  chapterAuthor={data.chapterAuthor}
+  readingMinutes={data.readingMinutes}
+  wordCount={data.wordCount}
+  chapters={book.chapters}
+  toc={data.toc || []}
+  citation={data.citation}
+  prev={data.prev}
+  next={data.next}
+  baseChapterPath={`/kutuphane/${book.slug}`}
+  breadcrumbParent={{ label: 'Kütüphane', path: '/kutuphane/' }}
+  pagefindFilters={{ tur: 'Kütüphane' }}
+>
+  <div data-pagefind-filter="eser[data-pf-eser]" data-pf-eser={book.title}>
+    <div
+      data-pagefind-filter="yazar[data-pf-yazar]"
+      data-pf-yazar={authorFilter}
+      set:html={data.html}
+    />
+  </div>
+</ReaderLayout>

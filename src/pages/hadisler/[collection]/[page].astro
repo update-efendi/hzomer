@@ -1,0 +1,65 @@
+---
+import fs from 'node:fs';
+import path from 'node:path';
+import hadithsIndex from '../../../data/hadiths-index.json';
+import HadithCollectionView, {
+  type CollectionMeta,
+  type HadithItem,
+} from '../_HadithCollectionView.astro';
+
+export async function getStaticPaths() {
+  const PAGE_SIZE = 75;
+  const CHUNK_THRESHOLD = 120;
+  const dataDir = path.resolve(process.cwd(), 'src/data/hadiths');
+  const collections = hadithsIndex.collections as CollectionMeta[];
+
+  const paths: Array<{
+    params: { collection: string; page: string };
+    props: {
+      collectionMeta: CollectionMeta;
+      items: HadithItem[];
+      allBooks: string[];
+      currentPage: number;
+      totalPages: number;
+      pageSize: number;
+    };
+  }> = [];
+
+  for (const colMeta of collections) {
+    const filePath = path.join(dataDir, `${colMeta.slug}.json`);
+    const allItems = JSON.parse(fs.readFileSync(filePath, 'utf-8')) as HadithItem[];
+    if (allItems.length <= CHUNK_THRESHOLD) continue;
+
+    const totalPages = Math.ceil(allItems.length / PAGE_SIZE);
+    for (let pageNum = 2; pageNum <= totalPages; pageNum++) {
+      const start = (pageNum - 1) * PAGE_SIZE;
+      const pageItems = allItems.slice(start, start + PAGE_SIZE);
+      const pageBooks = Array.from(new Set(pageItems.map((h) => h.bookName))).filter(Boolean);
+      paths.push({
+        params: { collection: colMeta.slug, page: String(pageNum) },
+        props: {
+          collectionMeta: colMeta,
+          items: pageItems,
+          allBooks: pageBooks,
+          currentPage: pageNum,
+          totalPages,
+          pageSize: PAGE_SIZE,
+        },
+      });
+    }
+  }
+
+  return paths;
+}
+
+const { collectionMeta, items, allBooks, currentPage, totalPages, pageSize } = Astro.props;
+---
+
+<HadithCollectionView
+  collectionMeta={collectionMeta}
+  items={items}
+  allBooks={allBooks}
+  currentPage={currentPage}
+  totalPages={totalPages}
+  pageSize={pageSize}
+/>

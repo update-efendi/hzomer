@@ -1,0 +1,450 @@
+---
+import PortalLayout from '../layouts/PortalLayout.astro';
+import { withBase } from '../utils/url';
+
+const ansiklopediHref = withBase('/ansiklopedi/');
+const kutuphaneHref = withBase('/kutuphane/');
+const hadislerHref = withBase('/hadisler/');
+const baseUrl = import.meta.env.BASE_URL || '/';
+---
+
+<PortalLayout
+  title="Yer İmleri"
+  description="Kaydettiğiniz ansiklopedi maddeleri, kitap bölümleri ve hadis rivayetlerini yönetin, Markdown veya JSON kaynakça olarak dışa aktarın."
+>
+  <article class="bookmarks-page">
+    <header class="page-intro">
+      <h1>Yer İmleri</h1>
+      <p class="page-lead">
+        Okuma sırasında kaydettiğiniz ansiklopedi maddeleri, kitap bölümleri ve hadis rivayetleri tarayıcınızın yerel belleğinde (<code>hz_omer_bookmarks</code>) saklanır. Kayıtlı listenizi tek tıkla Markdown veya JSON kaynakça olarak dışa aktarabilirsiniz.
+      </p>
+    </header>
+
+    <section class="bookmarks-toolbar" aria-label="Yer imleri işlemleri">
+      <p class="bookmarks-status" id="bookmarks-status" role="status" aria-live="polite">
+        Yer imleri yükleniyor...
+      </p>
+
+      <div class="bookmarks-actions" id="bookmarks-actions" hidden>
+        <button type="button" class="btn-secondary" id="export-md-btn">
+          Dışa Aktar (Markdown)
+        </button>
+        <button type="button" class="btn-secondary" id="export-json-btn">
+          Dışa Aktar (JSON)
+        </button>
+        <button type="button" class="btn-secondary btn-danger-outline" id="clear-all-open-btn" aria-haspopup="dialog">
+          Tümünü Temizle
+        </button>
+      </div>
+    </section>
+
+    <section class="bookmarks-empty" id="bookmarks-empty" hidden>
+      <h2>Henüz kayıtlı yer iminiz yok</h2>
+      <p>
+        Araştırma sırasında sık başvuracağınız metinleri kaydetmek için herhangi bir ansiklopedi maddesinde, kitap bölümünde veya hadis kaydında yer alan <strong>Yer İmlerine Ekle</strong> düğmesini kullanabilirsiniz.
+      </p>
+      <ul class="empty-links">
+        <li><a href={ansiklopediHref}>Tematik Ansiklopedi'ye Göz At</a></li>
+        <li><a href={kutuphaneHref}>Tam Metin Kütüphane'yi İncele</a></li>
+        <li><a href={hadislerHref}>Hadis Külliyatı'na Git</a></li>
+      </ul>
+    </section>
+
+    <ul class="editorial-list bookmarks-list" id="bookmarks-list" aria-label="Kayıtlı yer imleri" hidden></ul>
+
+    <dialog id="clear-bookmarks-dialog" closedby="any" aria-labelledby="clear-dialog-title">
+      <div class="clear-dialog-inner">
+        <h1 id="clear-dialog-title" class="clear-dialog-title">Tüm Yer İmlerini Sil</h1>
+        <p class="clear-dialog-desc">
+          Tarayıcınızda kayıtlı bütün yer imleri kalıcı olarak silinecektir. Bu işlemden önce isterseniz listenizi Markdown veya JSON olarak dışa aktarabilirsiniz.
+        </p>
+        <div class="clear-dialog-actions">
+          <form method="dialog">
+            <button type="submit" class="btn-secondary">Vazgeç</button>
+          </form>
+          <button type="button" class="btn-primary" id="clear-all-confirm-btn">
+            Evet, Tümünü Sil
+          </button>
+        </div>
+      </div>
+    </dialog>
+  </article>
+</PortalLayout>
+
+<style>
+  .bookmarks-page {
+    max-width: 960px;
+  }
+
+  .page-intro {
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid var(--rule);
+    margin-bottom: 1.5rem;
+  }
+
+  .page-lead {
+    margin-top: 0.75rem;
+    margin-bottom: 0;
+    max-width: 68ch;
+    color: var(--text-secondary);
+    font-size: 1.0625rem;
+    line-height: 1.6;
+  }
+
+  .page-lead code {
+    font-size: 0.92em;
+    padding: 0.1rem 0.35rem;
+    border: 1px solid var(--rule);
+    background-color: var(--bg-surface);
+    border-radius: 2px;
+  }
+
+  .bookmarks-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.85rem 1.25rem;
+    padding-bottom: 1.25rem;
+    border-bottom: 1px solid var(--rule);
+    margin-bottom: 0.5rem;
+  }
+
+  .bookmarks-status {
+    margin: 0;
+    color: var(--text-secondary);
+    font-size: 0.98rem;
+  }
+
+  .bookmarks-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .bookmarks-actions[hidden],
+  .bookmarks-empty[hidden],
+  .bookmarks-list[hidden] {
+    display: none;
+  }
+
+  .bookmarks-empty {
+    margin-top: 1.5rem;
+    padding: 1.5rem;
+    border: 1px solid var(--rule);
+    background-color: var(--bg-surface);
+    max-width: 64ch;
+  }
+
+  .bookmarks-empty h2 {
+    font-size: var(--text-h3);
+    margin-bottom: 0.5rem;
+  }
+
+  .bookmarks-empty p {
+    color: var(--text-secondary);
+    line-height: 1.62;
+  }
+
+  .empty-links {
+    list-style: none;
+    margin: 1rem 0 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.35rem;
+  }
+
+  .bookmark-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 0.85rem 1.5rem;
+  }
+
+  .bookmark-info {
+    flex: 1 1 20rem;
+    min-width: 0;
+  }
+
+  .bookmark-book {
+    margin: 0 0 0.25rem;
+    color: var(--text-secondary);
+    font-size: 0.94rem;
+  }
+
+  .bookmark-title {
+    font-family: var(--font-serif);
+    font-size: var(--text-h3);
+    font-weight: 600;
+    margin: 0 0 0.3rem;
+    line-height: 1.3;
+  }
+
+  .bookmark-meta {
+    margin: 0;
+    color: var(--text-secondary);
+    font-size: 0.92rem;
+  }
+
+  .bookmark-date {
+    color: var(--brass);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .bookmark-controls {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    flex-shrink: 0;
+  }
+
+  .clear-dialog-inner {
+    padding: 1.5rem;
+  }
+
+  .clear-dialog-title {
+    font-size: var(--text-h2);
+    margin-bottom: 0.65rem;
+  }
+
+  .clear-dialog-desc {
+    color: var(--text-secondary);
+    line-height: 1.6;
+    margin-bottom: 1.35rem;
+  }
+
+  .clear-dialog-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 0.6rem;
+  }
+</style>
+
+<script define:vars={{ baseUrl }}>
+  (function () {
+    const BOOKMARK_KEY = 'hz_omer_bookmarks';
+    const statusEl = document.getElementById('bookmarks-status');
+    const actionsEl = document.getElementById('bookmarks-actions');
+    const emptyEl = document.getElementById('bookmarks-empty');
+    const listEl = document.getElementById('bookmarks-list');
+
+    const exportMdBtn = document.getElementById('export-md-btn');
+    const exportJsonBtn = document.getElementById('export-json-btn');
+    const clearOpenBtn = document.getElementById('clear-all-open-btn');
+    const clearConfirmBtn = document.getElementById('clear-all-confirm-btn');
+    const clearDialog = document.getElementById('clear-bookmarks-dialog');
+
+    function resolveHref(rawHref) {
+      if (!rawHref) return baseUrl || '/';
+      if (/^(https?:)?\/\//i.test(rawHref)) return rawHref;
+      const cleanBase = baseUrl.endsWith('/') ? baseUrl.slice(0, -1) : baseUrl;
+      if (cleanBase && rawHref.startsWith(cleanBase + '/')) {
+        return rawHref;
+      }
+      const norm = rawHref.startsWith('/') ? rawHref : `/${rawHref}`;
+      return `${cleanBase}${norm}` || '/';
+    }
+
+    function loadBookmarks() {
+      try {
+        const raw = localStorage.getItem(BOOKMARK_KEY);
+        if (!raw) return [];
+        const parsed = JSON.parse(raw);
+        return Array.isArray(parsed) ? parsed : [];
+      } catch {
+        return [];
+      }
+    }
+
+    function saveBookmarks(items) {
+      try {
+        localStorage.setItem(BOOKMARK_KEY, JSON.stringify(items));
+      } catch {}
+    }
+
+    function formatDate(iso) {
+      if (!iso) return '';
+      try {
+        const d = new Date(iso);
+        if (Number.isNaN(d.getTime())) return '';
+        return d.toLocaleDateString('tr-TR', {
+          year: 'numeric',
+          month: 'long',
+          day: 'numeric',
+        });
+      } catch {
+        return '';
+      }
+    }
+
+    function render() {
+      const items = loadBookmarks();
+      if (!listEl || !emptyEl || !actionsEl || !statusEl) return;
+
+      listEl.innerHTML = '';
+
+      if (items.length === 0) {
+        statusEl.textContent = 'Kayıtlı yer imi bulunmuyor.';
+        actionsEl.setAttribute('hidden', '');
+        listEl.setAttribute('hidden', '');
+        emptyEl.removeAttribute('hidden');
+        return;
+      }
+
+      statusEl.textContent = `Toplam ${items.length} kayıtlı yer imi listeleniyor.`;
+      actionsEl.removeAttribute('hidden');
+      emptyEl.setAttribute('hidden', '');
+      listEl.removeAttribute('hidden');
+
+      items.forEach((item, index) => {
+        const li = document.createElement('li');
+        li.className = 'bookmark-row';
+
+        const info = document.createElement('div');
+        info.className = 'bookmark-info';
+
+        const bookP = document.createElement('p');
+        bookP.className = 'bookmark-book';
+        bookP.textContent = item.bookTitle || item.bookSlug || 'Kaynak';
+
+        const titleH2 = document.createElement('h2');
+        titleH2.className = 'bookmark-title';
+        const link = document.createElement('a');
+        link.href = resolveHref(item.href);
+        link.textContent = item.title || item.chapterSlug || 'Başlıksız kayıt';
+        titleH2.appendChild(link);
+
+        const metaP = document.createElement('p');
+        metaP.className = 'bookmark-meta';
+        const parts = [];
+        if (item.author) parts.push(item.author);
+        const formatted = formatDate(item.savedAt);
+        if (formatted) parts.push(`Kayıt: ${formatted}`);
+        metaP.textContent = parts.join(' · ');
+
+        info.appendChild(bookP);
+        info.appendChild(titleH2);
+        if (parts.length > 0) info.appendChild(metaP);
+
+        const controls = document.createElement('div');
+        controls.className = 'bookmark-controls';
+
+        const removeBtn = document.createElement('button');
+        removeBtn.type = 'button';
+        removeBtn.className = 'btn-secondary';
+        removeBtn.textContent = 'Kaldır';
+        removeBtn.setAttribute('aria-label', `Kaldır: ${item.title || item.chapterSlug || 'Yer imi'}`);
+        removeBtn.addEventListener('click', () => {
+          const current = loadBookmarks();
+          const filtered = current.filter(
+            (entry, i) =>
+              !(
+                i === index ||
+                (entry.bookSlug === item.bookSlug && entry.chapterSlug === item.chapterSlug)
+              )
+          );
+          saveBookmarks(filtered);
+          render();
+        });
+
+        controls.appendChild(removeBtn);
+        li.appendChild(info);
+        li.appendChild(controls);
+        listEl.appendChild(li);
+      });
+    }
+
+    function downloadFile(filename, content, mimeType) {
+      const blob = new Blob([content], { type: mimeType });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+    }
+
+    exportMdBtn?.addEventListener('click', () => {
+      const items = loadBookmarks();
+      if (items.length === 0) return;
+      const lines = [
+        '# Hz. Ömer Akademik Portalı: Kayıtlı Kaynakça',
+        '',
+        `Oluşturulma Tarihi: ${new Date().toLocaleDateString('tr-TR')}`,
+        `Toplam Kayıt: ${items.length}`,
+        '',
+      ];
+      items.forEach((item, idx) => {
+        const fullUrl = new URL(resolveHref(item.href), window.location.origin).toString();
+        const dateStr = formatDate(item.savedAt);
+        lines.push(`${idx + 1}. **${item.title || item.chapterSlug}**`);
+        if (item.bookTitle) lines.push(`   - Eser: ${item.bookTitle}`);
+        if (item.author) lines.push(`   - Yazar / Müellif: ${item.author}`);
+        lines.push(`   - Bağlantı: ${fullUrl}`);
+        if (dateStr) lines.push(`   - Kayıt Tarihi: ${dateStr}`);
+        lines.push('');
+      });
+      downloadFile('hz-omer-yer-imleri.md', lines.join('\n'), 'text/markdown;charset=utf-8');
+    });
+
+    exportJsonBtn?.addEventListener('click', () => {
+      const items = loadBookmarks();
+      if (items.length === 0) return;
+      const payload = {
+        exportedAt: new Date().toISOString(),
+        portal: 'Hz. Ömer Akademik Portalı',
+        count: items.length,
+        bookmarks: items,
+      };
+      downloadFile(
+        'hz-omer-yer-imleri.json',
+        JSON.stringify(payload, null, 2),
+        'application/json;charset=utf-8'
+      );
+    });
+
+    if (clearDialog && clearOpenBtn) {
+      clearOpenBtn.addEventListener('click', () => {
+        if (typeof clearDialog.showModal === 'function') {
+          clearDialog.showModal();
+        }
+      });
+
+      if (!('closedBy' in HTMLDialogElement.prototype)) {
+        const isOutside = (e) => {
+          const r = clearDialog.getBoundingClientRect();
+          return (
+            e.clientX < r.left ||
+            e.clientX > r.right ||
+            e.clientY < r.top ||
+            e.clientY > r.bottom
+          );
+        };
+        let pressedOutside = false;
+        clearDialog.addEventListener('pointerdown', (e) => {
+          pressedOutside = isOutside(e);
+        });
+        clearDialog.addEventListener('pointerup', (e) => {
+          if (pressedOutside && isOutside(e)) clearDialog.close();
+        });
+      }
+
+      clearConfirmBtn?.addEventListener('click', () => {
+        saveBookmarks([]);
+        clearDialog.close();
+        render();
+      });
+    }
+
+    window.addEventListener('storage', (e) => {
+      if (e.key === BOOKMARK_KEY) render();
+    });
+
+    render();
+  })();
+</script>

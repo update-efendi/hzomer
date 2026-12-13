@@ -1,0 +1,1431 @@
+[
+  {
+    "id": "dogum",
+    "hijri": "H.Ö. 40–42",
+    "gregorian": "581–583 M.",
+    "period": "Cahiliye & Mekke",
+    "title": "Mekke'de Doğumu ve Nesebi",
+    "summary": "Kureyş'in Adîoğulları kolundan Hattâb b. Nüfeyl ile Mahzûmoğulları'ndan Hanteme bint Hâşim'in oğlu olarak Mekke'de dünyaya geldi. Adîoğulları kabilesi Kureyş içinde elçilik (sefâret) ve hakemlik görevlerini yürütüyordu.",
+    "alternateDating": "Rivayetlerin çoğunluğu Fil Vak'ası'ndan 13 yıl sonra (yaklaşık 583 M.) veya Büyük Ficar Savaşı'ndan dört yıl önce (yaklaşık 581/584 M.) doğduğunu kaydeder; 581–585 M. aralığı kaynaklarda birlikte zikredilir.",
+    "links": [
+      {
+        "label": "Ansiklopedi: Hayatı ve Nesebi",
+        "path": "/ansiklopedi/01-hayati-ve-nesebi/"
+      },
+      {
+        "label": "Sallâbî: Ömer'in Mekke Hayatı",
+        "path": "/kutuphane/sallabi/omer-r-a-in-mekke-hayati-2/"
+      },
+      {
+        "label": "Köse: Kabilesi ve İslam Öncesi",
+        "path": "/kutuphane/kose-hz-omer/1-2-kabilesi-ailesi-ve-islam-oncesi-hayati/"
+      }
+    ],
+    "location": {
+      "name": "Mekke",
+      "modernLocation": "Mekke, Suudi Arabistan",
+      "lat": 21.4225,
+      "lng": 39.8262,
+      "region": "Hicaz",
+      "haritaId": "mekke"
+    }
+  },
+  {
+    "id": "cahiliye-egitim-sefaret",
+    "hijri": "H.Ö. 20–15",
+    "gregorian": "602–607 M.",
+    "period": "Cahiliye & Mekke",
+    "title": "Okuma-Yazma, Ukâz Panayırı ve Kureyş Sefâreti",
+    "summary": "Çocukluk ve gençlik yıllarında Mekke'de okuma yazma öğrenen sayılı kişilerden biri oldu; nesep ilmi, hitabet, binicilik ve Ukâz panayırındaki güreşlerde öne çıktı. Kureyş'in dış ilişkilerinde ve kabileler arası anlaşmazlıklarda sefirlik (elçilik) görevini üstlendi.",
+    "links": [
+      {
+        "label": "Sempozyum C.1: İslam Öncesi Hayatı",
+        "path": "/kutuphane/sempozyum-1/hz-omer-in-islam-oncesi-hayati/"
+      },
+      {
+        "label": "Balcı: Diplomasi Kurumu ve Sefâret",
+        "path": "/kutuphane/balci-diplomasi/giris-devam-kurum-olarak-diplomasinin-dogusu/"
+      }
+    ],
+    "location": {
+      "name": "Mekke / Ukâz",
+      "modernLocation": "Mekke ve Ukâz (Tâif Yakını), Suudi Arabistan",
+      "lat": 21.35,
+      "lng": 40.05,
+      "region": "Hicaz",
+      "haritaId": "mekke"
+    }
+  },
+  {
+    "id": "ticaret-sam-seferleri",
+    "hijri": "H.Ö. 15–10",
+    "gregorian": "607–612 M.",
+    "period": "Cahiliye & Mekke",
+    "title": "Şam ve Yemen Ticaret Kervanlarına Katılımı",
+    "summary": "Gençliğinde Kureyş'in kışın Yemen'e, yazın Şam'a giden ticaret kervanlarıyla yolculuk yaptı. Bu seferler ona daha sonraki devlet ve diplomasi yıllarında Şam ve Bizans coğrafyasını yakından tanıma imkânı sağladı.",
+    "links": [
+      {
+        "label": "Ağırakça: Doğumundan Hilâfetine",
+        "path": "/kutuphane/agirakca-hz-omer/i-bolum-dogumundan-hilafetine-kadar-omer-ibnu-l-hattab/"
+      }
+    ],
+    "location": {
+      "name": "Şam Ticaret Hattı (Busrâ)",
+      "modernLocation": "Busrâ eş-Şâm / Güney Suriye",
+      "lat": 32.5175,
+      "lng": 36.482,
+      "region": "Şam",
+      "haritaId": "sam"
+    }
+  },
+  {
+    "id": "nubuvet-baslangic-sert-tutum",
+    "hijri": "H.Ö. 13–7",
+    "gregorian": "610–615 M.",
+    "period": "Cahiliye & Mekke",
+    "title": "İslâm'ın İlk Yıllarında Muhalefeti",
+    "summary": "Vahyin ilk yıllarında atalarının dinine bağlılığı sebebiyle yeni davete sert tepki gösterdi; kabilesinden İslâm'a giren Saîd b. Zeyd ve kız kardeşi Fâtıma gibi kimselere ve Lübeyne gibi köle Müslümanlara baskı uyguladı.",
+    "links": [
+      {
+        "label": "Köse: İslamiyet'i Kabulü",
+        "path": "/kutuphane/kose-hz-omer/3-5-islamiyet-i-kabulu-mekke-ve-hicreti/"
+      },
+      {
+        "label": "Sempozyum C.1: Müslüman Olmasını Geciktiren Sebepler",
+        "path": "/kutuphane/sempozyum-1/hz-omer-in-musluman-olmasini-geciktiren-sebepler-ve-musluman-olm/"
+      }
+    ],
+    "location": {
+      "name": "Mekke",
+      "modernLocation": "Mekke, Suudi Arabistan",
+      "lat": 21.4225,
+      "lng": 39.8262,
+      "region": "Hicaz",
+      "haritaId": "mekke"
+    }
+  },
+  {
+    "id": "habesistan-hicreti-karsilasma",
+    "hijri": "H.Ö. 8–7",
+    "gregorian": "615 M.",
+    "period": "Cahiliye & Mekke",
+    "title": "Habeşistan Muhacirleri ile Karşılaşması",
+    "summary": "Habeşistan'a hicret etmek üzere hazırlanan Âmir b. Rebîa'nın eşi Leylâ bint Ebî Hasme ile karşılaştığında gösterdiği yumuşama, Müslümanların gördüğü zulümden etkilenmeye başladığının ilk işaretlerinden biri sayıldı.",
+    "links": [
+      {
+        "label": "Sallâbî: Müslüman Oluşu ve Hicreti",
+        "path": "/kutuphane/sallabi/musluman-olusu-ve-hi-creti/"
+      }
+    ],
+    "location": {
+      "name": "Mekke (Habeşistan Yolu)",
+      "modernLocation": "Mekke Batısı / Cidde Çıkışı, Suudi Arabistan",
+      "lat": 21.45,
+      "lng": 39.65,
+      "region": "Hicaz",
+      "haritaId": "mekke"
+    }
+  },
+  {
+    "id": "musluman-olusu",
+    "hijri": "Zilhicce H.Ö. 7 / Nübüvvetin 6. Yılı",
+    "gregorian": "616 M.",
+    "period": "Cahiliye & Mekke",
+    "title": "İslâm'ı Kabul Etmesi ve Dâru'l-Erkam'a Gitmesi",
+    "summary": "Hz. Peygamber'in \"Allah'ım! İslâm'ı Ömer b. Hattâb veya Amr b. Hişâm ile güçlendir\" duasının ardından, kız kardeşi Fâtıma ve eniştesi Saîd b. Zeyd'in evinde Tâhâ Sûresi'nin ilk âyetlerini dinleyerek Dâru'l-Erkam'da Müslüman oldu. Onun katılımıyla Müslümanlar Kâbe'de açıktan namaz kılmaya başladı.",
+    "alternateDating": "Klasik kaynakların çoğunluğu Nübüvvetin 6. yılı Zilhicce (616 M.) tarihini esas alırken, bazı rivayetlerde bi'setin 5. yılı veya 7. yılı da zikredilir.",
+    "links": [
+      {
+        "label": "Ansiklopedi: İslâm'ı Kabulü ve Hicret",
+        "path": "/ansiklopedi/02-islami-kabulu-ve-hicret/"
+      },
+      {
+        "label": "Sempozyum C.1: Mütearız Rivayetlerin Değerlendirilmesi",
+        "path": "/kutuphane/sempozyum-1/hz-omer-in-musluman-olmasiyla-ilgili-muteariz-rivayetlerin-hadis/"
+      },
+      {
+        "label": "Nu'mânî: Nesebi ve Müslüman Oluşu",
+        "path": "/kutuphane/numani-hz-omer/i-iii-bolum-nesebi-musluman-olusu-ve-hicreti/"
+      }
+    ],
+    "location": {
+      "name": "Dâru'l-Erkam (Safâ Tepesi, Mekke)",
+      "modernLocation": "Mekke (Mescid-i Harâm Çevresi), Suudi Arabistan",
+      "lat": 21.4235,
+      "lng": 39.8275,
+      "region": "Hicaz",
+      "haritaId": "mekke"
+    }
+  },
+  {
+    "id": "siib-ebi-talib-boykotu",
+    "hijri": "H.Ö. 6–3",
+    "gregorian": "616–619 M.",
+    "period": "Cahiliye & Mekke",
+    "title": "Mekke Boykot Yılları ve Açıktan İbadet",
+    "summary": "Müslüman olmasının ardından müşriklere karşı safını netleştirdi; Kureyş'in Hâşimoğulları ve Müslümanlara uyguladığı muhasara yıllarında Mekke'deki Müslümanların korunmasına destek verdi.",
+    "links": [
+      {
+        "label": "Sarıcık: Müslüman Oluşu ve Mekke Yılları",
+        "path": "/kutuphane/saricik-adalet/i-bolum-musluman-olusu-ve-mekke-yillari/"
+      }
+    ],
+    "location": {
+      "name": "Şi'b-i Ebî Tâlib (Mekke)",
+      "modernLocation": "Mekke, Suudi Arabistan",
+      "lat": 21.425,
+      "lng": 39.83,
+      "region": "Hicaz",
+      "haritaId": "mekke"
+    }
+  },
+  {
+    "id": "medine-hicreti",
+    "hijri": "H. 1",
+    "gregorian": "622 M.",
+    "period": "Cahiliye & Mekke",
+    "title": "Medine'ye Hicreti",
+    "summary": "Kureyş baskılarının artması üzerine yirmi kişilik bir kafileyle Medine'ye (Yesrib) hicret etti ve Kubâ'da Benî Amr b. Avf yurduna indi. Kimi rivayetlerde hicretini Kâbe'yi tavaf edip müşriklere meydan okuyarak alenen gerçekleştirdiği aktarılır.",
+    "alternateDating": "Alenen meydan okuyarak hicret ettiği rivayeti Siyer kaynaklarında yaygın olmakla birlikte, hadis ve tarih tahlillerinde gizlice yola çıkan kafile rivayetleriyle karşılaştırmalı incelenir.",
+    "links": [
+      {
+        "label": "Sempozyum C.1: Hicretiyle İlgili Rivayetlerin Tahlili",
+        "path": "/kutuphane/sempozyum-1/hadis-ve-tarih-kaynaklarindaki-hz-omer-in-hicretiyle-ilgili-riva/"
+      },
+      {
+        "label": "Azimli: İslam Öncesi ve Mekke-Medine Yılları",
+        "path": "/kutuphane/azimli-farkli-okumak/i-bolum-islam-oncesi-ve-mekke-medine-yillari/"
+      }
+    ],
+    "location": {
+      "name": "Kubâ / Medine",
+      "modernLocation": "Kubâ, Medine, Suudi Arabistan",
+      "lat": 24.4392,
+      "lng": 39.6173,
+      "region": "Hicaz",
+      "haritaId": "medine"
+    }
+  },
+  {
+    "id": "muahat-ve-ezan-ruyasi",
+    "hijri": "H. 1–2",
+    "gregorian": "622–623 M.",
+    "period": "Medine & Hz. Peygamber",
+    "title": "Muâhât (Kardeşleştirme) ve Ezan İstişaresi",
+    "summary": "Medine'de muhacirlerle ensar arasındaki kardeşleştirme uygulamasında Utbân b. Mâlik (veya Uveym b. Sâide) ile kardeş ilân edildi. Namaza çağrı için boru veya çan yerine insan sesiyle ezan okunmasına dair istişarede, Abdullah b. Zeyd'in rüyasıyla aynı rüyayı gördüğünü bildirdi.",
+    "links": [
+      {
+        "label": "Ansiklopedi: Hz. Peygamber ve Ebû Bekir Dönemi",
+        "path": "/ansiklopedi/03-hz-peygamber-ve-ebu-bekir-donemi/"
+      },
+      {
+        "label": "Sarıcık: Medine Dönemi ve Ezan",
+        "path": "/kutuphane/saricik-adalet/ii-bolum-3-kisim-30-fetih-ezan-ve-dayi-haris-b-hisam/"
+      }
+    ],
+    "location": {
+      "name": "Mescid-i Nebevî (Medine)",
+      "modernLocation": "Medine, Suudi Arabistan",
+      "lat": 24.4672,
+      "lng": 39.6111,
+      "region": "Hicaz",
+      "haritaId": "medine"
+    }
+  },
+  {
+    "id": "bedir-gazvesi",
+    "hijri": "Ramazan H. 2",
+    "gregorian": "Mart 624 M.",
+    "period": "Medine & Hz. Peygamber",
+    "title": "Bedir Gazvesi ve Esirler İstişaresi",
+    "summary": "Bedir Savaşı'na bizzat katıldı ve dayısı Âs b. Hişâm ile çarpıştı. Savaş sonrası esirler hakkındaki istişarede fidye karşılığı serbest bırakma yerine sert bir tutumu savundu; nâzil olan Enfâl Sûresi 67–68. âyetler Muvâfakât-ı Ömer örneklerinden biri sayıldı.",
+    "links": [
+      {
+        "label": "Sallâbî: Resûlullah'ın Yanından Ayrılmaması",
+        "path": "/kutuphane/sallabi/resulullah-s-a-v-in-yanindan-ayrilmamasi/"
+      },
+      {
+        "label": "Sempozyum C.3: Muvâfakât-ı Ömer",
+        "path": "/kutuphane/sempozyum-3/muvafakat-i-omer/"
+      }
+    ],
+    "location": {
+      "name": "Bedir",
+      "modernLocation": "Bedir Huneyn (Medine Güneybatısı), Suudi Arabistan",
+      "lat": 23.78,
+      "lng": 38.79,
+      "region": "Hicaz"
+    }
+  },
+  {
+    "id": "hafsa-evliligi",
+    "hijri": "Şaban H. 3",
+    "gregorian": "Ocak 625 M.",
+    "period": "Medine & Hz. Peygamber",
+    "title": "Kızı Hafsa'nın Hz. Peygamber ile Evliliği",
+    "summary": "Bedir sonrası vefat eden Huneys b. Huzâfe'nin ardından dul kalan kızı Hafsa'yı Hz. Peygamber nikâhladı. Bu evlilik, Hz. Ömer ile Resûlullah arasındaki akrabalık bağını daha da pekiştirdi.",
+    "links": [
+      {
+        "label": "Sempozyum C.2: Hz. Ömer'in Aile Hayatı",
+        "path": "/kutuphane/sempozyum-2/hz-omer-in-aile-hayati/"
+      },
+      {
+        "label": "Köse: Eşleri, Çocukları ve Vefatı",
+        "path": "/kutuphane/kose-hz-omer/10-11-esleri-cocuklari-ve-vefati/"
+      }
+    ],
+    "location": {
+      "name": "Medine",
+      "modernLocation": "Medine, Suudi Arabistan",
+      "lat": 24.4672,
+      "lng": 39.6111,
+      "region": "Hicaz",
+      "haritaId": "medine"
+    }
+  },
+  {
+    "id": "uhud-gazvesi",
+    "hijri": "Şevval H. 3",
+    "gregorian": "Mart 625 M.",
+    "period": "Medine & Hz. Peygamber",
+    "title": "Uhud Gazvesi",
+    "summary": "Uhud Savaşı'nda dağılan saflar arasında Hz. Peygamber'in çevresinde sebat eden çekirdek grupta yer aldı ve dağ geçidinde Ebû Süfyân'a karşı Müslümanların diri olduğunu ilân eden karşılığı verdi.",
+    "links": [
+      {
+        "label": "Nu'mânî: Gazveler ve Medine Yılları",
+        "path": "/kutuphane/numani-hz-omer/iv-bolum-gazveler-ve-medine-yillari/"
+      }
+    ],
+    "location": {
+      "name": "Uhud Dağı (Medine Kuzeyi)",
+      "modernLocation": "Uhud, Medine, Suudi Arabistan",
+      "lat": 24.5033,
+      "lng": 39.6117,
+      "region": "Hicaz",
+      "haritaId": "medine"
+    }
+  },
+  {
+    "id": "beni-nadir-ickinin-haram-kilinmasi",
+    "hijri": "H. 4",
+    "gregorian": "625 M.",
+    "period": "Medine & Hz. Peygamber",
+    "title": "Benî Nadîr Gazvesi ve İçkinin Tedrîcen Yasaklanması",
+    "summary": "Benî Nadîr kuşatmasında yer aldı. Öte yandan içkinin kesin haram kılınması için \"Allah'ım bize içki hakkında açık bir hüküm bildir\" diye dua ettiği ve Mâide Sûresi 90. âyetin nüzulüyle bu duanın karşılık bulduğu nakledilir.",
+    "links": [
+      {
+        "label": "Sarıcık: Benî Nadîr Gazası",
+        "path": "/kutuphane/saricik-adalet/ii-bolum-2-kisim-15-bir-ziyaret-ve-beni-nadir-gazasi-4-625/"
+      },
+      {
+        "label": "Sallâbî: Kur'an ve Hz. Peygamber'den Aldığı Eğitim",
+        "path": "/kutuphane/sallabi/omer-ra-in-kur-an-ve-hz-peygamber-s-a-v-den-aldigi-egitim/"
+      }
+    ],
+    "location": {
+      "name": "Benî Nadîr Yurdu (Medine)",
+      "modernLocation": "Medine Güneydoğusu, Suudi Arabistan",
+      "lat": 24.442,
+      "lng": 39.635,
+      "region": "Hicaz",
+      "haritaId": "medine"
+    }
+  },
+  {
+    "id": "hendek-ve-beni-kureyza",
+    "hijri": "Zilkade H. 5",
+    "gregorian": "627 M.",
+    "period": "Medine & Hz. Peygamber",
+    "title": "Hendek Savunması ve Hicap Âyeti",
+    "summary": "Medine çevresinde hendek kazılması ve savunma nöbetlerinde kilit görev üstlendi; Hendek'te bir gün ikindi namazını kaçırmaları üzerine kaza namazı uygulaması bu seferde yaşandı. Aynı dönemde Hicap âyetinin nüzulünde de Muvâfakât-ı Ömer örnekleri arasında zikredilen görüşünü dile getirmişti.",
+    "links": [
+      {
+        "label": "Bursalı: Hendek Savaşı ve Fetihler",
+        "path": "/kutuphane/bursali-adalet/hendek-savasi-ve-fetihler/"
+      },
+      {
+        "label": "Azimli: Muvafakat-ı Ömer",
+        "path": "/kutuphane/azimli-farkli-okumak/ii-bolum-muvafakat-i-omer/"
+      }
+    ],
+    "location": {
+      "name": "Hendek Mevzi / Sel' Dağı (Medine)",
+      "modernLocation": "Medine Kuzeybatısı, Suudi Arabistan",
+      "lat": 24.476,
+      "lng": 39.596,
+      "region": "Hicaz",
+      "haritaId": "medine"
+    }
+  },
+  {
+    "id": "hudeybiye-antlasmasi",
+    "hijri": "Zilkade H. 6",
+    "gregorian": "Mart 628 M.",
+    "period": "Medine & Hz. Peygamber",
+    "title": "Hudeybiye Antlaşması ve Rıdvan Bey'ati",
+    "summary": "Rıdvan Bey'ati'ne katıldı. Antlaşma şartlarını başlangıçta ağır bularak Hz. Ebû Bekir ve Hz. Peygamber'e endişelerini sordu; ardından Fetih Sûresi'nin nüzulüyle antlaşmanın stratejik hikmetini teslim edip bu tutumundan dolayı keffaret niyetiyle hayırlar yaptı.",
+    "links": [
+      {
+        "label": "Sempozyum C.1: Hz. Peygamber Döneminde Hz. Ömer",
+        "path": "/kutuphane/sempozyum-1/hz-peygamber-doneminde-hz-omer/"
+      },
+      {
+        "label": "Haksal: Hudeybiye Antlaşması",
+        "path": "/kutuphane/haksal-hak-dilli/medine-donemi-3-kisim-hudeybiye-antlasmasi-bozulunca-ebu-sufyan/"
+      }
+    ],
+    "location": {
+      "name": "Hudeybiye",
+      "modernLocation": "eş-Şümeysi / Hudeybiye (Mekke Batısı), Suudi Arabistan",
+      "lat": 21.441,
+      "lng": 39.612,
+      "region": "Hicaz"
+    }
+  },
+  {
+    "id": "hayber-ve-turbe-seriyyesi",
+    "hijri": "H. 7",
+    "gregorian": "628 M.",
+    "period": "Medine & Hz. Peygamber",
+    "title": "Hayber Gazvesi, Vakıf Uygulaması ve Türbe Seriyyesi",
+    "summary": "Hayber fethine katıldı; payına düşen Semğ arazisini Hz. Peygamber'in tavsiyesiyle \"aslı satılmamak ve hibe edilmemek üzere\" yoksullara vakfetti. Aynı yıl Şaban ayında Hevâzin koluna karşı 30 kişilik Türbe seriyyesinin komutanlığını yürüttü.",
+    "links": [
+      {
+        "label": "Köse: Medine Dönemi ve Katıldığı Savaşlar",
+        "path": "/kutuphane/kose-hz-omer/6-7-medine-donemi-ve-katildigi-savaslar/"
+      },
+      {
+        "label": "Sallâbî: Resûlullah'ın Yanından Ayrılmaması",
+        "path": "/kutuphane/sallabi/resulullah-s-a-v-in-yanindan-ayrilmamasi/"
+      }
+    ],
+    "location": {
+      "name": "Hayber Vahası",
+      "modernLocation": "Hayber (Medine Kuzeyi), Suudi Arabistan",
+      "lat": 25.6986,
+      "lng": 39.2939,
+      "region": "Hicaz"
+    }
+  },
+  {
+    "id": "mekke-fethi-huneyn-tebuk",
+    "hijri": "H. 8–9",
+    "gregorian": "630 M.",
+    "period": "Medine & Hz. Peygamber",
+    "title": "Mekke'nin Fethi, Huneyn ve Tebük Seferleri",
+    "summary": "Mekke'nin fethinde Safâ tepesinde kadınlardan bey'at alınmasında hazır bulundu. Huneyn ve Tâif seferlerine iştirak etti; Tebük Gazvesi hazırlığında malının yarısını infak etti. H. 9'da Abdullah b. Übey'in cenaze namazı konusunda Muvâfakât-ı Ömer örneklerinden birini yaşadı.",
+    "links": [
+      {
+        "label": "Sempozyum C.3: İlişkilendirilen Ayetlere Bakış",
+        "path": "/kutuphane/sempozyum-3/anlama-ve-yorumlama-baglaminda-hz-omer-ile-iliskilendirilen-ayet/"
+      },
+      {
+        "label": "Nu'mânî: Gazveler ve Medine Yılları",
+        "path": "/kutuphane/numani-hz-omer/iv-bolum-gazveler-ve-medine-yillari/"
+      }
+    ],
+    "location": {
+      "name": "Mekke / Tebük",
+      "modernLocation": "Mekke ve Kuzey Hicaz, Suudi Arabistan",
+      "lat": 21.4225,
+      "lng": 39.8262,
+      "region": "Hicaz",
+      "haritaId": "mekke"
+    }
+  },
+  {
+    "id": "veda-hacci-ve-kirtas",
+    "hijri": "Zilhicce H. 10 – Rebîülevvel H. 11",
+    "gregorian": "Mart–Haziran 632 M.",
+    "period": "Medine & Hz. Peygamber",
+    "title": "Veda Haccı ve Resûlullah'ın Son Hastalığı (Kırtâs Tartışması)",
+    "summary": "Veda Haccı'na katıldı. Resûlullah'ın son hastalığında \"Bana bir kâğıt getirin\" buyurması üzerine hastalığın şiddeti sebebiyle \"Allah'ın Kitabı bize yeter\" görüşünü savundu. Vefat haberini ilk anda kabullenemedi; Hz. Ebû Bekir'in hatırlatmasıyla sükûnete erdi.",
+    "alternateDating": "Kırtâs hadisesi Sünnî ve Şiî kaynaklarda farklı yorumlanır; Sünnî literatür Hz. Peygamber'i yormama ve vahyin tamamlanmış olmasıyla açıklarken Şiî rivayetler vasiyete engel olarak okur.",
+    "links": [
+      {
+        "label": "Sempozyum C.2: Sünnî ve Şiî Kaynaklara Göre Kırtâs Olayı",
+        "path": "/kutuphane/sempozyum-2/sunni-ve-sii-kaynaklarina-gore-hz-omer-ve-kirtas-olayi/"
+      },
+      {
+        "label": "Sallâbî: Resûlullah'ın Vefatı ve Ömer",
+        "path": "/kutuphane/sallabi/ebubeki-r-ra-in-hali-feli-gi-sirasinda-omer-ra/"
+      }
+    ],
+    "location": {
+      "name": "Arafat ve Mescid-i Nebevî",
+      "modernLocation": "Medine, Suudi Arabistan",
+      "lat": 24.4672,
+      "lng": 39.6111,
+      "region": "Hicaz",
+      "haritaId": "medine"
+    }
+  },
+  {
+    "id": "sakife-beyati",
+    "hijri": "12 Rebîülevvel H. 11",
+    "gregorian": "8 Haziran 632 M.",
+    "period": "Hz. Ebû Bekir Dönemi",
+    "title": "Sakîfe Toplantısı ve Hz. Ebû Bekir'e Bey'at",
+    "summary": "Benî Sâide Gölgeliği'ndeki halife seçimi tartışmasında Hz. Ebû Bekir ve Ebû Ubeyde b. Cerrâh ile birlikte hazır bulundu; Ensar'ın ikna edilmesi ve fitnenin önlenmesinde belirleyici rol oynayarak Hz. Ebû Bekir'e ilk bey'at edenlerden oldu.",
+    "links": [
+      {
+        "label": "Sempozyum C.1: Hz. Ebu Bekir'in Hilafeti Zamanında",
+        "path": "/kutuphane/sempozyum-1/hz-ebu-bekir-in-hilafeti-zamaninda-hz-omer/"
+      },
+      {
+        "label": "Köse: Hz. Ebu Bekir Dönemi",
+        "path": "/kutuphane/kose-hz-omer/8-hz-ebu-bekir-donemi/"
+      }
+    ],
+    "location": {
+      "name": "Sakîfe-i Benî Sâide (Medine)",
+      "modernLocation": "Medine (Mescid-i Nebevî Batısı), Suudi Arabistan",
+      "lat": 24.4685,
+      "lng": 39.6085,
+      "region": "Hicaz",
+      "haritaId": "medine"
+    }
+  },
+  {
+    "id": "ridde-ve-kuran-cemi",
+    "hijri": "H. 11–12",
+    "gregorian": "632–633 M.",
+    "period": "Hz. Ebû Bekir Dönemi",
+    "title": "Ridde Savaşları İstişaresi ve Kur'an'ın Cem'i Teklifi",
+    "summary": "Zekât vermek istemeyen kabilelere karşı savaş kararında başlangıçta tereddüt gösterdiyse de Hz. Ebû Bekir'in delilleriyle ikna oldu. Yemâme Savaşı'nda çok sayıda kurrânın şehit düşmesi üzerine Kur'an'ın tek bir mushafta toplanmasını (cem'ül-Kur'ân) teklif etti ve Zeyd b. Sâbit başkanlığındaki heyette görev aldı.",
+    "links": [
+      {
+        "label": "Ansiklopedi: Fıkıh, İçtihat ve İlim",
+        "path": "/ansiklopedi/11-fikih-ictihat-ve-ilim/"
+      },
+      {
+        "label": "Sempozyum C.3: Kur'ân İlimlerinde Hz. Ömer",
+        "path": "/kutuphane/sempozyum-3/kur-an-ilimlerinde-hz-omer/"
+      }
+    ],
+    "location": {
+      "name": "Medine (Yemâme İstişaresi)",
+      "modernLocation": "Medine, Suudi Arabistan",
+      "lat": 24.4672,
+      "lng": 39.6111,
+      "region": "Hicaz",
+      "haritaId": "medine"
+    }
+  },
+  {
+    "id": "ebu-bekir-kaza-ve-istihlaf",
+    "hijri": "H. 11–13",
+    "gregorian": "632–Ağustos 634 M.",
+    "period": "Hz. Ebû Bekir Dönemi",
+    "title": "Medine Kadılığı, Müellefe-i Kulûb Tutumu ve İstihlâf",
+    "summary": "Hz. Ebû Bekir döneminde Medine'de yargı (kaza) işlerini üstlendi ve devlet gelirlerinden müellefe-i kulûba verilen payın kesilmesini sağladı. Hz. Ebû Bekir vefatından önce ashap ileri gelenleriyle (Abdurrahman b. Avf, Osman, Talha vd.) istişare ederek Hz. Ömer'i halife olarak vasiyet etti (istihlâf).",
+    "links": [
+      {
+        "label": "Ansiklopedi: Hilâfete Seçilmesi ve Yönetim",
+        "path": "/ansiklopedi/04-hilafete-secilmesi-ve-yonetim/"
+      },
+      {
+        "label": "Sallâbî: Ebû Bekir'in Ömer'i Halife Tayin Etmesi",
+        "path": "/kutuphane/sallabi/ebubeki-r-ra-in-omer-ra-i-hali-fe-tayi-n-etmesi-omer-ra-in-idare/"
+      }
+    ],
+    "location": {
+      "name": "Medine",
+      "modernLocation": "Medine, Suudi Arabistan",
+      "lat": 24.4672,
+      "lng": 39.6111,
+      "region": "Hicaz",
+      "haritaId": "medine"
+    }
+  },
+  {
+    "id": "hilafet-biat-ve-ilk-hutbe",
+    "hijri": "22–23 Cemâziyelâhir H. 13",
+    "gregorian": "23–24 Ağustos 634 M.",
+    "period": "Hilâfet & Fetihler",
+    "title": "Hilâfet Makamına Geçişi ve İlk Hutbesi",
+    "summary": "Hz. Ebû Bekir'in vefatının ardından halkın umumi bey'atıyla ikinci halife oldu. İlk hutbesinde adalet, şûrâ, valilerin liyakati ve halkla istişare ilkelerini ilân etti; sonradan \"Emîrü'l-Mü'minîn\" unvanını kullanan ilk halife oldu.",
+    "links": [
+      {
+        "label": "Dizin: İlk Hilâfet Hutbesi",
+        "path": "/dizin/?sekme=belgeler"
+      },
+      {
+        "label": "Köse: Hilafeti",
+        "path": "/kutuphane/kose-hz-omer/9-hilafeti/"
+      },
+      {
+        "label": "Temmâvî: İslâm İdaresi ve Halife Seçimi",
+        "path": "/kutuphane/temmavi-sistemler/ii-bolum-islam-idaresi-ve-halife-secimi/"
+      }
+    ],
+    "location": {
+      "name": "Mescid-i Nebevî (Medine)",
+      "modernLocation": "Medine, Suudi Arabistan",
+      "lat": 24.4672,
+      "lng": 39.6111,
+      "region": "Hicaz",
+      "haritaId": "medine"
+    }
+  },
+  {
+    "id": "halid-b-velid-azli-merkez-duzen",
+    "hijri": "H. 13",
+    "gregorian": "634 M.",
+    "period": "Hilâfet & Fetihler",
+    "title": "Şam Cephesinde Komuta Düzenlemesi",
+    "summary": "Göreve gelir gelmez Şam cephesinin başkomutanlığını Hâlid b. Velîd'den Ebû Ubeyde b. Cerrâh'a devretti. Kaynaklar bu kararı zaferlerin şahıslara değil Allah'a bağlanması, malî denetim ve merkezî idare disiplini gibi etkenlerle açıklar.",
+    "alternateDating": "Farklı kaynaklarda Hâlid b. Velîd'in başkomutanlıktan alınması H. 13 başı (634) ile Kınnesrîn sonrası H. 17 (638) arasında iki aşamalı bir süreç olarak da aktarılır.",
+    "links": [
+      {
+        "label": "Ağırakça: Hz. Hâlid İbnü'l-Velid'in Azli",
+        "path": "/kutuphane/agirakca-hz-omer/ii-bolum-2-kisim-hz-halid-ibnu-l-velid-in-azli/"
+      },
+      {
+        "label": "Sempozyum C.2: Halid b. Velîd ile İlişkisi",
+        "path": "/kutuphane/sempozyum-2/hz-omer-in-halid-b-velid-ile-ilisikisi/"
+      }
+    ],
+    "location": {
+      "name": "Şam Cephesi (Dımaşk)",
+      "modernLocation": "Şam, Suriye",
+      "lat": 33.5138,
+      "lng": 36.2765,
+      "region": "Şam",
+      "haritaId": "sam"
+    }
+  },
+  {
+    "id": "ecnadeyn-muharebesi",
+    "hijri": "Cemâziyelevvel H. 13",
+    "gregorian": "Temmuz 634 M.",
+    "period": "Hilâfet & Fetihler",
+    "title": "Ecnâdeyn Zaferi",
+    "summary": "Filistin'de Remle ile Beytü'l-Cibrîn arasındaki Ecnâdeyn'de Amr b. Âs ve Hâlid b. Velîd komutasındaki İslâm ordusu Bizans kuvvetlerini ağır yenilgiye uğratarak Filistin ve Şam içlerinin kapısını açtı.",
+    "alternateDating": "Bazı kronikler Ecnâdeyn Muharebesi'ni Hz. Ebû Bekir'in son günlerine (30 Temmuz 634), bazıları ise H. 15 yılına (636) yerleştirir.",
+    "links": [
+      {
+        "label": "Harita: Ecnâdeyn Cephesi",
+        "path": "/harita/"
+      },
+      {
+        "label": "Balcı: Bizans İmparatorluğu ile İlişkiler",
+        "path": "/kutuphane/balci-diplomasi/ii-bolum-bizans-imparatorlugu-ile-iliskiler/"
+      }
+    ],
+    "location": {
+      "name": "Ecnâdeyn",
+      "modernLocation": "Beyt Cibrîn – Remle Arası (İsrail / Batı Şeria Sınırı)",
+      "lat": 31.685,
+      "lng": 34.95,
+      "region": "Filistin",
+      "haritaId": "ecnadeyn"
+    }
+  },
+  {
+    "id": "kopru-cisr-savasi",
+    "hijri": "Şaban H. 13",
+    "gregorian": "Ekim 634 M.",
+    "period": "Hilâfet & Fetihler",
+    "title": "Köprü (Cisr) Muharebesi",
+    "summary": "Fırat kıyısında Ebû Ubeyd es-Sekafî komutasındaki birlikler, nehrin dar köprü mevkiinde Sâsânîlerin filli ordusu karşısında geri çekilme imkânı bulamayarak ağır kayıp verdi. Hz. Ömer kayıpları telafi etmek için Irak cephesine yeni takviyeler sevk etti.",
+    "links": [
+      {
+        "label": "Sempozyum C.1: Hz. Ömer Dönemi Irak Fetihleri",
+        "path": "/kutuphane/sempozyum-1/hz-omer-donemi-irak-fetihleri/"
+      },
+      {
+        "label": "Nu'mânî: Irak Fetihleri ve Büveyb",
+        "path": "/kutuphane/numani-hz-omer/vii-viii-bolum-irak-fetihleri-ve-buveyb/"
+      }
+    ],
+    "location": {
+      "name": "Köprü (Cisr) / Fırat Kıyısı",
+      "modernLocation": "Mervâha / Fırat Kıyısı (Kûfe Yakını, Irak)",
+      "lat": 31.95,
+      "lng": 44.45,
+      "region": "Irak",
+      "haritaId": "kopru"
+    }
+  },
+  {
+    "id": "sam-dimask-fethi",
+    "hijri": "Recep H. 14",
+    "gregorian": "Ağustos–Eylül 635 M.",
+    "period": "Hilâfet & Fetihler",
+    "title": "Şam'ın (Dımaşk) Fethi",
+    "summary": "Ebû Ubeyde b. Cerrâh (barış/sulh) ve Hâlid b. Velîd'in (silahlı giriş) eşzamanlı harekâtıyla Suriye'nin kilit şehri Dımaşk teslim alındı ve halkla cizye ve güvenlik antlaşması akdedildi.",
+    "links": [
+      {
+        "label": "Sallâbî: Şam Fetihleri",
+        "path": "/kutuphane/sallabi/sam-fetihleri/"
+      },
+      {
+        "label": "Nu'mânî: Suriye, Şam, Yermük ve Kudüs",
+        "path": "/kutuphane/numani-hz-omer/ix-bolum-2-suriye-sam-yermuk-ve-kudus/"
+      }
+    ],
+    "location": {
+      "name": "Şam (Dımaşk)",
+      "modernLocation": "Şam, Suriye",
+      "lat": 33.5138,
+      "lng": 36.2765,
+      "region": "Şam",
+      "haritaId": "sam"
+    }
+  },
+  {
+    "id": "buveyb-zaferi",
+    "hijri": "Ramazan H. 14",
+    "gregorian": "Ekim 635 M.",
+    "period": "Hilâfet & Fetihler",
+    "title": "Büveyb Zaferi",
+    "summary": "Müsennâ b. Hârise el-Şeybânî, Köprü yenilgisinin ardından gelen takviyelerle Fırat yakınındaki Büveyb'de Sâsânî komutanı Mihrân'ı yenerek Irak cephesinde morali yeniden tesis etti.",
+    "alternateDating": "Klasik kaynakların bir bölümü Büveyb çarpışmasını H. 13 yılı sonlarına (634), bir bölümü ise H. 14 yılına (635) tarihlendirir.",
+    "links": [
+      {
+        "label": "Nu'mânî: Irak Fetihleri ve Büveyb",
+        "path": "/kutuphane/numani-hz-omer/vii-viii-bolum-irak-fetihleri-ve-buveyb/"
+      }
+    ],
+    "location": {
+      "name": "Büveyb",
+      "modernLocation": "el-Hîre – Kûfe Yakını, Irak",
+      "lat": 31.6,
+      "lng": 44.4,
+      "region": "Irak",
+      "haritaId": "buveyb"
+    }
+  },
+  {
+    "id": "humus-ve-fihl",
+    "hijri": "H. 14–15",
+    "gregorian": "635–636 M.",
+    "period": "Hilâfet & Fetihler",
+    "title": "Fihl ve Humus'un Fethi",
+    "summary": "Ürdün vadisindeki Fihl zaferinin ardından Ebû Ubeyde b. Cerrâh Humus'u fethetti. Bizans'ın büyük karşı taarruzu öncesinde Müslümanlar taktiksel olarak Humus'tan çekilirken halktan aldıkları cizyeyi koruyamadıkları gerekçesiyle iade etmeleri tarihe geçti.",
+    "links": [
+      {
+        "label": "Balcı: Barışa Yönelik Dış Politika",
+        "path": "/kutuphane/balci-diplomasi/i-bolum-barisa-yonelik-dis-politika-uygulamalari/"
+      }
+    ],
+    "location": {
+      "name": "Humus ve Fihl",
+      "modernLocation": "Humus, Suriye",
+      "lat": 34.7324,
+      "lng": 36.7137,
+      "region": "Şam",
+      "haritaId": "humus"
+    }
+  },
+  {
+    "id": "yermuk-muharebesi",
+    "hijri": "Recep H. 15",
+    "gregorian": "Ağustos 636 M.",
+    "period": "Hilâfet & Fetihler",
+    "title": "Yermük Meydan Savaşı",
+    "summary": "Yermük Vadisi'nde Ebû Ubeyde b. Cerrâh ve Hâlid b. Velîd'in sevk ve idaresindeki İslâm ordusu, Herakleios'un topladığı büyük Bizans ordusunu bozguna uğrattı. Bu zaferle Suriye'deki Bizans hâkimiyeti kesin biçimde kırıldı.",
+    "alternateDating": "Taberî ve bazı tarihçiler Yermük Savaşı'nı H. 13 (634) veya H. 15 (Ağustos 636) olarak iki farklı tarihte zikreder; modern araştırmalar ağırlıklı olarak Ağustos 636 (H. 15) tarihini tercih eder.",
+    "links": [
+      {
+        "label": "Ansiklopedi: Fetihler ve Askerî Teşkilat",
+        "path": "/ansiklopedi/09-fetihler-ve-askeri-teskilat/"
+      },
+      {
+        "label": "Harita: Yermük Savaşı Konumu",
+        "path": "/harita/"
+      },
+      {
+        "label": "Azimli: Şam Cephesi",
+        "path": "/kutuphane/azimli-farkli-okumak/iv-bolum-sam-cephesi/"
+      }
+    ],
+    "location": {
+      "name": "Yermük Vadisi",
+      "modernLocation": "Yermük Vadisi (Ürdün – Suriye Sınırı)",
+      "lat": 32.785,
+      "lng": 35.93,
+      "region": "Şam / Ürdün",
+      "haritaId": "yermuk"
+    }
+  },
+  {
+    "id": "kadisiye-zaferi",
+    "hijri": "H. 14–15 / Şaban H. 15",
+    "gregorian": "636 M.",
+    "period": "Hilâfet & Fetihler",
+    "title": "Kâdisiye Meydan Savaşı ve Sevâd'a Giriş",
+    "summary": "Sa'd b. Ebî Vakkâs komutasındaki İslâm ordusu, önce Sâsânî hükümdarı III. Yezdicerd ile elçilik görüşmeleri yaptı, ardından dört gün süren Kâdisiye Muharebesi'nde Rüstem Ferruhzâd komutasındaki Sâsânî ordusunu mağlup etti.",
+    "alternateDating": "Kâdisiye Savaşı'nın tarihi H. 14 (635), H. 15 (636) ve H. 16 (637) olarak farklı rivayetlerde yer alır; kaynakların önemli kısmı H. 15 / 636 yılını esas alır.",
+    "links": [
+      {
+        "label": "Sallâbî: Kadisiye Meydan Savaşı",
+        "path": "/kutuphane/sallabi/kadisiye-meydan-savasi/"
+      },
+      {
+        "label": "Balcı: İran (Sâsânî) İmparatorluğu ile İlişkiler",
+        "path": "/kutuphane/balci-diplomasi/ii-bolum-iran-sasani-imparatorlugu-ile-iliskiler/"
+      },
+      {
+        "label": "Nu'mânî: Kadisiye ve Celûlâ Fetihleri",
+        "path": "/kutuphane/numani-hz-omer/ix-bolum-1-kadisiye-ve-celula-fetihleri/"
+      }
+    ],
+    "location": {
+      "name": "Kâdisiye",
+      "modernLocation": "Kadisiye (Necef Güneybatısı, Irak)",
+      "lat": 31.5667,
+      "lng": 44.4833,
+      "region": "Irak",
+      "haritaId": "kadisiye"
+    }
+  },
+  {
+    "id": "basra-emsar-kurulusu",
+    "hijri": "H. 14–16",
+    "gregorian": "635–637 M.",
+    "period": "Kurumsallaşma & İçtihat",
+    "title": "Basra Ordugâh Şehrinin (Emsâr) Kurulması",
+    "summary": "Hz. Ömer'in emriyle Utbe b. Gazvân tarafından Fırat-Dicle kavşağına yakın bir bölgede ordugâh şehir (emsâr) olarak kuruldu. Kısa sürede Irak ve İran seferlerinin ikmal üssü ve önemli bir ilim merkezi hâline geldi.",
+    "links": [
+      {
+        "label": "Ansiklopedi: Şehirleşme, Bayındırlık ve Eğitim",
+        "path": "/ansiklopedi/12-sehirlesme-bayindirlik-egitim/"
+      },
+      {
+        "label": "Sempozyum C.2: Bir Şehir Kurucusu Hz. Ömer",
+        "path": "/kutuphane/sempozyum-2/bir-sehir-kurucusu-ve-bayindirlik-faaliyetleri-yonuyle-hz-omer/"
+      }
+    ],
+    "location": {
+      "name": "Basra (Emsâr)",
+      "modernLocation": "Basra (eski Zübeyr Yakını), Irak",
+      "lat": 30.5085,
+      "lng": 47.7804,
+      "region": "Irak",
+      "haritaId": "basra"
+    }
+  },
+  {
+    "id": "medain-tizpon-fethi",
+    "hijri": "Safer H. 16",
+    "gregorian": "Mart 637 M.",
+    "period": "Hilâfet & Fetihler",
+    "title": "Sâsânî Başkenti Medâin'in (Tizpon) Fethi",
+    "summary": "Sa'd b. Ebî Vakkâs Dicle Nehri'ni geçerek Sâsânî başkenti Medâin'e girdi. Beyaz Saray (Eyvân-ı Kisrâ) fethedilip ganimetlerin beşte biri (humus) Medine'ye gönderildi; Kisrâ'nın tâcı ve Bahar halısı burada ele geçirildi.",
+    "links": [
+      {
+        "label": "Bursalı: Kadisiye Zaferi ve İran'ın Hazineleri",
+        "path": "/kutuphane/bursali-adalet/kadisiye-zaferi-ve-iran-in-hazineleri/"
+      },
+      {
+        "label": "Sallâbî: Irak ve Doğu Bölgesi Fetihleri",
+        "path": "/kutuphane/sallabi/irak-ve-dogu-bolgesi-nde-gerceklesen-feti-hleri-n-iki-nci-merhal/"
+      }
+    ],
+    "location": {
+      "name": "Medâin (Tizpon)",
+      "modernLocation": "Selmân-ı Pâk (Bağdat Güneyi, Irak)",
+      "lat": 33.0936,
+      "lng": 44.5806,
+      "region": "Irak",
+      "haritaId": "medain"
+    }
+  },
+  {
+    "id": "halep-antakya-kinnesrin",
+    "hijri": "H. 16",
+    "gregorian": "637 M.",
+    "period": "Hilâfet & Fetihler",
+    "title": "Kınnesrîn, Halep ve Antakya'nın Fethi",
+    "summary": "Ebû Ubeyde b. Cerrâh ve Iyâz b. Ganm yönetimindeki birlikler Kuzey Suriye'de Kınnesrîn, Halep ve Antakya'yı fethederek Anadolu sınırındaki Sugûr hattına ulaştı.",
+    "links": [
+      {
+        "label": "Sempozyum C.1: Anadolu Fetihlerine Giden Yolda el-Cezîre",
+        "path": "/kutuphane/sempozyum-1/hz-omer-doneminde-13-23-634-644-anadolu-fetihlerine-giden-yolda/"
+      }
+    ],
+    "location": {
+      "name": "Kınnesrîn, Halep ve Antakya",
+      "modernLocation": "Halep – Antakya Hattı (Suriye – Hatay, Türkiye)",
+      "lat": 36.2021,
+      "lng": 37.1343,
+      "region": "Kuzey Suriye",
+      "haritaId": "halep"
+    }
+  },
+  {
+    "id": "celula-ve-hulvan",
+    "hijri": "Zilkade H. 16",
+    "gregorian": "Aralık 637 M.",
+    "period": "Hilâfet & Fetihler",
+    "title": "Celûlâ ve Hulvân'ın Alınması",
+    "summary": "Sa'd b. Ebî Vakkâs'ın görevlendirdiği Hâşim b. Utbe komutasındaki kuvvetler Celûlâ'da toplanan Sâsânî ordusunu dağıttı; Ka'kâ b. Amr ise Zagros geçidi ağzındaki Hulvân'ı ele geçirdi.",
+    "links": [
+      {
+        "label": "Nu'mânî: Kadisiye ve Celûlâ Fetihleri",
+        "path": "/kutuphane/numani-hz-omer/ix-bolum-1-kadisiye-ve-celula-fetihleri/"
+      }
+    ],
+    "location": {
+      "name": "Celûlâ ve Hulvân",
+      "modernLocation": "Celûlâ (Diyâlâ Vilayeti, Irak)",
+      "lat": 34.275,
+      "lng": 45.16,
+      "region": "Irak / Zagros",
+      "haritaId": "celula"
+    }
+  },
+  {
+    "id": "sevad-arazisi-ictihadi",
+    "hijri": "H. 16",
+    "gregorian": "637 M.",
+    "period": "Kurumsallaşma & İçtihat",
+    "title": "Sevâd Arazisinin Taksim Edilmeyip Haraca Bağlanması",
+    "summary": "Irak'taki verimli Sevâd topraklarının ganimet olarak askerlere dağıtılması talebine karşı, sahabe şûrâsının ardından gelecek nesillerin ve kamu maliyesinin yararı gözetilerek arazinin yerli çiftçilerin elinde bırakılmasına ve haraç alınmasına karar verildi.",
+    "links": [
+      {
+        "label": "Ansiklopedi: İktisat, Beytülmal ve Toprak",
+        "path": "/ansiklopedi/07-iktisat-beytulmal-ve-toprak/"
+      },
+      {
+        "label": "Fayda: Sevâd, Suriye, el-Cezîre ve Mısır Haracı",
+        "path": "/kutuphane/fayda-gayrimuslimler/ii-bolum-1-sevad-suriye-el-cezire-ve-misir-haraci/"
+      },
+      {
+        "label": "Sempozyum C.3: Gâî Yorum Açısından Sevâd Arazisi",
+        "path": "/kutuphane/sempozyum-3/gai-yorum-acisindan-hz-omer-in-sevad-arazisi-ile-ilgili-uygulama/"
+      },
+      {
+        "label": "Dizin: Sa'd'a Sevâd Talimatı",
+        "path": "/dizin/?sekme=belgeler"
+      }
+    ],
+    "location": {
+      "name": "Sevâd (Irak) ve Medine Şûrâsı",
+      "modernLocation": "Mezopotamya / Kûfe – Medâin Havzası, Irak",
+      "lat": 32.5,
+      "lng": 44.5,
+      "region": "Irak",
+      "haritaId": "kufe"
+    }
+  },
+  {
+    "id": "kudus-teslimi-ve-emanname",
+    "hijri": "H. 16–17",
+    "gregorian": "637–638 M.",
+    "period": "Hilâfet & Fetihler",
+    "title": "Kudüs'ün Teslim Alınması ve Kudüs Ahitnamesi (İlya Emanı)",
+    "summary": "Kudüs Patriği Sofronios'un şehri bizzat halifeye teslim etme şartı üzerine Hz. Ömer Câbiye üzerinden Kudüs'e gitti. Hıristiyan halkın can, mal, kilise ve ibadet özgürlüğünü güvence altına alan meşhur Kudüs Emannamesi'ni yazdırdı.",
+    "alternateDating": "Kudüs'ün teslimi bazı kaynaklarda H. 15 sonu / 16 başı (637 M.), bazılarında ise H. 17 (638 M.) olarak kaydedilir.",
+    "links": [
+      {
+        "label": "Sempozyum C.1: Kudüs'ün Müslümanlar Tarafından Fethi",
+        "path": "/kutuphane/sempozyum-1/hz-omer-doneminde-kudus-un-muslumanlar-tarafindan-fethi/"
+      },
+      {
+        "label": "Dizin: Kudüs Emannamesi Metni",
+        "path": "/dizin/?sekme=belgeler"
+      },
+      {
+        "label": "Ansiklopedi: Gayrimüslimler ve Toplum",
+        "path": "/ansiklopedi/10-gayrimuslimler-ve-toplum/"
+      }
+    ],
+    "location": {
+      "name": "Kudüs (İlya)",
+      "modernLocation": "Kudüs",
+      "lat": 31.7767,
+      "lng": 35.2345,
+      "region": "Filistin",
+      "haritaId": "kudus"
+    }
+  },
+  {
+    "id": "cabiye-toplantisi",
+    "hijri": "H. 17",
+    "gregorian": "638 M.",
+    "period": "Kurumsallaşma & İçtihat",
+    "title": "Câbiye Kurultayı ve İdarî-Askerî Düzenlemeler",
+    "summary": "Suriye'nin Câbiye mevkiinde komutanlar ve valilerle yaptığı geniş istişare toplantısında Şam eyaletlerinin sınırları, askerî maaş (atâ) esasları, toprak vergileri ve miras düzenlemeleri karara bağlandı.",
+    "links": [
+      {
+        "label": "Sallâbî: Şam Fetihleri ve Düzenlemeler",
+        "path": "/kutuphane/sallabi/sam-fetihleri/"
+      },
+      {
+        "label": "Sempozyum C.2: Merkez-Taşra Münasebeti",
+        "path": "/kutuphane/sempozyum-2/hz-omer-ve-merkez-tasra-munasebeti/"
+      }
+    ],
+    "location": {
+      "name": "Câbiye",
+      "modernLocation": "Câbiye / Golan (Kuneytra Yakını, Suriye)",
+      "lat": 32.915,
+      "lng": 35.995,
+      "region": "Şam",
+      "haritaId": "yermuk"
+    }
+  },
+  {
+    "id": "hicri-takvim-kabul",
+    "hijri": "Rebîülevvel H. 16–17",
+    "gregorian": "637–638 M.",
+    "period": "Kurumsallaşma & İçtihat",
+    "title": "Hicrî Takvimin Resmî Tarih Başlangıcı Olması",
+    "summary": "Ebû Mûsâ el-Eş'arî'nin resmî yazışmalardaki tarih belirsizliğini bildirmesi üzerine yapılan şûrâda, Hz. Ali'nin de teklifiyle Hicret yılı (Muharrem ayından başlayarak) İslâm devletinin resmî takvim başlangıcı kabul edildi.",
+    "alternateDating": "Takvim kararının alındığı yıl klasik kaynaklarda H. 16 veya H. 17 Rebîülevvel (637–638 M.) olarak iki farklı rivayette geçer.",
+    "links": [
+      {
+        "label": "Sempozyum C.1: Evveliyyât-ı Ömer",
+        "path": "/kutuphane/sempozyum-1/evveliyyatu-omer-ilk-defa-hz-omer-tarafindan-yapilan-dini-ve-sos/"
+      },
+      {
+        "label": "Ansiklopedi: Şehirleşme, Bayındırlık ve Eğitim",
+        "path": "/ansiklopedi/12-sehirlesme-bayindirlik-egitim/"
+      }
+    ],
+    "location": {
+      "name": "Medine",
+      "modernLocation": "Medine, Suudi Arabistan",
+      "lat": 24.4672,
+      "lng": 39.6111,
+      "region": "Hicaz",
+      "haritaId": "medine"
+    }
+  },
+  {
+    "id": "kufe-kurulusu",
+    "hijri": "H. 17",
+    "gregorian": "638 M.",
+    "period": "Kurumsallaşma & İçtihat",
+    "title": "Kûfe Şehrinin Kurulması",
+    "summary": "Medâin ikliminin Arap askerlere ağır gelmesi üzerine Hz. Ömer'in talimatıyla Sa'd b. Ebî Vakkâs Fırat yakınında Kûfe'yi kurdu. Kabile mahalleleri, geniş caddeler, merkez cami ve Dâru'l-İmâre planlaması bizzat halifenin yönlendirmesiyle şekillendi.",
+    "links": [
+      {
+        "label": "Sallâbî: Şehirlerin Gelişmesi ve Yönetim",
+        "path": "/kutuphane/sallabi/omer-ra-zamaninda-sehi-rleri-n-geli-smesi-ve-yoneti-m/"
+      },
+      {
+        "label": "Sempozyum C.2: Bir Şehir Kurucusu Hz. Ömer",
+        "path": "/kutuphane/sempozyum-2/bir-sehir-kurucusu-ve-bayindirlik-faaliyetleri-yonuyle-hz-omer/"
+      }
+    ],
+    "location": {
+      "name": "Kûfe (Emsâr)",
+      "modernLocation": "Kûfe (Necef Yakını, Irak)",
+      "lat": 32.0294,
+      "lng": 44.4008,
+      "region": "Irak",
+      "haritaId": "kufe"
+    }
+  },
+  {
+    "id": "amurr-ramade-kitlik-yili",
+    "hijri": "H. 17–18",
+    "gregorian": "638–639 M.",
+    "period": "Kurumsallaşma & İçtihat",
+    "title": "Kıtlık Yılı (Âmü'r-Ramâde) ve İçtimaî Seferberlik",
+    "summary": "Hicaz'da yaşanan şiddetli kuraklık ve kıtlık döneminde Hz. Ömer et ve yağ yememeye yemin etti; Mısır, Şam ve Irak valilerinden acele tahıl sevkiyatı istedi. Kıtlık şartlarında zaruret sebebiyle hırsızlık haddinin uygulanmasını geçici olarak durdurdu.",
+    "links": [
+      {
+        "label": "Sempozyum C.2: Kıtlık (Âmü'r-Ramâde) Yılı",
+        "path": "/kutuphane/sempozyum-2/hz-omer-ve-kitlik-amu-r-ramade-yili/"
+      },
+      {
+        "label": "Temmâvî: Sosyal Adalet ve Devlet Sorumluluğu",
+        "path": "/kutuphane/temmavi-sistemler/iii-bolum-4-fasil-sosyal-adalet-ve-devlet-sorumlulugu/"
+      }
+    ],
+    "location": {
+      "name": "Medine ve Hicaz",
+      "modernLocation": "Medine, Suudi Arabistan",
+      "lat": 24.4672,
+      "lng": 39.6111,
+      "region": "Hicaz",
+      "haritaId": "medine"
+    }
+  },
+  {
+    "id": "emvas-taunu",
+    "hijri": "H. 18",
+    "gregorian": "639 M.",
+    "period": "Hilâfet & Fetihler",
+    "title": "Amvâs (Emvâs) Vebası ve Karantina Tedbiri",
+    "summary": "Suriye'deki salgın sebebiyle Serğ mevkiinde konaklayıp Şam'a girmeme kararı aldı (\"Allah'ın bir kaderinden diğer kaderine kaçıyoruz\"). Salgında Başkomutan Ebû Ubeyde b. Cerrâh, Muâz b. Cebel ve Şürahbîl b. Hasene başta olmak üzere pek çok sahabe vefat etti; Amr b. Âs birlikleri dağlık bölgelere dağıtarak salgını durdurdu.",
+    "links": [
+      {
+        "label": "Nu'mânî: Halid'in Azli, Emvas ve Cezire",
+        "path": "/kutuphane/numani-hz-omer/ix-bolum-3-halid-in-azli-emvas-ve-cezire/"
+      },
+      {
+        "label": "Sempozyum C.3: Hz. Ömer'in Kader Anlayışı",
+        "path": "/kutuphane/sempozyum-3/hz-omer-in-kader-anlayisi/"
+      }
+    ],
+    "location": {
+      "name": "Amvâs ve Serğ",
+      "modernLocation": "İmvâs (Kudüs – Remle Arası)",
+      "lat": 31.839,
+      "lng": 34.99,
+      "region": "Filistin / Şam",
+      "haritaId": "kudus"
+    }
+  },
+  {
+    "id": "el-cezire-fethi",
+    "hijri": "H. 18–19",
+    "gregorian": "639–640 M.",
+    "period": "Hilâfet & Fetihler",
+    "title": "el-Cezîre (Rakka, Ruha, Nusaybin) Fethi",
+    "summary": "Iyâz b. Ganm komutasındaki birlikler Fırat'ı geçerek Rakka, Harran, Ruha (Urfa), Nusaybin ve Âmid (Diyarbakır) çevrelerini sulh ve antlaşmalarla İslâm topraklarına kattı.",
+    "links": [
+      {
+        "label": "Sempozyum C.1: El-Cezire Futuhatı",
+        "path": "/kutuphane/sempozyum-1/hz-omer-doneminde-13-23-634-644-anadolu-fetihlerine-giden-yolda/"
+      }
+    ],
+    "location": {
+      "name": "el-Cezîre (Rakka – Ruha)",
+      "modernLocation": "Rakka ve Yukarı Fırat Havzası (Suriye – Türkiye Sınırı)",
+      "lat": 35.95,
+      "lng": 39.0167,
+      "region": "el-Cezîre",
+      "haritaId": "el-cezire"
+    }
+  },
+  {
+    "id": "divan-ve-beytulmal",
+    "hijri": "H. 15–20",
+    "gregorian": "636–641 M.",
+    "period": "Kurumsallaşma & İçtihat",
+    "title": "Dîvân Teşkilatı ve Beytülmal Kurumsallaşması",
+    "summary": "Fetihlerle artan devlet gelirlerini düzenli dağıtmak ve askerî kayıtları tutmak üzere Dîvânü'l-Cünd'ü (atâ kütükleri) kurdu. Sütten kesilen çocuklardan yaşlılara, muhacirlerden ensara kadar düzenli maaş (atâ) bağlanarak sosyal devlet sistemi tesis edildi.",
+    "alternateDating": "Dîvân'ın kuruluş yılı kaynaklarda H. 15 ile H. 20 (636–641 M.) arasında farklı rivayetlerle aktarılır; Sâsânî ve Bizans malî kayıt tecrübelerinden istifade edildiği belirtilir.",
+    "links": [
+      {
+        "label": "Sempozyum C.1: Dîvân Teşkilatı; Tecdid mi İthal mi?",
+        "path": "/kutuphane/sempozyum-1/hz-omer-donemi-ve-oncesi-divan-teskilati-konusundaki-gelismeler/"
+      },
+      {
+        "label": "Ansiklopedi: Devlet Teşkilatı ve Modern Sistemler",
+        "path": "/ansiklopedi/06-devlet-teskilati-ve-modern-sistemler/"
+      },
+      {
+        "label": "Sempozyum C.1: Hz. Ömer Döneminde Mâli Sistem",
+        "path": "/kutuphane/sempozyum-1/hz-omer-doneminde-mali-sistem/"
+      }
+    ],
+    "location": {
+      "name": "Medine (Dîvân Merkezi)",
+      "modernLocation": "Medine, Suudi Arabistan",
+      "lat": 24.4672,
+      "lng": 39.6111,
+      "region": "Hicaz",
+      "haritaId": "medine"
+    }
+  },
+  {
+    "id": "misir-seferi-babilon",
+    "hijri": "Zilhicce H. 18 – Rebîülâhir H. 20",
+    "gregorian": "639–Nisan 641 M.",
+    "period": "Hilâfet & Fetihler",
+    "title": "Mısır Seferi ve Babilon Kalesi'nin Teslimi",
+    "summary": "Amr b. Âs, Hz. Ömer'in ihtiyatlı onay mektubunun ardından Aynişems'te Bizans ordusunu yendi ve Zübeyr b. Avvâm takviyesiyle yedi ay kuşattığı stratejik Babilon (Mısır) Kalesi'ni teslim aldı.",
+    "links": [
+      {
+        "label": "Sempozyum C.1: Müslümanların Mısır'ı Fethi",
+        "path": "/kutuphane/sempozyum-1/hz-omer-doneminde-muslumanlarin-misir-i-fethi/"
+      },
+      {
+        "label": "Azimli: Mısır'ın Fethi",
+        "path": "/kutuphane/azimli-farkli-okumak/v-bolum-misir-in-fethi/"
+      }
+    ],
+    "location": {
+      "name": "Babilon Kalesi (Mısır)",
+      "modernLocation": "Babilon Kalesi (Eski Kahire, Mısır)",
+      "lat": 30.0061,
+      "lng": 31.23,
+      "region": "Mısır",
+      "haritaId": "babilon"
+    }
+  },
+  {
+    "id": "kaysariyye-fethi",
+    "hijri": "H. 19",
+    "gregorian": "640 M.",
+    "period": "Hilâfet & Fetihler",
+    "title": "Kaysâriyye'nin (Caesarea Maritima) Fethi",
+    "summary": "Muâviye b. Ebî Süfyân uzun süren kara ve deniz kuşatmasının ardından Filistin kıyısındaki son güçlü Bizans limanı Kaysâriyye'yi fethetti.",
+    "links": [
+      {
+        "label": "Sempozyum C.1: Kaysâriyye'nin Fethi",
+        "path": "/kutuphane/sempozyum-1/kaysariyye-nin-caesarea-maritima-caesarea-palestinae-fethi/"
+      }
+    ],
+    "location": {
+      "name": "Kaysâriyye",
+      "modernLocation": "Caesarea Maritima (Akdeniz Kıyısı, İsrail)",
+      "lat": 32.5,
+      "lng": 34.8917,
+      "region": "Filistin"
+    }
+  },
+  {
+    "id": "iskenderiye-ve-fustat",
+    "hijri": "H. 20–21",
+    "gregorian": "641–642 M.",
+    "period": "Hilâfet & Fetihler",
+    "title": "İskenderiye Antlaşması ve Fustat'ın Kurulması",
+    "summary": "Amr b. Âs, Mısır'ın başkenti İskenderiye'yi 11 aylık muhasaranın ardından yapılan antlaşmayla teslim aldı (on bir aylık mütareke sonrası kesin teslim H. 21/642). Ardından Nil kıyısında yeni yönetim ve ordugâh şehri Fustat kuruldu; Kızıldeniz-Nil bağlantısı (Emîrü'l-Mü'minîn Kanalı) açıldı.",
+    "alternateDating": "İskenderiye Kütüphanesi'nin yakıldığına dair geç dönem iddiaları, hem İslâm tarihçileri hem modern araştırmacılarca senet ve kronoloji bakımından eleştirilmektedir.",
+    "links": [
+      {
+        "label": "Sallâbî: Mısır ve Libya Fetihleri",
+        "path": "/kutuphane/sallabi/misir-ve-li-bya-feti-hleri/"
+      },
+      {
+        "label": "Sempozyum C.2: İskenderiye Kütüphanesinin Yakılması İddiası",
+        "path": "/kutuphane/sempozyum-2/hz-omer-ve-iskenderiye-kutuphanesinin-yakilmasi-iddiasi/"
+      },
+      {
+        "label": "Balcı: Afrika ile İlişkiler",
+        "path": "/kutuphane/balci-diplomasi/ii-bolum-afrika-ile-iliskiler/"
+      }
+    ],
+    "location": {
+      "name": "İskenderiye ve Fustat",
+      "modernLocation": "İskenderiye ve Eski Kahire, Mısır",
+      "lat": 31.2001,
+      "lng": 29.9187,
+      "region": "Mısır",
+      "haritaId": "iskenderiye"
+    }
+  },
+  {
+    "id": "risaletu-l-kaza-ve-kadi-tayini",
+    "hijri": "H. 17–21",
+    "gregorian": "638–642 M.",
+    "period": "Kurumsallaşma & İçtihat",
+    "title": "Yargı Bağımsızlığı ve Ebû Mûsâ el-Eş'arî'ye Risâletü'l-Kazâ",
+    "summary": "Yürütme ile yargıyı ayırarak Medine'ye Ebû'd-Derdâ, Kûfe'ye Şüreyh el-Kâdî, Basra'ya Ebû Mûsâ el-Eş'arî ve Mısır'a Kays b. Ebî'l-Âs gibi kadılar atadı. Basra kadı ve valisi Ebû Mûsâ'ya yargı usulü ve etiğini özetleyen meşhur Risâletü'l-Kazâ mektubunu gönderdi.",
+    "links": [
+      {
+        "label": "Ansiklopedi: Adalet ve Kaza Teşkilatı",
+        "path": "/ansiklopedi/05-adalet-ve-kaza-teskilati/"
+      },
+      {
+        "label": "Dizin: Risâletü'l-Kazâ Tam Metni",
+        "path": "/dizin/?sekme=belgeler"
+      },
+      {
+        "label": "Sempozyum C.3: Risâletü'l-Kazâ ve Hakimlik Etiği",
+        "path": "/kutuphane/sempozyum-3/hz-omer-in-risaletu-l-kaza-adli-mektubundan-hareketle-islam-yarg/"
+      }
+    ],
+    "location": {
+      "name": "Basra ve Medine",
+      "modernLocation": "Basra, Irak",
+      "lat": 30.5085,
+      "lng": 47.7804,
+      "region": "Irak / Hicaz",
+      "haritaId": "basra"
+    }
+  },
+  {
+    "id": "valilerin-denetimi-hisbe",
+    "hijri": "H. 18–22",
+    "gregorian": "639–643 M.",
+    "period": "Kurumsallaşma & İçtihat",
+    "title": "Valilerin Mal Varlığı Denetimi, Hisbe ve Mezalim",
+    "summary": "Valileri göreve başlarken mal bildirimine tâbi tuttu, şikâyetleri hac mevsiminde doğrudan dinledi ve Muhammed b. Mesleme'yi müfettiş (soruşturmacı) olarak eyaletlere gönderdi. Çarşı-pazar denetimi (hisbe) için Şifâ bint Abdullah gibi isimleri görevlendirdi.",
+    "links": [
+      {
+        "label": "Sallâbî: Valilerin Kontrolü ve Hesaba Çekilmeleri",
+        "path": "/kutuphane/sallabi/valilerin-kontrolu-ve-hesaba-cekilmeleri/"
+      },
+      {
+        "label": "Sempozyum C.2: Valilerini Denetime Tabi Tutması",
+        "path": "/kutuphane/sempozyum-2/hz-omer-in-valilerini-denetime-tabi-tutmasi/"
+      },
+      {
+        "label": "Temmâvî: Valiler ve İdarî Denetim",
+        "path": "/kutuphane/temmavi-sistemler/ii-bolum-2-fasil-valiler-ve-idari-denetim/"
+      }
+    ],
+    "location": {
+      "name": "Medine (Hac ve Teftiş Merkezi)",
+      "modernLocation": "Medine ve Mekke, Suudi Arabistan",
+      "lat": 24.4672,
+      "lng": 39.6111,
+      "region": "Hicaz",
+      "haritaId": "medine"
+    }
+  },
+  {
+    "id": "nihavend-fethu-l-futuh",
+    "hijri": "H. 21",
+    "gregorian": "642 M.",
+    "period": "Hilâfet & Fetihler",
+    "title": "Nihâvend Zaferi (Fethü'l-Fütûh)",
+    "summary": "Nu'mân b. Mukarrin komutasındaki İslâm ordusu, Sâsânî İmparatorluğu'nun son büyük direnişini Nihâvend'de kırdı. Nu'mân b. Mukarrin'in şehadetinin ardından komutayı Huzeyfe b. Yemân devraldı; zaferle birlikte İran yaylasının kapıları açıldı.",
+    "links": [
+      {
+        "label": "Sallâbî: Nihavent Savaşı (Fetihler Fetihi)",
+        "path": "/kutuphane/sallabi/nihavent-savasi-fetihler-fetihi-h-21/"
+      },
+      {
+        "label": "Nu'mânî: İran, Azerbaycan ve Horasan",
+        "path": "/kutuphane/numani-hz-omer/ix-bolum-4-iran-azerbaycan-ve-horasan/"
+      }
+    ],
+    "location": {
+      "name": "Nihâvend",
+      "modernLocation": "Nihâvend (Hemedan Güneyi, İran)",
+      "lat": 34.1886,
+      "lng": 48.3769,
+      "region": "İran",
+      "haritaId": "nihavend"
+    }
+  },
+  {
+    "id": "isfahan-rey-azerbaycan",
+    "hijri": "H. 21–22",
+    "gregorian": "642–643 M.",
+    "period": "Hilâfet & Fetihler",
+    "title": "İsfahan, Rey, Azerbaycan ve Fâris Fetihleri",
+    "summary": "Nihâvend'in ardından İslâm orduları İran içlerine ilerleyerek İsfahan, Hemedan, Rey, Azerbaycan ve Ahvaz/Fâris bölgelerini bir kısmı sulh antlaşmalarıyla hâkimiyet altına aldı; Hürmüzân gibi Sâsânî komutanları Medine'ye getirildi.",
+    "links": [
+      {
+        "label": "Sallâbî: Acem Diyarlarına Yayılma",
+        "path": "/kutuphane/sallabi/acem-diyarlarina-yayilma-besinci-merhale/"
+      },
+      {
+        "label": "Harita: 642–644 İran ve Doğu Cephesi",
+        "path": "/harita/"
+      }
+    ],
+    "location": {
+      "name": "İsfahan, Rey ve Azerbaycan",
+      "modernLocation": "İsfahan – Rey – Erdebîl Hattı, İran",
+      "lat": 32.6539,
+      "lng": 51.666,
+      "region": "İran",
+      "haritaId": "isfahan"
+    }
+  },
+  {
+    "id": "libya-trablus-horasan-siniri",
+    "hijri": "H. 22–23",
+    "gregorian": "643–644 M.",
+    "period": "Hilâfet & Fetihler",
+    "title": "Berka, Trablusgarp ve Horasan Sınırlarına Ulaşılması",
+    "summary": "Batıda Amr b. Âs Berka ve Trablusgarp'ı fethederken doğuda Ahnef b. Kays Merv ve Horasan sınırlarına ulaştı. Hz. Ömer orduların aşırı açılmasını önlemek için İslâm topraklarının sınırlarını tahkim etme politikası izledi.",
+    "links": [
+      {
+        "label": "Sallâbî: Mısır ve Libya Fetihleri",
+        "path": "/kutuphane/sallabi/misir-ve-li-bya-feti-hleri/"
+      },
+      {
+        "label": "Balcı: Asya ile İlişkiler",
+        "path": "/kutuphane/balci-diplomasi/ii-bolum-asya-ile-iliskiler/"
+      }
+    ],
+    "location": {
+      "name": "Trablusgarp ve Horasan Sınırı",
+      "modernLocation": "Trablus (Libya) / Merv Hattı",
+      "lat": 32.8872,
+      "lng": 13.1913,
+      "region": "Kuzey Afrika / Doğu"
+    }
+  },
+  {
+    "id": "son-hac-ve-suikast",
+    "hijri": "26 Zilhicce H. 23",
+    "gregorian": "3 Kasım 644 M.",
+    "period": "Şehadet",
+    "title": "Mescid-i Nebevî'de Suikasta Uğraması",
+    "summary": "Son haccından döndükten kısa süre sonra, 26 Zilhicce H. 23 Çarşamba günü sabah namazında safları düzelttiği sırada Muğîre b. Şu'be'nin Mecûsî kölesi Ebû Lü'lüe Feyrûz tarafından iki uçlu hançerle ağır biçimde yaralandı.",
+    "alternateDating": "Suikast tarihi genel kabulle 26 Zilhicce H. 23 Çarşamba (3 Kasım 644 M.) olarak verilir; yaralanma ile vefat arasındaki gün sayısı rivayetlerde 3 gün (vefat: 29 Zilhicce / 1 Muharrem) olarak geçer.",
+    "links": [
+      {
+        "label": "Ansiklopedi: Şehadeti ve Mirası",
+        "path": "/ansiklopedi/14-sehadeti-ve-mirasi/"
+      },
+      {
+        "label": "Sempozyum C.2: Hz. Ömer Suikastı",
+        "path": "/kutuphane/sempozyum-2/hz-omer-suikasti/"
+      }
+    ],
+    "location": {
+      "name": "Mescid-i Nebevî (Medine)",
+      "modernLocation": "Medine, Suudi Arabistan",
+      "lat": 24.4672,
+      "lng": 39.6111,
+      "region": "Hicaz",
+      "haritaId": "medine"
+    }
+  },
+  {
+    "id": "altili-sura-heyeti",
+    "hijri": "27–28 Zilhicce H. 23",
+    "gregorian": "4–5 Kasım 644 M.",
+    "period": "Şehadet",
+    "title": "Altılı Şûrâ Heyetini Tayin Etmesi ve Defni İçin İzin İstemesi",
+    "summary": "Vefatından önce kendisinden sonra halife seçmek üzere Osman b. Affân, Ali b. Ebî Tâlib, Talha b. Ubeydullah, Zübeyr b. Avvâm, Sa'd b. Ebî Vakkâs ve Abdurrahman b. Avf'tan oluşan altı kişilik Şûrâ heyetini kurdu; oğlu Abdullah'ı danışman (oy hakkı olmaksızın) tayin etti ve Hz. Âişe'den Resûlullah'ın yanına defnedilmek için izin istedi.",
+    "links": [
+      {
+        "label": "Dizin: Altılı Şûrâ Talimatı",
+        "path": "/dizin/?sekme=belgeler"
+      },
+      {
+        "label": "Sallâbî: Ömer'in Son Günleri",
+        "path": "/kutuphane/sallabi/omer-ra-in-son-gunleri/"
+      },
+      {
+        "label": "Sempozyum C.3: Şûrâ Meclisinin Meşruluğu",
+        "path": "/kutuphane/sempozyum-3/vesayetci-anlayis-karsisinda-hz-omer-in-sura-meclisinin-bakillan/"
+      }
+    ],
+    "location": {
+      "name": "Medine (Şûrâ Evi)",
+      "modernLocation": "Medine, Suudi Arabistan",
+      "lat": 24.4672,
+      "lng": 39.6111,
+      "region": "Hicaz",
+      "haritaId": "medine"
+    }
+  },
+  {
+    "id": "sehadeti-ve-defni",
+    "hijri": "29 Zilhicce H. 23 / 1 Muharrem H. 24",
+    "gregorian": "6–7 Kasım 644 M.",
+    "period": "Şehadet",
+    "title": "Şehadeti ve Hücre-i Saâdet'e Defnedilmesi",
+    "summary": "On yıl altı ay süren hilâfetinin ardından yaklaşık 63 yaşında şehit oldu. Cenaze namazını vekili Suheyb b. Sinân er-Rûmî kıldırdı ve Hz. Âişe'nin izniyle Mescid-i Nebevî'de Hz. Peygamber ile Hz. Ebû Bekir'in yanına defnedildi. Ardından Şûrâ kararıyla Hz. Osman halife seçildi.",
+    "links": [
+      {
+        "label": "Ansiklopedi: Şehadeti ve Mirası",
+        "path": "/ansiklopedi/14-sehadeti-ve-mirasi/"
+      },
+      {
+        "label": "Azimli: Vefatı",
+        "path": "/kutuphane/azimli-farkli-okumak/vi-bolum-vefati/"
+      },
+      {
+        "label": "Köse: Eşleri, Çocukları ve Vefatı",
+        "path": "/kutuphane/kose-hz-omer/10-11-esleri-cocuklari-ve-vefati/"
+      }
+    ],
+    "location": {
+      "name": "Hücre-i Saâdet (Mescid-i Nebevî, Medine)",
+      "modernLocation": "Medine, Suudi Arabistan",
+      "lat": 24.4675,
+      "lng": 39.6115,
+      "region": "Hicaz",
+      "haritaId": "medine"
+    }
+  }
+]

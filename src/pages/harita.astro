@@ -1,0 +1,1313 @@
+---
+import PortalLayout from '../layouts/PortalLayout.astro';
+import { withBase } from '../utils/url';
+import locations from '../data/harita.json';
+
+const phases = [
+  { id: 'tumu', label: 'Tümü' },
+  { id: '634–636 Şam Cephesi', label: '634–636 Şam Cephesi' },
+  { id: '636–638 Irak & Kudüs', label: '636–638 Irak & Kudüs' },
+  { id: '639–642 Mısır', label: '639–642 Mısır' },
+  { id: '642–644 İran & Doğu', label: '642–644 İran & Doğu' },
+];
+
+const categories = [
+  { id: 'Fetih & Muharebe', label: 'Fetih & Muharebe', markerClass: 'marker-conquest' },
+  { id: 'Yeni Şehirler (Emsâr)', label: 'Yeni Şehirler (Emsâr)', markerClass: 'marker-emsar' },
+  { id: 'İdari Merkez', label: 'İdari Merkez', markerClass: 'marker-admin' },
+  { id: 'Diplomatik Antlaşma', label: 'Diplomatik Antlaşma', markerClass: 'marker-treaty' },
+];
+
+function getPrimaryMarkerType(cats: string[]): string {
+  if (cats.includes('Yeni Şehirler (Emsâr)')) return 'emsar';
+  if (cats.includes('İdari Merkez') && !cats.includes('Fetih & Muharebe')) return 'admin';
+  if (cats.includes('Diplomatik Antlaşma') && !cats.includes('Fetih & Muharebe')) return 'treaty';
+  if (cats.includes('Diplomatik Antlaşma')) return 'treaty';
+  return 'conquest';
+}
+
+const serializedLocations = locations.map((loc) => ({
+  ...loc,
+  markerType: getPrimaryMarkerType(loc.categories),
+  links: loc.links.map((lnk) => ({
+    label: lnk.label,
+    href: withBase(lnk.path),
+  })),
+}));
+
+const defaultLoc = serializedLocations.find((l) => l.id === 'medine') ?? serializedLocations[0];
+const locationsJson = JSON.stringify(serializedLocations);
+---
+
+<PortalLayout
+  title="Fetihler ve İdarî Merkezler Haritası (634–644)"
+  description="Hz. Ömer (r.a.) döneminde Şam, Irak, İran, el-Cezîre ve Mısır cephelerindeki fetihler, emsâr şehirleri ve diplomatik antlaşmaların günümüz ve tarihî haritası."
+>
+  <article class="map-page" data-pagefind-body data-pagefind-filter="tur:Araştırma Aracı">
+    <header class="page-intro">
+      <h1>Fetihler ve İdarî Merkezler Haritası (634–644 M.)</h1>
+      <p class="page-lead">
+        7. yüzyıl Hicaz, Şam, el-Cezîre, Irak, Mısır ve İran coğrafyasında Hz. Ömer döneminin {locations.length} kilit muharebe, antlaşma, yönetim merkezi ve ordugâh şehrini (emsâr) hem günümüz coğrafî haritası hem tarihî şematik harita üzerinde inceleyin.
+      </p>
+    </header>
+
+    <section class="map-controls" aria-label="Harita görünümü ve filtreler">
+      <div class="control-block">
+        <span class="control-heading" id="view-toggle-label">Harita Görünümü</span>
+        <div class="view-toggle-group" role="group" aria-labelledby="view-toggle-label">
+          <button
+            type="button"
+            class="phase-btn"
+            data-view-btn="modern"
+            aria-pressed="true"
+          >
+            Günümüz Haritası
+          </button>
+          <button
+            type="button"
+            class="phase-btn"
+            data-view-btn="sematik"
+            aria-pressed="false"
+          >
+            Tarihî Şematik Harita
+          </button>
+        </div>
+      </div>
+
+      <div class="control-block">
+        <span class="control-heading" id="phase-filter-label">Tarihî Safha</span>
+        <div class="phase-buttons" role="group" aria-labelledby="phase-filter-label">
+          {phases.map((p, idx) => (
+            <button
+              type="button"
+              class="phase-btn"
+              data-phase-btn={p.id}
+              aria-pressed={idx === 0 ? 'true' : 'false'}
+            >
+              {p.label}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <fieldset class="category-fieldset">
+        <legend class="control-heading">Yerleşim / Olay Türü</legend>
+        <div class="category-checks">
+          {categories.map((cat) => (
+            <label class="cat-check-label">
+              <input
+                type="checkbox"
+                value={cat.id}
+                checked
+                data-cat-check
+              />
+              <span class={`legend-swatch ${cat.markerClass}`} aria-hidden="true"></span>
+              <span>{cat.label}</span>
+            </label>
+          ))}
+        </div>
+      </fieldset>
+
+      <p class="map-status" id="map-filter-status" role="status" aria-live="polite">
+        {locations.length} tarihî nokta haritada gösteriliyor. Ayrıntılar için bir noktayı seçin.
+      </p>
+    </section>
+
+    <section class="map-workspace" aria-label="Etkileşimli harita ve ayrıntı paneli">
+      <div class="map-canvas-column">
+        <!-- GÜNÜMÜZ HARİTASI (LEAFLET) -->
+        <div id="modern-map-panel" class="modern-map-panel">
+          <div
+            id="leaflet-tile-fallback"
+            class="tile-fallback-notice"
+            role="status"
+            aria-live="polite"
+            hidden
+          >
+            <p>
+              Çevrimiçi harita karolarına şu an erişilemiyor. Çevrimdışı vektör görünüm için şematik haritayı kullanabilirsiniz.
+            </p>
+            <button type="button" class="btn-secondary" id="switch-to-svg-btn">
+              Tarihî Şematik Haritaya Geç
+            </button>
+          </div>
+          <div
+            id="leaflet-map-container"
+            class="leaflet-stage"
+            role="region"
+            aria-label="Günümüz haritası üzerinde tarihî noktalar"
+          ></div>
+        </div>
+
+        <!-- TARİHÎ ŞEMATİK HARİTA (SVG) -->
+        <div id="schematic-map-panel" class="schematic-map-panel" hidden>
+          <div class="map-stage" id="map-stage">
+            <svg
+              class="historical-svg"
+              viewBox="0 0 1000 680"
+              role="img"
+              aria-label="7. yüzyıl İslâm fetihleri ve idarî merkezleri şematik haritası"
+            >
+              <title>Hz. Ömer Dönemi Fetihler ve İdarî Merkezler Haritası</title>
+              <defs>
+                <pattern id="sea-hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(35)">
+                  <line x1="0" y1="0" x2="0" y2="8" stroke="var(--rule)" stroke-width="0.9" />
+                </pattern>
+              </defs>
+
+              <rect x="40" y="40" width="920" height="600" fill="var(--bg-page)" stroke="var(--rule-strong)" stroke-width="1.2" />
+
+              <g class="map-graticule" stroke="var(--rule)" stroke-width="0.7" stroke-dasharray="3 4">
+                <line x1="188.4" y1="40" x2="188.4" y2="640" />
+                <line x1="336.8" y1="40" x2="336.8" y2="640" />
+                <line x1="485.2" y1="40" x2="485.2" y2="640" />
+                <line x1="633.5" y1="40" x2="633.5" y2="640" />
+                <line x1="781.9" y1="40" x2="781.9" y2="640" />
+                <line x1="930.3" y1="40" x2="930.3" y2="640" />
+                <line x1="40" y1="182.9" x2="960" y2="182.9" />
+                <line x1="40" y1="325.7" x2="960" y2="325.7" />
+                <line x1="40" y1="468.6" x2="960" y2="468.6" />
+                <line x1="40" y1="611.4" x2="960" y2="611.4" />
+              </g>
+
+              <g class="map-graticule-labels" fill="var(--text-secondary)" font-size="10">
+                <text x="188.4" y="32" text-anchor="middle">30°D</text>
+                <text x="336.8" y="32" text-anchor="middle">35°D</text>
+                <text x="485.2" y="32" text-anchor="middle">40°D</text>
+                <text x="633.5" y="32" text-anchor="middle">45°D</text>
+                <text x="781.9" y="32" text-anchor="middle">50°D</text>
+                <text x="930.3" y="32" text-anchor="middle">55°D</text>
+                <text x="32" y="186" text-anchor="end">35°K</text>
+                <text x="32" y="329" text-anchor="end">30°K</text>
+                <text x="32" y="472" text-anchor="end">25°K</text>
+                <text x="32" y="615" text-anchor="end">20°K</text>
+              </g>
+
+              <g class="map-seas">
+                <path
+                  d="M 40.0,40.0 L 75.6,40.0 L 96.4,54.3 L 102.3,85.7 L 111.2,125.7 L 161.7,137.1 L 209.2,128.6 L 262.6,151.4 L 324.9,131.4 L 363.5,128.6 L 366.5,154.3 L 360.5,168.6 L 360.5,200.0 L 351.6,214.3 L 336.8,245.7 L 319.0,282.9 L 301.2,294.3 L 256.6,291.4 L 221.0,282.9 L 185.4,291.4 L 155.7,302.9 L 105.3,285.7 L 45.9,280.0 L 40.0,268.6 Z"
+                  fill="var(--bg-surface)"
+                  stroke="var(--rule-strong)"
+                  stroke-width="1.1"
+                />
+                <path
+                  d="M 40.0,40.0 L 75.6,40.0 L 96.4,54.3 L 102.3,85.7 L 111.2,125.7 L 161.7,137.1 L 209.2,128.6 L 262.6,151.4 L 324.9,131.4 L 363.5,128.6 L 366.5,154.3 L 360.5,168.6 L 360.5,200.0 L 351.6,214.3 L 336.8,245.7 L 319.0,282.9 L 301.2,294.3 L 256.6,291.4 L 221.0,282.9 L 185.4,291.4 L 155.7,302.9 L 105.3,285.7 L 45.9,280.0 L 40.0,268.6 Z"
+                  fill="url(#sea-hatch)"
+                />
+                <path
+                  d="M 256.6,180.0 L 277.4,174.3 L 324.9,162.9 L 304.1,177.1 L 277.4,191.4 L 259.6,191.4 Z"
+                  fill="var(--bg-page)"
+                  stroke="var(--rule-strong)"
+                  stroke-width="1"
+                />
+                <path
+                  d="M 405.0,640.0 L 396.1,568.6 L 351.6,497.1 L 295.2,388.6 L 262.6,328.6 L 265.5,328.6 L 313.0,388.6 L 333.8,340.0 L 336.8,340.0 L 321.9,382.9 L 384.3,440.0 L 425.8,497.1 L 458.5,568.6 L 514.8,640.0 Z"
+                  fill="var(--bg-surface)"
+                  stroke="var(--rule-strong)"
+                  stroke-width="1.1"
+                />
+                <path
+                  d="M 405.0,640.0 L 396.1,568.6 L 351.6,497.1 L 295.2,388.6 L 262.6,328.6 L 265.5,328.6 L 313.0,388.6 L 333.8,340.0 L 336.8,340.0 L 321.9,382.9 L 384.3,440.0 L 425.8,497.1 L 458.5,568.6 L 514.8,640.0 Z"
+                  fill="url(#sea-hatch)"
+                />
+                <path
+                  d="M 722.6,325.7 L 719.6,345.7 L 728.5,357.1 L 752.3,397.1 L 787.9,431.4 L 826.5,460.0 L 856.1,485.7 L 912.5,485.7 L 939.2,460.0 L 960.0,431.4 L 960.0,414.3 L 924.4,422.9 L 856.1,408.6 L 805.7,357.1 L 770.1,322.9 L 737.4,325.7 Z"
+                  fill="var(--bg-surface)"
+                  stroke="var(--rule-strong)"
+                  stroke-width="1.1"
+                />
+                <path
+                  d="M 722.6,325.7 L 719.6,345.7 L 728.5,357.1 L 752.3,397.1 L 787.9,431.4 L 826.5,460.0 L 856.1,485.7 L 912.5,485.7 L 939.2,460.0 L 960.0,431.4 L 960.0,414.3 L 924.4,422.9 L 856.1,408.6 L 805.7,357.1 L 770.1,322.9 L 737.4,325.7 Z"
+                  fill="url(#sea-hatch)"
+                />
+                <path
+                  d="M 767.1,40.0 L 764.1,60.0 L 749.3,85.7 L 758.2,114.3 L 805.7,131.4 L 879.9,131.4 L 900.6,111.4 L 894.7,40.0 Z"
+                  fill="var(--bg-surface)"
+                  stroke="var(--rule-strong)"
+                  stroke-width="1.1"
+                />
+                <path
+                  d="M 767.1,40.0 L 764.1,60.0 L 749.3,85.7 L 758.2,114.3 L 805.7,131.4 L 879.9,131.4 L 900.6,111.4 L 894.7,40.0 Z"
+                  fill="url(#sea-hatch)"
+                />
+              </g>
+
+              <g class="map-rivers" fill="none" stroke="var(--accent)" stroke-width="1.5" stroke-opacity="0.55" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M 283.4,640.0 L 227.0,554.3 L 274.5,494.3 L 268.5,434.3 L 224.0,405.7 L 221.0,354.3 L 224.6,324.3" />
+                <path d="M 224.6,324.3 L 212.1,302.9 L 198.8,284.3" />
+                <path d="M 224.6,324.3 L 227.0,302.9 L 241.8,282.9" />
+                <path d="M 446.6,68.6 L 425.8,125.7 L 455.8,155.7 L 488.1,174.3 L 514.8,200.0 L 583.1,228.6 L 615.7,254.3 L 618.7,271.4 L 669.2,297.1 L 706.3,298.6 L 737.4,325.7" />
+                <path d="M 491.1,97.1 L 550.5,117.1 L 577.2,145.7 L 592.0,182.9 L 615.7,231.4 L 621.7,237.1 L 657.3,254.3 L 695.9,274.3 L 706.3,298.6" />
+              </g>
+
+              <g class="map-region-labels" fill="var(--text-secondary)" font-family="var(--font-serif)">
+                <text x="165" y="218" font-size="13" font-style="italic" text-anchor="middle">Akdeniz</text>
+                <text x="412" y="542" font-size="11" font-style="italic" transform="rotate(52 412 542)" text-anchor="middle">Kızıldeniz</text>
+                <text x="836" y="428" font-size="11" font-style="italic" transform="rotate(34 836 428)" text-anchor="middle">Basra Körfezi</text>
+                <text x="826" y="88" font-size="11" font-style="italic" text-anchor="middle">Hazer</text>
+
+                <text x="235" y="92" font-size="13" font-weight="600" text-anchor="middle" opacity="0.75">ANADOLU</text>
+                <text x="128" y="405" font-size="13" font-weight="600" text-anchor="middle" opacity="0.75">MISIR</text>
+                <text x="530" y="138" font-size="12" font-weight="600" text-anchor="middle" opacity="0.75">EL-CEZÎRE</text>
+                <text x="528" y="538" font-size="13" font-weight="600" text-anchor="middle" opacity="0.75">HİCAZ</text>
+                <text x="560" y="405" font-size="12" font-weight="600" text-anchor="middle" opacity="0.75">ARABİSTAN</text>
+                <text x="832" y="305" font-size="13" font-weight="600" text-anchor="middle" opacity="0.75">İRAN (SÂSÂNÎ)</text>
+                <text x="242" y="458" font-size="10" fill="var(--accent)" opacity="0.85">Nil</text>
+                <text x="530" y="196" font-size="10" fill="var(--accent)" opacity="0.85">Fırat</text>
+                <text x="615" y="176" font-size="10" fill="var(--accent)" opacity="0.85">Dicle</text>
+              </g>
+
+              <g class="map-compass" transform="translate(95, 575)">
+                <circle cx="0" cy="0" r="24" fill="var(--bg-page)" stroke="var(--rule-strong)" stroke-width="1" />
+                <line x1="0" y1="-19" x2="0" y2="19" stroke="var(--text-secondary)" stroke-width="1" />
+                <line x1="-19" y1="0" x2="19" y2="0" stroke="var(--text-secondary)" stroke-width="1" />
+                <polygon points="0,-19 -4,-4 4,-4" fill="var(--accent)" />
+                <text x="0" y="-28" text-anchor="middle" font-size="11" font-weight="600" fill="var(--text-primary)">K</text>
+              </g>
+
+              <g class="map-scale" transform="translate(145, 592)">
+                <line x1="0" y1="0" x2="112" y2="0" stroke="var(--text-primary)" stroke-width="1.5" />
+                <line x1="0" y1="-4" x2="0" y2="4" stroke="var(--text-primary)" stroke-width="1.5" />
+                <line x1="56" y1="-3" x2="56" y2="3" stroke="var(--text-primary)" stroke-width="1" />
+                <line x1="112" y1="-4" x2="112" y2="4" stroke="var(--text-primary)" stroke-width="1.5" />
+                <text x="56" y="-8" text-anchor="middle" font-size="10" fill="var(--text-secondary)">yakl. 400 km</text>
+              </g>
+
+              <g class="map-legend-box" transform="translate(650, 520)">
+                <rect x="0" y="0" width="290" height="104" fill="var(--bg-page)" fill-opacity="0.94" stroke="var(--rule-strong)" stroke-width="1" />
+                <text x="12" y="20" font-size="11.5" font-weight="600" fill="var(--text-primary)">Harita İşaretleri</text>
+                <circle cx="20" cy="40" r="5" fill="var(--accent)" stroke="var(--bg-page)" stroke-width="1.5" />
+                <text x="34" y="44" font-size="11" fill="var(--text-secondary)">Fetih &amp; Muharebe</text>
+                <polygon points="20,55 26,61 20,67 14,61" fill="var(--brass)" stroke="var(--bg-page)" stroke-width="1.2" />
+                <text x="34" y="65" font-size="11" fill="var(--text-secondary)">Yeni Şehirler (Emsâr)</text>
+                <rect x="15" y="76" width="10" height="10" fill="var(--text-primary)" stroke="var(--bg-page)" stroke-width="1.2" />
+                <text x="34" y="85" font-size="11" fill="var(--text-secondary)">İdari Merkez</text>
+                <circle cx="172" cy="40" r="5.5" fill="var(--bg-page)" stroke="var(--brass)" stroke-width="2.2" />
+                <text x="186" y="44" font-size="11" fill="var(--text-secondary)">Diplomatik Antlaşma</text>
+              </g>
+
+              <g id="svg-location-labels" class="svg-loc-labels" font-size="10.5" font-family="var(--font-sans)">
+                {serializedLocations.map((loc) => {
+                  const offsetX = loc.labelPos === 'left' ? -10 : 10;
+                  const anchor = loc.labelPos === 'left' ? 'end' : 'start';
+                  return (
+                    <text
+                      x={loc.x + offsetX}
+                      y={loc.y + 3.5}
+                      text-anchor={anchor}
+                      fill="var(--text-primary)"
+                      data-svg-label={loc.id}
+                    >
+                      {loc.name.replace(' (Emsâr)', '').replace(' (Mısır)', '').replace(' (Tizpon)', '').replace(' (Dımaşk)', '').replace(' (Rakka)', '').replace(' (İlya)', '').replace(' (Cisr)', '')}
+                    </text>
+                  );
+                })}
+              </g>
+            </svg>
+
+            <div class="map-markers-layer" role="group" aria-label="Haritadaki tarihî noktalar">
+              {serializedLocations.map((loc) => {
+                const leftPct = ((loc.x / 1000) * 100).toFixed(3);
+                const topPct = ((loc.y / 680) * 100).toFixed(3);
+                return (
+                  <button
+                    type="button"
+                    class={`map-marker marker-type-${loc.markerType}`}
+                    style={`left: ${leftPct}%; top: ${topPct}%;`}
+                    data-marker-id={loc.id}
+                    aria-label={`${loc.name}, ${loc.hijri} (${loc.gregorian})`}
+                    aria-pressed={loc.id === defaultLoc.id ? 'true' : 'false'}
+                  >
+                    <span class="marker-glyph" aria-hidden="true"></span>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+          <p class="map-keyboard-hint">
+            İpucu: Noktalar arasında <kbd>Tab</kbd> veya ok tuşlarıyla gezinebilirsiniz.
+          </p>
+        </div>
+      </div>
+
+      <aside
+        class="map-detail-panel"
+        id="map-detail-panel"
+        aria-live="polite"
+        aria-label="Seçili nokta ayrıntıları"
+      >
+        <div class="detail-header">
+          <p class="detail-phase" data-detail-phase>{defaultLoc.phase} · {defaultLoc.region}</p>
+          <h2 class="detail-title" data-detail-title>{defaultLoc.name}</h2>
+          <p class="detail-dates" data-detail-dates>{defaultLoc.hijri} ({defaultLoc.gregorian})</p>
+        </div>
+
+        <dl class="detail-meta">
+          <div>
+            <dt>Günümüz Konumu</dt>
+            <dd data-detail-modern>
+              {defaultLoc.modernLocation} ({defaultLoc.lat.toFixed(2)}°K, {defaultLoc.lng.toFixed(2)}°D)
+            </dd>
+          </div>
+          <div>
+            <dt>Komutan / Yönetici</dt>
+            <dd data-detail-commanders>{defaultLoc.commanders}</dd>
+          </div>
+          <div>
+            <dt>Nitelik</dt>
+            <dd data-detail-categories>{defaultLoc.categories.join(', ')}</dd>
+          </div>
+          <div>
+            <dt>Tarihî Önemi</dt>
+            <dd data-detail-significance>{defaultLoc.significance}</dd>
+          </div>
+          <div>
+            <dt>Başvuru Kaynakları</dt>
+            <dd data-detail-sources>{defaultLoc.sources.join(' · ')}</dd>
+          </div>
+        </dl>
+
+        <div class="detail-links-wrap">
+          <h3 class="detail-links-heading">İlgili Portal Kaynakları</h3>
+          <ul class="detail-links-list" data-detail-links>
+            {defaultLoc.links.map((lnk) => (
+              <li>
+                <a href={lnk.href}>{lnk.label}</a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </aside>
+    </section>
+
+    <section class="map-table-section" aria-label="Görünen noktaların tam listesi">
+      <h2>Harita Noktaları Dizini</h2>
+      <p class="table-note">
+        Ekran okuyucu veya mobil cihazlar için etkin filtrelerle eşleşen tüm yerleşim ve muharebe noktaları günümüz konumlarıyla aşağıda listelenmiştir.
+      </p>
+      <div class="editorial-table-wrap">
+        <table class="editorial-table" id="map-locations-table">
+          <thead>
+            <tr>
+              <th scope="col">Konum ve Günümüz Karşılığı</th>
+              <th scope="col">Tarih (Hicrî / Miladî)</th>
+              <th scope="col">Safha</th>
+              <th scope="col">Tür</th>
+              <th scope="col">Komutan / Yönetici</th>
+            </tr>
+          </thead>
+          <tbody>
+            {serializedLocations.map((loc) => (
+              <tr data-table-row={loc.id}>
+                <td>
+                  <button
+                    type="button"
+                    class="table-select-btn"
+                    data-select-loc={loc.id}
+                    aria-pressed={loc.id === defaultLoc.id ? 'true' : 'false'}
+                  >
+                    {loc.name}
+                  </button>
+                  <span class="table-region">{loc.modernLocation}</span>
+                </td>
+                <td>
+                  <span class="table-date">{loc.hijri}</span>
+                  <span class="table-date-sub">{loc.gregorian}</span>
+                </td>
+                <td>{loc.phase}</td>
+                <td>{loc.categories.join(', ')}</td>
+                <td>{loc.commanders}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </article>
+
+  <script type="application/json" id="harita-data" set:html={locationsJson}></script>
+</PortalLayout>
+
+<style>
+  .map-page {
+    width: 100%;
+  }
+
+  .page-intro {
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid var(--rule);
+    margin-bottom: 1.5rem;
+  }
+
+  .page-lead {
+    margin-top: 0.75rem;
+    margin-bottom: 0;
+    max-width: 70ch;
+    color: var(--text-secondary);
+    font-size: 1.0625rem;
+    line-height: 1.6;
+  }
+
+  .map-controls {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    padding-bottom: 1.25rem;
+    border-bottom: 1px solid var(--rule);
+    margin-bottom: 1.5rem;
+  }
+
+  .control-block {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .control-heading {
+    font-weight: 600;
+    font-size: 0.95rem;
+    color: var(--text-primary);
+  }
+
+  .view-toggle-group,
+  .phase-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .phase-btn {
+    min-height: 2.4rem;
+    padding: 0.4rem 0.85rem;
+    border: 1px solid var(--rule-strong);
+    border-radius: var(--radius-control);
+    background-color: var(--bg-page);
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+    transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease;
+  }
+
+  .phase-btn:hover,
+  .phase-btn:focus-visible {
+    background-color: var(--bg-surface);
+    color: var(--text-primary);
+    border-color: var(--text-secondary);
+  }
+
+  .phase-btn[aria-pressed="true"] {
+    background-color: var(--accent);
+    border-color: var(--accent);
+    color: var(--accent-contrast);
+    font-weight: 600;
+  }
+
+  .category-fieldset {
+    border: 0;
+    margin: 0;
+    padding: 0;
+  }
+
+  .category-fieldset legend {
+    margin-bottom: 0.5rem;
+  }
+
+  .category-checks {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem 1.25rem;
+  }
+
+  .cat-check-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    min-height: 2.25rem;
+    cursor: pointer;
+    font-size: 0.95rem;
+    color: var(--text-primary);
+  }
+
+  .cat-check-label input {
+    width: 1.05rem;
+    height: 1.05rem;
+    margin: 0;
+  }
+
+  .legend-swatch {
+    display: inline-block;
+    width: 0.75rem;
+    height: 0.75rem;
+    flex-shrink: 0;
+  }
+
+  .legend-swatch.marker-conquest {
+    border-radius: 50%;
+    background-color: var(--accent);
+  }
+
+  .legend-swatch.marker-emsar {
+    background-color: var(--brass);
+    transform: rotate(45deg) scale(0.85);
+  }
+
+  .legend-swatch.marker-admin {
+    background-color: var(--text-primary);
+  }
+
+  .legend-swatch.marker-treaty {
+    border-radius: 50%;
+    background-color: var(--bg-page);
+    border: 2.5px solid var(--brass);
+  }
+
+  .map-status {
+    margin: 0;
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+  }
+
+  .map-workspace {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.75rem;
+    align-items: start;
+    margin-bottom: 2.5rem;
+  }
+
+  @media (min-width: 980px) {
+    .map-workspace {
+      grid-template-columns: minmax(0, 1.55fr) minmax(20rem, 1fr);
+    }
+  }
+
+  .map-canvas-column {
+    min-width: 0;
+  }
+
+  .modern-map-panel[hidden],
+  .schematic-map-panel[hidden],
+  .tile-fallback-notice[hidden] {
+    display: none;
+  }
+
+  .tile-fallback-notice {
+    border: 1px solid var(--rule-strong);
+    background-color: var(--bg-surface);
+    padding: 0.85rem 1rem;
+    margin-bottom: 0.75rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.65rem;
+  }
+
+  .tile-fallback-notice p {
+    margin: 0;
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+    flex: 1 1 18rem;
+  }
+
+  .leaflet-stage {
+    width: 100%;
+    height: clamp(22rem, 56vw, 38rem);
+    border: 1px solid var(--rule-strong);
+    background-color: var(--bg-surface);
+    z-index: 1;
+  }
+
+  :global(:root[data-theme="sepia"] .leaflet-stage .leaflet-tile-pane) {
+    filter: sepia(0.32) saturate(0.88) brightness(0.97);
+  }
+
+  :global(:root[data-theme="dark"] .leaflet-stage .leaflet-tile-pane) {
+    filter: invert(0.92) hue-rotate(180deg) brightness(0.92) contrast(0.9) saturate(0.8);
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :global(:root:not([data-theme="light"]):not([data-theme="sepia"]) .leaflet-stage .leaflet-tile-pane) {
+      filter: invert(0.92) hue-rotate(180deg) brightness(0.92) contrast(0.9) saturate(0.8);
+    }
+  }
+
+  :global(.portal-leaflet-icon) {
+    background: transparent;
+    border: 0;
+  }
+
+  :global(.leaflet-pin) {
+    display: block;
+    width: 14px;
+    height: 14px;
+    transition: transform 150ms ease, box-shadow 150ms ease;
+  }
+
+  :global(.leaflet-pin-conquest) {
+    border-radius: 50%;
+    background-color: var(--accent);
+    border: 2px solid var(--bg-page);
+  }
+
+  :global(.leaflet-pin-emsar) {
+    background-color: var(--brass);
+    border: 2px solid var(--bg-page);
+    transform: rotate(45deg);
+  }
+
+  :global(.leaflet-pin-admin) {
+    background-color: var(--text-primary);
+    border: 2px solid var(--bg-page);
+  }
+
+  :global(.leaflet-pin-treaty) {
+    border-radius: 50%;
+    background-color: var(--bg-page);
+    border: 3px solid var(--brass);
+  }
+
+  :global(.leaflet-pin.is-active) {
+    box-shadow: 0 0 0 3px var(--bg-page), 0 0 0 5px var(--accent);
+    transform: scale(1.28);
+  }
+
+  :global(.leaflet-pin-emsar.is-active) {
+    transform: rotate(45deg) scale(1.28);
+  }
+
+  :global(.leaflet-popup-content-wrapper),
+  :global(.leaflet-popup-tip) {
+    background-color: var(--bg-page);
+    color: var(--text-primary);
+    border: 1px solid var(--rule-strong);
+    border-radius: var(--radius-control);
+    box-shadow: none;
+  }
+
+  :global(.portal-popup-title) {
+    font-family: var(--font-serif);
+    font-weight: 600;
+    font-size: 1rem;
+    margin: 0 0 0.2rem;
+    color: var(--text-primary);
+  }
+
+  :global(.portal-popup-meta) {
+    margin: 0;
+    font-size: 0.88rem;
+    color: var(--text-secondary);
+    line-height: 1.45;
+  }
+
+  .map-stage {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1000 / 680;
+    border: 1px solid var(--rule);
+    background-color: var(--bg-surface);
+  }
+
+  .historical-svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  .svg-loc-labels text {
+    pointer-events: none;
+    paint-order: stroke;
+    stroke: var(--bg-page);
+    stroke-width: 3px;
+    stroke-linejoin: round;
+  }
+
+  .svg-loc-labels text[hidden] {
+    display: none;
+  }
+
+  @media (max-width: 560px) {
+    .svg-loc-labels {
+      display: none;
+    }
+  }
+
+  .map-markers-layer {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+
+  .map-marker {
+    position: absolute;
+    transform: translate(-50%, -50%);
+    pointer-events: auto;
+    width: 1.5rem;
+    height: 1.5rem;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+  }
+
+  .map-marker[hidden] {
+    display: none;
+  }
+
+  .marker-glyph {
+    display: block;
+    width: 0.7rem;
+    height: 0.7rem;
+    transition: transform 150ms ease, box-shadow 150ms ease;
+  }
+
+  .marker-type-conquest .marker-glyph {
+    border-radius: 50%;
+    background-color: var(--accent);
+    border: 1.5px solid var(--bg-page);
+  }
+
+  .marker-type-emsar .marker-glyph {
+    background-color: var(--brass);
+    border: 1.5px solid var(--bg-page);
+    transform: rotate(45deg);
+  }
+
+  .marker-type-admin .marker-glyph {
+    background-color: var(--text-primary);
+    border: 1.5px solid var(--bg-page);
+  }
+
+  .marker-type-treaty .marker-glyph {
+    border-radius: 50%;
+    background-color: var(--bg-page);
+    border: 2.5px solid var(--brass);
+  }
+
+  .map-marker:hover .marker-glyph,
+  .map-marker:focus-visible .marker-glyph {
+    transform: scale(1.25);
+  }
+
+  .marker-type-emsar:hover .marker-glyph,
+  .marker-type-emsar:focus-visible .marker-glyph {
+    transform: rotate(45deg) scale(1.25);
+  }
+
+  .map-marker[aria-pressed="true"] .marker-glyph {
+    box-shadow: 0 0 0 3px var(--bg-page), 0 0 0 5px var(--accent);
+    transform: scale(1.25);
+  }
+
+  .marker-type-emsar[aria-pressed="true"] .marker-glyph {
+    transform: rotate(45deg) scale(1.25);
+  }
+
+  .map-keyboard-hint {
+    margin: 0.6rem 0 0;
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+  }
+
+  .map-keyboard-hint kbd {
+    padding: 0.1rem 0.35rem;
+    border: 1px solid var(--rule-strong);
+    border-radius: 2px;
+    background-color: var(--bg-surface);
+    font-size: 0.85rem;
+  }
+
+  .map-detail-panel {
+    border: 1px solid var(--rule);
+    background-color: var(--bg-surface);
+    padding: 1.25rem 1.35rem;
+    min-width: 0;
+  }
+
+  .detail-header {
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--rule);
+    margin-bottom: 1rem;
+  }
+
+  .detail-phase {
+    margin: 0 0 0.3rem;
+    color: var(--text-secondary);
+    font-size: 0.92rem;
+  }
+
+  .detail-title {
+    font-size: var(--text-h2);
+    margin-bottom: 0.3rem;
+  }
+
+  .detail-dates {
+    margin: 0;
+    color: var(--brass);
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .detail-meta {
+    margin: 0 0 1.15rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+  }
+
+  .detail-meta dt {
+    font-weight: 600;
+    font-size: 0.92rem;
+    color: var(--text-secondary);
+    margin-bottom: 0.2rem;
+  }
+
+  .detail-meta dd {
+    margin: 0;
+    line-height: 1.58;
+    color: var(--text-primary);
+  }
+
+  .detail-links-wrap {
+    padding-top: 1rem;
+    border-top: 1px solid var(--rule);
+  }
+
+  .detail-links-heading {
+    font-size: 1rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .detail-links-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+  }
+
+  .map-table-section {
+    padding-top: 1.75rem;
+    border-top: 1px solid var(--rule);
+  }
+
+  .table-note {
+    margin: 0.5rem 0 1rem;
+    color: var(--text-secondary);
+    max-width: 68ch;
+  }
+
+  .table-select-btn {
+    border: 0;
+    background: transparent;
+    padding: 0.15rem 0;
+    color: var(--accent);
+    font-weight: 600;
+    text-align: left;
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+    display: block;
+  }
+
+  .table-select-btn[aria-pressed="true"] {
+    color: var(--text-primary);
+    text-decoration-thickness: 2px;
+  }
+
+  .table-region,
+  .table-date-sub {
+    display: block;
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+  }
+
+  .table-date {
+    display: block;
+    font-weight: 600;
+  }
+
+  tr[hidden] {
+    display: none;
+  }
+</style>
+
+<script>
+  import L from 'leaflet';
+  import 'leaflet/dist/leaflet.css';
+
+  interface MapLocation {
+    id: string;
+    name: string;
+    region: string;
+    x: number;
+    y: number;
+    lat: number;
+    lng: number;
+    modernLocation: string;
+    phase: string;
+    phases: string[];
+    categories: string[];
+    markerType: string;
+    hijri: string;
+    gregorian: string;
+    commanders: string;
+    significance: string;
+    sources: string[];
+    links: { label: string; href: string }[];
+  }
+
+  (function () {
+    const rawJson = document.getElementById('harita-data')?.textContent || '[]';
+    const locations: MapLocation[] = JSON.parse(rawJson);
+    const byId = new Map<string, MapLocation>(locations.map((loc) => [loc.id, loc]));
+
+    const viewButtons = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-view-btn]'));
+    const modernPanel = document.getElementById('modern-map-panel');
+    const schematicPanel = document.getElementById('schematic-map-panel');
+    const switchToSvgBtn = document.getElementById('switch-to-svg-btn');
+    const tileFallbackNotice = document.getElementById('leaflet-tile-fallback');
+
+    const phaseButtons = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-phase-btn]'));
+    const catCheckboxes = Array.from(document.querySelectorAll<HTMLInputElement>('[data-cat-check]'));
+    const markerButtons = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-marker-id]'));
+    const tableSelectButtons = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-select-loc]'));
+    const statusEl = document.getElementById('map-filter-status');
+
+    const elPhase = document.querySelector('[data-detail-phase]');
+    const elTitle = document.querySelector('[data-detail-title]');
+    const elDates = document.querySelector('[data-detail-dates]');
+    const elModern = document.querySelector('[data-detail-modern]');
+    const elCommanders = document.querySelector('[data-detail-commanders]');
+    const elCategories = document.querySelector('[data-detail-categories]');
+    const elSignificance = document.querySelector('[data-detail-significance]');
+    const elSources = document.querySelector('[data-detail-sources]');
+    const elLinks = document.querySelector('[data-detail-links]');
+
+    let activeView: 'modern' | 'sematik' = 'modern';
+    let activePhase = 'tumu';
+    let selectedId = 'medine';
+
+    // --- Leaflet Initialization ---
+    const mapContainer = document.getElementById('leaflet-map-container');
+    let leafletMap: L.Map | null = null;
+    let tileLayer: L.TileLayer | null = null;
+    const leafletMarkers = new Map<string, L.Marker>();
+    let tileLoadCount = 0;
+    let tileErrorCount = 0;
+
+    function createLeafletIcon(loc: MapLocation, isActive: boolean): L.DivIcon {
+      return L.divIcon({
+        className: 'portal-leaflet-icon',
+        iconSize: [18, 18],
+        iconAnchor: [9, 9],
+        popupAnchor: [0, -10],
+        html: `<span class="leaflet-pin leaflet-pin-${loc.markerType}${isActive ? ' is-active' : ''}"></span>`,
+      });
+    }
+
+    function escapeHtml(str: string): string {
+      return str
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    if (mapContainer) {
+      leafletMap = L.map(mapContainer, {
+        center: [31.5, 41.0],
+        zoom: 5,
+        minZoom: 4,
+        maxZoom: 12,
+        scrollWheelZoom: false,
+      });
+
+      tileLayer = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        maxZoom: 18,
+        attribution:
+          '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
+      }).addTo(leafletMap);
+
+      tileLayer.on('tileload', () => {
+        tileLoadCount += 1;
+        if (tileFallbackNotice) tileFallbackNotice.setAttribute('hidden', '');
+      });
+
+      tileLayer.on('tileerror', () => {
+        tileErrorCount += 1;
+        if (tileLoadCount === 0 && tileErrorCount >= 3 && tileFallbackNotice) {
+          tileFallbackNotice.removeAttribute('hidden');
+        }
+      });
+
+      locations.forEach((loc) => {
+        const marker = L.marker([loc.lat, loc.lng], {
+          icon: createLeafletIcon(loc, loc.id === selectedId),
+          title: `${loc.name} (${loc.hijri})`,
+          alt: `${loc.name}, ${loc.modernLocation}`,
+        });
+
+        marker.bindTooltip(`${loc.name}`, { direction: 'top', offset: [0, -8] });
+        marker.bindPopup(
+          `<p class="portal-popup-title">${escapeHtml(loc.name)}</p>` +
+            `<p class="portal-popup-meta">${escapeHtml(loc.modernLocation)}<br/>${escapeHtml(loc.hijri)} (${escapeHtml(loc.gregorian)})</p>`
+        );
+
+        marker.on('click', () => {
+          selectLocation(loc.id, true, false);
+        });
+
+        marker.addTo(leafletMap!);
+        leafletMarkers.set(loc.id, marker);
+      });
+    }
+
+    function prefersReducedMotion(): boolean {
+      return window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
+    }
+
+    function setView(view: 'modern' | 'sematik', syncUrl = true) {
+      activeView = view;
+      viewButtons.forEach((btn) => {
+        btn.setAttribute('aria-pressed', btn.getAttribute('data-view-btn') === view ? 'true' : 'false');
+      });
+
+      if (view === 'modern') {
+        modernPanel?.removeAttribute('hidden');
+        schematicPanel?.setAttribute('hidden', '');
+        if (leafletMap) {
+          requestAnimationFrame(() => leafletMap?.invalidateSize());
+        }
+      } else {
+        schematicPanel?.removeAttribute('hidden');
+        modernPanel?.setAttribute('hidden', '');
+      }
+
+      if (syncUrl) updateUrl();
+    }
+
+    function selectLocation(id: string, syncUrl = true, panLeaflet = true) {
+      const loc = byId.get(id);
+      if (!loc) return;
+      selectedId = id;
+
+      markerButtons.forEach((btn) => {
+        btn.setAttribute('aria-pressed', btn.getAttribute('data-marker-id') === id ? 'true' : 'false');
+      });
+      tableSelectButtons.forEach((btn) => {
+        btn.setAttribute('aria-pressed', btn.getAttribute('data-select-loc') === id ? 'true' : 'false');
+      });
+
+      leafletMarkers.forEach((marker, mId) => {
+        const mLoc = byId.get(mId);
+        if (mLoc) marker.setIcon(createLeafletIcon(mLoc, mId === id));
+      });
+
+      const activeLeafletMarker = leafletMarkers.get(id);
+      if (leafletMap && activeLeafletMarker && activeView === 'modern') {
+        if (panLeaflet) {
+          const targetZoom = Math.max(leafletMap.getZoom(), 6);
+          if (prefersReducedMotion()) {
+            leafletMap.setView([loc.lat, loc.lng], targetZoom, { animate: false });
+          } else {
+            leafletMap.flyTo([loc.lat, loc.lng], targetZoom, { duration: 0.65 });
+          }
+        }
+        activeLeafletMarker.openPopup();
+      }
+
+      if (elPhase) elPhase.textContent = `${loc.phase} · ${loc.region}`;
+      if (elTitle) elTitle.textContent = loc.name;
+      if (elDates) elDates.textContent = `${loc.hijri} (${loc.gregorian})`;
+      if (elModern) {
+        elModern.textContent = `${loc.modernLocation} (${loc.lat.toFixed(2)}°K, ${loc.lng.toFixed(2)}°D)`;
+      }
+      if (elCommanders) elCommanders.textContent = loc.commanders;
+      if (elCategories) elCategories.textContent = loc.categories.join(', ');
+      if (elSignificance) elSignificance.textContent = loc.significance;
+      if (elSources) elSources.textContent = loc.sources.join(' · ');
+      if (elLinks) {
+        elLinks.innerHTML = '';
+        loc.links.forEach((lnk) => {
+          const li = document.createElement('li');
+          const a = document.createElement('a');
+          a.href = lnk.href;
+          a.textContent = lnk.label;
+          li.appendChild(a);
+          elLinks.appendChild(li);
+        });
+      }
+
+      if (syncUrl) updateUrl();
+    }
+
+    function getCheckedCategories(): Set<string> {
+      return new Set(catCheckboxes.filter((cb) => cb.checked).map((cb) => cb.value));
+    }
+
+    function applyFilters(syncUrl = true) {
+      const checkedCats = getCheckedCategories();
+      let visibleCount = 0;
+      let firstVisibleId: string | null = null;
+      let selectedIsVisible = false;
+      const visibleBounds: [number, number][] = [];
+
+      locations.forEach((loc) => {
+        const phaseOk = activePhase === 'tumu' || loc.phases.includes(activePhase);
+        const catOk = loc.categories.some((c) => checkedCats.has(c));
+        const visible = phaseOk && catOk;
+
+        const markerBtn = document.querySelector(`[data-marker-id="${loc.id}"]`);
+        const svgLabel = document.querySelector(`[data-svg-label="${loc.id}"]`);
+        const tableRow = document.querySelector(`[data-table-row="${loc.id}"]`);
+        const lMarker = leafletMarkers.get(loc.id);
+
+        if (visible) {
+          visibleCount += 1;
+          if (!firstVisibleId) firstVisibleId = loc.id;
+          if (loc.id === selectedId) selectedIsVisible = true;
+          markerBtn?.removeAttribute('hidden');
+          svgLabel?.removeAttribute('hidden');
+          tableRow?.removeAttribute('hidden');
+          if (leafletMap && lMarker && !leafletMap.hasLayer(lMarker)) {
+            lMarker.addTo(leafletMap);
+          }
+          visibleBounds.push([loc.lat, loc.lng]);
+        } else {
+          markerBtn?.setAttribute('hidden', '');
+          svgLabel?.setAttribute('hidden', '');
+          tableRow?.setAttribute('hidden', '');
+          if (leafletMap && lMarker && leafletMap.hasLayer(lMarker)) {
+            leafletMap.removeLayer(lMarker);
+          }
+        }
+      });
+
+      if (leafletMap && visibleBounds.length > 1 && syncUrl) {
+        leafletMap.fitBounds(visibleBounds, { padding: [36, 36], maxZoom: 7, animate: !prefersReducedMotion() });
+      }
+
+      phaseButtons.forEach((btn) => {
+        btn.setAttribute('aria-pressed', btn.getAttribute('data-phase-btn') === activePhase ? 'true' : 'false');
+      });
+
+      if (!selectedIsVisible && firstVisibleId) {
+        selectLocation(firstVisibleId, false, false);
+      }
+
+      if (statusEl) {
+        statusEl.textContent =
+          visibleCount === 0
+            ? 'Seçilen filtrelere uyan nokta bulunamadı.'
+            : `${visibleCount} tarihî nokta haritada gösteriliyor.`;
+      }
+
+      if (syncUrl) updateUrl();
+    }
+
+    function updateUrl() {
+      try {
+        const url = new URL(window.location.href);
+        if (activeView === 'modern') url.searchParams.delete('gorunum');
+        else url.searchParams.set('gorunum', activeView);
+
+        if (activePhase === 'tumu') url.searchParams.delete('safha');
+        else url.searchParams.set('safha', activePhase);
+
+        const checked = Array.from(getCheckedCategories());
+        if (checked.length === catCheckboxes.length) {
+          url.searchParams.delete('kat');
+        } else {
+          url.searchParams.set('kat', checked.join(','));
+        }
+
+        if (selectedId) url.searchParams.set('secili', selectedId);
+        window.history.replaceState({}, '', url.toString());
+      } catch {}
+    }
+
+    // Hydrate from URL
+    const params = new URLSearchParams(window.location.search);
+    const paramView = params.get('gorunum');
+    if (paramView === 'sematik' || paramView === 'modern') {
+      activeView = paramView;
+    }
+
+    const paramPhase = params.get('safha');
+    if (paramPhase && phaseButtons.some((b) => b.getAttribute('data-phase-btn') === paramPhase)) {
+      activePhase = paramPhase;
+    }
+    const paramCats = params.get('kat');
+    if (paramCats !== null) {
+      const catSet = new Set(paramCats ? paramCats.split(',') : []);
+      catCheckboxes.forEach((cb) => {
+        cb.checked = catSet.has(cb.value);
+      });
+    }
+    const paramSel = params.get('secili');
+    if (paramSel && byId.has(paramSel)) {
+      selectedId = paramSel;
+    }
+
+    setView(activeView, false);
+    applyFilters(false);
+    selectLocation(selectedId, false, false);
+
+    viewButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const v = btn.getAttribute('data-view-btn') === 'sematik' ? 'sematik' : 'modern';
+        setView(v, true);
+      });
+    });
+
+    switchToSvgBtn?.addEventListener('click', () => {
+      setView('sematik', true);
+    });
+
+    phaseButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        activePhase = btn.getAttribute('data-phase-btn') || 'tumu';
+        applyFilters(true);
+      });
+    });
+
+    catCheckboxes.forEach((cb) => {
+      cb.addEventListener('change', () => applyFilters(true));
+    });
+
+    markerButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const id = btn.getAttribute('data-marker-id');
+        if (id) selectLocation(id, true, true);
+      });
+      btn.addEventListener('keydown', (e) => {
+        if (!['ArrowRight', 'ArrowLeft', 'ArrowUp', 'ArrowDown'].includes(e.key)) return;
+        const visibleMarkers = markerButtons.filter((m) => !m.hasAttribute('hidden'));
+        const idx = visibleMarkers.indexOf(btn);
+        if (idx === -1 || visibleMarkers.length === 0) return;
+        e.preventDefault();
+        const delta = e.key === 'ArrowRight' || e.key === 'ArrowDown' ? 1 : -1;
+        const next = visibleMarkers[(idx + delta + visibleMarkers.length) % visibleMarkers.length];
+        next.focus();
+        const nextId = next.getAttribute('data-marker-id');
+        if (nextId) selectLocation(nextId, true, true);
+      });
+    });
+
+    tableSelectButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const id = btn.getAttribute('data-select-loc');
+        if (id) {
+          selectLocation(id, true, true);
+          document.getElementById('map-detail-panel')?.scrollIntoView({
+            behavior: prefersReducedMotion() ? 'auto' : 'smooth',
+            block: 'nearest',
+          });
+        }
+      });
+    });
+  })();
+</script>

@@ -1,0 +1,1032 @@
+---
+import PortalLayout from '../../layouts/PortalLayout.astro';
+import { withBase } from '../../utils/url';
+
+export interface HadithItem {
+  id: string;
+  collection: string;
+  collectionSlug: string;
+  bookName: string;
+  hadithNumber: string;
+  role: 'ravi' | 'bahsedilen' | 'her-ikisi';
+  turkishText: string;
+  arabicText: string;
+  narrator: string;
+  grade: string;
+  sourceRepo: string;
+  citation: {
+    isnad: string;
+    apa: string;
+    footnote: string;
+  };
+}
+
+export interface CollectionMeta {
+  slug: string;
+  title: string;
+  hasTurkish: boolean;
+  count: number;
+  raviCount: number;
+  bahsedilenCount: number;
+  herIkisiCount: number;
+  sourceRepos: string[];
+}
+
+interface Props {
+  collectionMeta: CollectionMeta;
+  items: HadithItem[];
+  allBooks: string[];
+  currentPage: number;
+  totalPages: number;
+  pageSize: number;
+}
+
+const {
+  collectionMeta,
+  items,
+  allBooks,
+  currentPage,
+  totalPages,
+  pageSize,
+} = Astro.props;
+
+const numFmt = new Intl.NumberFormat('tr-TR');
+
+function roleLabel(role: string): string {
+  if (role === 'ravi') return 'Râvî';
+  if (role === 'her-ikisi') return 'Her İkisi';
+  return 'Bahsedilen';
+}
+
+function pageHref(pageNum: number): string {
+  if (pageNum <= 1) {
+    return withBase(`/hadisler/${collectionMeta.slug}/`);
+  }
+  return withBase(`/hadisler/${collectionMeta.slug}/${pageNum}/`);
+}
+
+const pageNumbers = Array.from({ length: totalPages }, (_, i) => i + 1);
+const rangeStart = (currentPage - 1) * pageSize + 1;
+const rangeEnd = rangeStart + items.length - 1;
+const pageTitle =
+  totalPages > 1
+    ? `${collectionMeta.title} (Sayfa ${currentPage}/${totalPages}) · Hadisler`
+    : `${collectionMeta.title} · Hadisler`;
+---
+
+<PortalLayout
+  title={pageTitle}
+  description={`${collectionMeta.title} içinde Hz. Ömer b. Hattâb (r.a.) ile ilgili ${collectionMeta.count} hadis rivayeti.`}
+  currentPath="/hadisler/"
+>
+  <div class="hadith-col-shell">
+    <nav class="hadith-breadcrumb" aria-label="Konum yolu">
+      <a href={withBase('/')}>Ana Sayfa</a>
+      <span aria-hidden="true">/</span>
+      <a href={withBase('/hadisler/')}>Hadisler</a>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page">{collectionMeta.title}</span>
+    </nav>
+
+    <header class="hadith-col-header">
+      <h1>{collectionMeta.title}</h1>
+      <p class="hadith-col-meta">
+        Toplam <strong>{numFmt.format(collectionMeta.count)}</strong> rivayet ·
+        Râvî: <strong>{numFmt.format(collectionMeta.raviCount)}</strong> ·
+        Bahsedilen: <strong>{numFmt.format(collectionMeta.bahsedilenCount)}</strong> ·
+        Her İkisi: <strong>{numFmt.format(collectionMeta.herIkisiCount)}</strong>
+      </p>
+      <p class="hadith-col-sources">
+        Kaynak veri: {collectionMeta.sourceRepos.join(' · ')}
+        {totalPages > 1 && (
+          <span>
+            {' '}· Gösterilen aralık: {numFmt.format(rangeStart)}–{numFmt.format(rangeEnd)} (Sayfa {currentPage}/{totalPages})
+          </span>
+        )}
+      </p>
+      {!collectionMeta.hasTurkish && (
+        <p class="hadith-editorial-notice">
+          Bu koleksiyon için kaynak veri setlerinde Türkçe tercüme bulunmamaktadır; yapay tercüme üretilmeksizin özgün Arapça metin sunulmuştur.
+        </p>
+      )}
+    </header>
+
+    <section class="hadith-controls" aria-label="Rivayet filtreleri">
+      <div class="filter-row">
+        <div class="role-filter-group" role="group" aria-label="Rol filtresi">
+          <button type="button" class="filter-btn" data-role-filter="all" aria-pressed="true">
+            Tümü
+          </button>
+          <button type="button" class="filter-btn" data-role-filter="ravi" aria-pressed="false">
+            Râvî
+          </button>
+          <button type="button" class="filter-btn" data-role-filter="bahsedilen" aria-pressed="false">
+            Bahsedilen
+          </button>
+          <button type="button" class="filter-btn" data-role-filter="her-ikisi" aria-pressed="false">
+            Her İkisi
+          </button>
+        </div>
+
+        <div class="utility-filter-group">
+          <label class="book-filter-label" for="hadith-book-filter">Kitâb / Bölüm</label>
+          <select id="hadith-book-filter" class="book-filter-select" data-book-filter>
+            <option value="all">Tüm Bölümler</option>
+            {allBooks.map((book) => (
+              <option value={book}>{book}</option>
+            ))}
+          </select>
+
+          <button
+            type="button"
+            class="btn-secondary arabic-toggle-btn"
+            data-arabic-toggle
+            aria-pressed="true"
+          >
+            Arapça Metni Gizle
+          </button>
+        </div>
+      </div>
+
+      <p class="filter-status" data-filter-status role="status" aria-live="polite">
+        Bu sayfada {items.length} rivayet listeleniyor.
+      </p>
+    </section>
+
+    {totalPages > 1 && (
+      <nav class="hadith-pagination" aria-label="Sayfa gezintisi (üst)">
+        {currentPage > 1 ? (
+          <a class="btn-secondary page-nav-link" href={pageHref(currentPage - 1)} data-page-link>
+            Önceki Sayfa
+          </a>
+        ) : (
+          <span class="page-nav-disabled">Önceki Sayfa</span>
+        )}
+        <ol class="page-number-list">
+          {pageNumbers.map((num) => (
+            <li>
+              {num === currentPage ? (
+                <span class="page-num-current" aria-current="page">
+                  {num}
+                </span>
+              ) : (
+                <a class="page-num-link" href={pageHref(num)} data-page-link>
+                  {num}
+                </a>
+              )}
+            </li>
+          ))}
+        </ol>
+        {currentPage < totalPages ? (
+          <a class="btn-secondary page-nav-link" href={pageHref(currentPage + 1)} data-page-link>
+            Sonraki Sayfa
+          </a>
+        ) : (
+          <span class="page-nav-disabled">Sonraki Sayfa</span>
+        )}
+      </nav>
+    )}
+
+    <div class="hadith-list" data-hadith-list>
+      {items.map((h) => {
+        const rLabel = roleLabel(h.role);
+        const bookmarkMeta = JSON.stringify({
+          bookSlug: h.collectionSlug,
+          bookTitle: h.collection,
+          chapterSlug: h.id,
+          title: `${h.collection} · Hadis No: ${h.hadithNumber}`,
+          author: h.narrator || h.collection,
+          href: `${pageHref(currentPage)}#h-${h.id}`,
+        });
+        return (
+          <article
+            id={`h-${h.id}`}
+            class="hadith-entry"
+            data-hadith-item
+            data-role={h.role}
+            data-book={h.bookName}
+            data-pagefind-body
+            data-pagefind-filter="tur:Hadis"
+          >
+            <header
+              class="hadith-entry-meta"
+              data-pf-koleksiyon={h.collection}
+              data-pagefind-filter="koleksiyon[data-pf-koleksiyon]"
+            >
+              <span class="hadith-num">Hadis No: {h.hadithNumber}</span>
+              <span aria-hidden="true">·</span>
+              <span class="hadith-book">{h.bookName}</span>
+              <span aria-hidden="true">·</span>
+              <span
+                class="hadith-role"
+                data-pf-rol={rLabel}
+                data-pagefind-filter="rol[data-pf-rol]"
+              >
+                Rol: {rLabel}
+              </span>
+              {h.narrator && (
+                <>
+                  <span aria-hidden="true">·</span>
+                  <span class="hadith-narrator">Râvî: {h.narrator}</span>
+                </>
+              )}
+              {h.grade && (
+                <>
+                  <span aria-hidden="true">·</span>
+                  <span class="hadith-grade">{h.grade}</span>
+                </>
+              )}
+            </header>
+
+            {h.turkishText && (
+              <div class="hadith-turkish">
+                {h.turkishText.split(/\n{2,}/).map((para) => (
+                  <p>{para}</p>
+                ))}
+              </div>
+            )}
+
+            {h.arabicText && (
+              <p lang="ar" dir="rtl" class="hadith-arabic" data-arabic-block>
+                {h.arabicText}
+              </p>
+            )}
+
+            <footer class="hadith-entry-actions">
+              <div class="hadith-action-buttons">
+                <button
+                  type="button"
+                  class="btn-secondary hadith-action-btn"
+                  data-hadith-bookmark
+                  data-bookmark-id={h.id}
+                  data-bookmark-meta={bookmarkMeta}
+                  aria-pressed="false"
+                >
+                  Yer İmlerine Ekle
+                </button>
+                <button
+                  type="button"
+                  class="btn-secondary hadith-action-btn"
+                  data-hadith-cite
+                  data-cite-isnad={h.citation.isnad}
+                  data-cite-apa={h.citation.apa}
+                  data-cite-footnote={h.citation.footnote}
+                  aria-haspopup="dialog"
+                >
+                  Atıf Kopyala
+                </button>
+              </div>
+              <span class="hadith-source-tag">Kaynak: {h.sourceRepo}</span>
+            </footer>
+          </article>
+        );
+      })}
+    </div>
+
+    {totalPages > 1 && (
+      <nav class="hadith-pagination hadith-pagination-bottom" aria-label="Sayfa gezintisi (alt)">
+        {currentPage > 1 ? (
+          <a class="btn-secondary page-nav-link" href={pageHref(currentPage - 1)} data-page-link>
+            Önceki Sayfa
+          </a>
+        ) : (
+          <span class="page-nav-disabled">Önceki Sayfa</span>
+        )}
+        <ol class="page-number-list">
+          {pageNumbers.map((num) => (
+            <li>
+              {num === currentPage ? (
+                <span class="page-num-current" aria-current="page">
+                  {num}
+                </span>
+              ) : (
+                <a class="page-num-link" href={pageHref(num)} data-page-link>
+                  {num}
+                </a>
+              )}
+            </li>
+          ))}
+        </ol>
+        {currentPage < totalPages ? (
+          <a class="btn-secondary page-nav-link" href={pageHref(currentPage + 1)} data-page-link>
+            Sonraki Sayfa
+          </a>
+        ) : (
+          <span class="page-nav-disabled">Sonraki Sayfa</span>
+        )}
+      </nav>
+    )}
+  </div>
+
+  <dialog id="hadith-citation-dialog" closedby="any" aria-labelledby="hadith-citation-title">
+    <div class="citation-dialog-inner">
+      <div class="citation-dialog-header">
+        <h1 id="hadith-citation-title">Hadis Atıf Biçimleri</h1>
+        <form method="dialog">
+          <button type="submit" class="btn-secondary">Kapat</button>
+        </form>
+      </div>
+
+      <div class="citation-tabs">
+        <div
+          class="editorial-tablist"
+          role="tablist"
+          focusgroup="tablist nomemory"
+          aria-label="Atıf biçimi seçimi"
+        >
+          <button
+            type="button"
+            class="editorial-tab"
+            role="tab"
+            id="h-tab-isnad"
+            aria-selected="true"
+            tabindex="0"
+            focusgroupstart
+            data-h-tab="isnad"
+          >
+            İSNAD 2
+          </button>
+          <button
+            type="button"
+            class="editorial-tab"
+            role="tab"
+            id="h-tab-apa"
+            aria-selected="false"
+            tabindex="-1"
+            data-h-tab="apa"
+          >
+            APA 7
+          </button>
+          <button
+            type="button"
+            class="editorial-tab"
+            role="tab"
+            id="h-tab-footnote"
+            aria-selected="false"
+            tabindex="-1"
+            data-h-tab="footnote"
+          >
+            Dipnot
+          </button>
+        </div>
+
+        <div role="tabpanel" id="h-panel-isnad" aria-labelledby="h-tab-isnad" tabindex="0" data-h-panel="isnad">
+          <div class="citation-panel-wrap">
+            <div class="citation-box" data-h-cite-box="isnad"></div>
+            <div class="citation-copy-row">
+              <button type="button" class="btn-primary" data-h-copy="isnad">
+                İSNAD 2 Kopyala
+              </button>
+              <span class="citation-status" data-h-copy-status role="status" aria-live="polite"></span>
+            </div>
+          </div>
+        </div>
+
+        <div role="tabpanel" id="h-panel-apa" aria-labelledby="h-tab-apa" hidden data-h-panel="apa">
+          <div class="citation-panel-wrap">
+            <div class="citation-box" data-h-cite-box="apa"></div>
+            <div class="citation-copy-row">
+              <button type="button" class="btn-primary" data-h-copy="apa">
+                APA 7 Kopyala
+              </button>
+              <span class="citation-status" data-h-copy-status role="status" aria-live="polite"></span>
+            </div>
+          </div>
+        </div>
+
+        <div role="tabpanel" id="h-panel-footnote" aria-labelledby="h-tab-footnote" hidden data-h-panel="footnote">
+          <div class="citation-panel-wrap">
+            <div class="citation-box" data-h-cite-box="footnote"></div>
+            <div class="citation-copy-row">
+              <button type="button" class="btn-primary" data-h-copy="footnote">
+                Dipnot Kopyala
+              </button>
+              <span class="citation-status" data-h-copy-status role="status" aria-live="polite"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </dialog>
+</PortalLayout>
+
+<script>
+  (function () {
+    const BOOKMARK_KEY = 'hz_omer_bookmarks';
+    const items = Array.from(document.querySelectorAll<HTMLElement>('[data-hadith-item]'));
+    const roleBtns = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-role-filter]'));
+    const bookSelect = document.querySelector<HTMLSelectElement>('[data-book-filter]');
+    const arabicToggle = document.querySelector<HTMLButtonElement>('[data-arabic-toggle]');
+    const statusEl = document.querySelector<HTMLElement>('[data-filter-status]');
+
+    let activeRole = 'all';
+    let activeBook = 'all';
+    let showArabic = true;
+
+    const params = new URLSearchParams(window.location.search);
+    const urlRol = params.get('rol');
+    if (urlRol === 'ravi' || urlRol === 'bahsedilen' || urlRol === 'her-ikisi') {
+      activeRole = urlRol;
+    }
+    const urlBook = params.get('bolum');
+    if (urlBook && bookSelect) {
+      const hasOption = Array.from(bookSelect.options).some((o) => o.value === urlBook);
+      if (hasOption) {
+        activeBook = urlBook;
+        bookSelect.value = urlBook;
+      }
+    }
+    if (params.get('arapca') === '0') {
+      showArabic = false;
+    }
+
+    function syncUrl() {
+      const next = new URLSearchParams(window.location.search);
+      if (activeRole === 'all') next.delete('rol');
+      else next.set('rol', activeRole);
+
+      if (activeBook === 'all') next.delete('bolum');
+      else next.set('bolum', activeBook);
+
+      if (showArabic) next.delete('arapca');
+      else next.set('arapca', '0');
+
+      const qs = next.toString();
+      const nextUrl = qs ? `${window.location.pathname}?${qs}${window.location.hash}` : `${window.location.pathname}${window.location.hash}`;
+      window.history.replaceState({}, '', nextUrl);
+
+      document.querySelectorAll<HTMLAnchorElement>('[data-page-link]').forEach((a) => {
+        const base = a.getAttribute('href')?.split('?')[0] || '';
+        a.setAttribute('href', qs ? `${base}?${qs}` : base);
+      });
+    }
+
+    function applyFilters() {
+      let visibleCount = 0;
+      items.forEach((el) => {
+        const itemRole = el.getAttribute('data-role') || '';
+        const itemBook = el.getAttribute('data-book') || '';
+        const matchesRole = activeRole === 'all' || itemRole === activeRole;
+        const matchesBook = activeBook === 'all' || itemBook === activeBook;
+        const show = matchesRole && matchesBook;
+        el.hidden = !show;
+        if (show) visibleCount += 1;
+      });
+
+      roleBtns.forEach((btn) => {
+        const val = btn.getAttribute('data-role-filter');
+        btn.setAttribute('aria-pressed', val === activeRole ? 'true' : 'false');
+      });
+
+      document.querySelectorAll<HTMLElement>('[data-arabic-block]').forEach((ar) => {
+        ar.hidden = !showArabic;
+      });
+      if (arabicToggle) {
+        arabicToggle.setAttribute('aria-pressed', showArabic ? 'true' : 'false');
+        arabicToggle.textContent = showArabic ? 'Arapça Metni Gizle' : 'Arapça Metni Göster';
+      }
+
+      if (statusEl) {
+        statusEl.textContent = `Bu sayfada ${visibleCount} / ${items.length} rivayet gösteriliyor.`;
+      }
+      syncUrl();
+    }
+
+    roleBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        activeRole = btn.getAttribute('data-role-filter') || 'all';
+        applyFilters();
+      });
+    });
+
+    if (bookSelect) {
+      bookSelect.addEventListener('change', () => {
+        activeBook = bookSelect.value || 'all';
+        applyFilters();
+      });
+    }
+
+    if (arabicToggle) {
+      arabicToggle.addEventListener('click', () => {
+        showArabic = !showArabic;
+        applyFilters();
+      });
+    }
+
+    applyFilters();
+
+    // Bookmarks integration (shared hz_omer_bookmarks store)
+    interface BookmarkItem {
+      bookSlug: string;
+      bookTitle: string;
+      chapterSlug: string;
+      title: string;
+      author: string;
+      href: string;
+      savedAt?: string;
+    }
+
+    function loadBookmarks(): BookmarkItem[] {
+      try {
+        const raw = localStorage.getItem(BOOKMARK_KEY);
+        if (!raw) return [];
+        const parsed = JSON.parse(raw);
+        return Array.isArray(parsed) ? parsed : [];
+      } catch {
+        return [];
+      }
+    }
+
+    function saveBookmarks(list: BookmarkItem[]) {
+      try {
+        localStorage.setItem(BOOKMARK_KEY, JSON.stringify(list));
+      } catch {}
+    }
+
+    function syncAllBookmarkButtons() {
+      const list = loadBookmarks();
+      document.querySelectorAll<HTMLButtonElement>('[data-hadith-bookmark]').forEach((btn) => {
+        const raw = btn.getAttribute('data-bookmark-meta');
+        if (!raw) return;
+        try {
+          const meta = JSON.parse(raw) as BookmarkItem;
+          const exists = list.some(
+            (b) => b.bookSlug === meta.bookSlug && b.chapterSlug === meta.chapterSlug
+          );
+          btn.setAttribute('aria-pressed', exists ? 'true' : 'false');
+          btn.textContent = exists ? 'Yer İmlerinde Kayıtlı' : 'Yer İmlerine Ekle';
+        } catch {}
+      });
+    }
+
+    document.addEventListener('click', (ev) => {
+      const target = ev.target as HTMLElement | null;
+      const bmBtn = target?.closest<HTMLButtonElement>('[data-hadith-bookmark]');
+      if (bmBtn) {
+        const raw = bmBtn.getAttribute('data-bookmark-meta');
+        if (!raw) return;
+        try {
+          const meta = JSON.parse(raw) as BookmarkItem;
+          const list = loadBookmarks();
+          const idx = list.findIndex(
+            (b) => b.bookSlug === meta.bookSlug && b.chapterSlug === meta.chapterSlug
+          );
+          if (idx >= 0) list.splice(idx, 1);
+          else list.unshift({ ...meta, savedAt: new Date().toISOString() });
+          saveBookmarks(list);
+          syncAllBookmarkButtons();
+        } catch {}
+        return;
+      }
+
+      const citeBtn = target?.closest<HTMLButtonElement>('[data-hadith-cite]');
+      if (citeBtn && dialog) {
+        const isnad = citeBtn.getAttribute('data-cite-isnad') || '';
+        const apa = citeBtn.getAttribute('data-cite-apa') || '';
+        const fn = citeBtn.getAttribute('data-cite-footnote') || '';
+        const bIsnad = dialog.querySelector<HTMLElement>('[data-h-cite-box="isnad"]');
+        const bApa = dialog.querySelector<HTMLElement>('[data-h-cite-box="apa"]');
+        const bFn = dialog.querySelector<HTMLElement>('[data-h-cite-box="footnote"]');
+        if (bIsnad) bIsnad.textContent = isnad;
+        if (bApa) bApa.textContent = apa;
+        if (bFn) bFn.textContent = fn;
+        dialog.querySelectorAll<HTMLElement>('[data-h-copy-status]').forEach((s) => {
+          s.textContent = '';
+        });
+        lastFocusedCiteBtn = citeBtn;
+        dialog.showModal();
+      }
+    });
+
+    syncAllBookmarkButtons();
+    window.addEventListener('storage', (e) => {
+      if (e.key === BOOKMARK_KEY) syncAllBookmarkButtons();
+    });
+
+    // Shared Citation Dialog & Accessible Tabs
+    const dialog = document.getElementById('hadith-citation-dialog') as HTMLDialogElement | null;
+    let lastFocusedCiteBtn: HTMLButtonElement | null = null;
+
+    if (dialog) {
+      dialog.addEventListener('close', () => {
+        if (lastFocusedCiteBtn) {
+          lastFocusedCiteBtn.focus();
+          lastFocusedCiteBtn = null;
+        }
+      });
+
+      let downTarget: EventTarget | null = null;
+      dialog.addEventListener('pointerdown', (e) => {
+        downTarget = e.target;
+      });
+      dialog.addEventListener('pointerup', (e) => {
+        if (e.target === dialog && downTarget === dialog) {
+          const rect = dialog.getBoundingClientRect();
+          const inside =
+            e.clientX >= rect.left &&
+            e.clientX <= rect.right &&
+            e.clientY >= rect.top &&
+            e.clientY <= rect.bottom;
+          if (!inside) dialog.close();
+        }
+        downTarget = null;
+      });
+
+      const tabs = Array.from(dialog.querySelectorAll<HTMLButtonElement>('[data-h-tab]'));
+      const panels = Array.from(dialog.querySelectorAll<HTMLElement>('[data-h-panel]'));
+
+      function selectTab(fmt: string) {
+        tabs.forEach((t) => {
+          const active = t.getAttribute('data-h-tab') === fmt;
+          t.setAttribute('aria-selected', active ? 'true' : 'false');
+          t.setAttribute('tabindex', active ? '0' : '-1');
+        });
+        panels.forEach((p) => {
+          const active = p.getAttribute('data-h-panel') === fmt;
+          if (active) p.removeAttribute('hidden');
+          else p.setAttribute('hidden', '');
+        });
+      }
+
+      tabs.forEach((tab, idx) => {
+        tab.addEventListener('click', () => {
+          const fmt = tab.getAttribute('data-h-tab');
+          if (fmt) selectTab(fmt);
+        });
+        tab.addEventListener('keydown', (e) => {
+          let nextIdx: number | null = null;
+          if (e.key === 'ArrowRight') nextIdx = (idx + 1) % tabs.length;
+          else if (e.key === 'ArrowLeft') nextIdx = (idx - 1 + tabs.length) % tabs.length;
+          else if (e.key === 'Home') nextIdx = 0;
+          else if (e.key === 'End') nextIdx = tabs.length - 1;
+          if (nextIdx !== null) {
+            e.preventDefault();
+            const nextTab = tabs[nextIdx];
+            const fmt = nextTab.getAttribute('data-h-tab');
+            if (fmt) selectTab(fmt);
+            nextTab.focus();
+          }
+        });
+      });
+
+      dialog.querySelectorAll<HTMLButtonElement>('[data-h-copy]').forEach((btn) => {
+        btn.addEventListener('click', async () => {
+          const fmt = btn.getAttribute('data-h-copy');
+          if (!fmt) return;
+          const box = dialog.querySelector<HTMLElement>(`[data-h-cite-box="${fmt}"]`);
+          const status = btn.parentElement?.querySelector<HTMLElement>('[data-h-copy-status]');
+          const text = box?.textContent?.trim() || '';
+          if (!text) return;
+          try {
+            await navigator.clipboard.writeText(text);
+            if (status) status.textContent = 'Panoya kopyalandı.';
+          } catch {
+            if (status) status.textContent = 'Kopyalanamadı; metni seçerek kopyalayın.';
+          }
+        });
+      });
+    }
+  })();
+</script>
+
+<style>
+  .hadith-col-shell {
+    max-width: 58rem;
+    margin-inline: auto;
+  }
+
+  .hadith-breadcrumb {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.4rem 0.6rem;
+    padding-bottom: 1rem;
+    margin-bottom: 1.5rem;
+    border-bottom: 1px solid var(--rule);
+    color: var(--text-secondary);
+  }
+
+  .hadith-breadcrumb a {
+    color: var(--text-secondary);
+    text-decoration: none;
+  }
+
+  .hadith-breadcrumb a:hover,
+  .hadith-breadcrumb a:focus-visible {
+    color: var(--accent);
+    text-decoration: underline;
+  }
+
+  .hadith-col-header {
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid var(--rule);
+    margin-bottom: 1.5rem;
+  }
+
+  .hadith-col-meta {
+    margin: 0.65rem 0 0.25rem;
+    color: var(--text-primary);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .hadith-col-sources {
+    margin: 0;
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+  }
+
+  .hadith-editorial-notice {
+    margin: 1rem 0 0;
+    padding: 0.85rem 1rem;
+    border: 1px solid var(--rule);
+    background-color: var(--bg-surface);
+    color: var(--text-secondary);
+    max-width: var(--measure-prose);
+  }
+
+  .hadith-controls {
+    padding-bottom: 1.25rem;
+    border-bottom: 1px solid var(--rule);
+    margin-bottom: 1.5rem;
+  }
+
+  .filter-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.85rem 1rem;
+  }
+
+  .role-filter-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+
+  .filter-btn {
+    min-height: 2.5rem;
+    padding: 0.4rem 0.85rem;
+    border: 1px solid var(--rule-strong);
+    border-radius: var(--radius-control);
+    background-color: var(--bg-page);
+    color: var(--text-primary);
+    transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+  }
+
+  .filter-btn:hover,
+  .filter-btn:focus-visible {
+    background-color: var(--bg-surface);
+  }
+
+  .filter-btn[aria-pressed="true"] {
+    background-color: var(--accent);
+    border-color: var(--accent);
+    color: var(--accent-contrast);
+  }
+
+  .utility-filter-group {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 0.75rem;
+  }
+
+  .book-filter-label {
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+  }
+
+  .book-filter-select {
+    min-height: 2.5rem;
+    max-width: 18rem;
+    padding: 0.35rem 0.6rem;
+    border: 1px solid var(--rule-strong);
+    border-radius: var(--radius-control);
+    background-color: var(--bg-page);
+    color: var(--text-primary);
+  }
+
+  .arabic-toggle-btn[aria-pressed="false"] {
+    background-color: var(--bg-surface);
+    color: var(--text-secondary);
+  }
+
+  .filter-status {
+    margin: 0.75rem 0 0;
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+  }
+
+  .hadith-pagination {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding-block: 0.85rem;
+    border-bottom: 1px solid var(--rule);
+    margin-bottom: 1rem;
+  }
+
+  .hadith-pagination-bottom {
+    border-bottom: 0;
+    border-top: 1px solid var(--rule);
+    margin-top: 1.5rem;
+    margin-bottom: 0;
+  }
+
+  .page-number-list {
+    display: flex;
+    flex-wrap: wrap;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    gap: 0.3rem;
+  }
+
+  .page-num-link,
+  .page-num-current {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 2.35rem;
+    min-height: 2.35rem;
+    padding: 0.25rem 0.5rem;
+    border: 1px solid var(--rule);
+    border-radius: var(--radius-control);
+    text-decoration: none;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .page-num-link {
+    color: var(--text-primary);
+    background-color: var(--bg-page);
+  }
+
+  .page-num-link:hover,
+  .page-num-link:focus-visible {
+    background-color: var(--bg-surface);
+    border-color: var(--rule-strong);
+  }
+
+  .page-num-current {
+    background-color: var(--accent);
+    border-color: var(--accent);
+    color: var(--accent-contrast);
+    font-weight: 600;
+  }
+
+  .page-nav-disabled {
+    color: var(--text-secondary);
+    padding: 0.45rem 0.95rem;
+    border: 1px solid var(--rule);
+    border-radius: var(--radius-control);
+  }
+
+  .hadith-list {
+    border-top: 1px solid var(--rule);
+  }
+
+  .hadith-entry {
+    padding-block: 1.5rem;
+    border-bottom: 1px solid var(--rule);
+    content-visibility: auto;
+    contain-intrinsic-size: 220px;
+  }
+
+  .hadith-entry[hidden] {
+    display: none;
+  }
+
+  .hadith-entry-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.3rem 0.5rem;
+    margin-bottom: 0.85rem;
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+  }
+
+  .hadith-num {
+    color: var(--text-primary);
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .hadith-role {
+    color: var(--accent);
+    font-weight: 600;
+  }
+
+  .hadith-turkish {
+    max-width: var(--measure-prose);
+    font-family: var(--font-serif);
+    font-size: calc(var(--text-body) * var(--reader-font-scale));
+    line-height: var(--leading-body);
+    color: var(--text-primary);
+  }
+
+  .hadith-turkish p:last-child {
+    margin-bottom: 0;
+  }
+
+  .hadith-arabic {
+    margin: 1rem 0 0;
+    padding: 0.9rem 1.05rem;
+    border: 1px solid var(--rule);
+    background-color: var(--bg-surface);
+    font-family: var(--font-arabic);
+    font-size: calc(1.25rem * var(--reader-font-scale));
+    line-height: 1.95;
+    color: var(--text-primary);
+  }
+
+  .hadith-arabic[hidden] {
+    display: none;
+  }
+
+  .hadith-entry-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.65rem 1rem;
+    margin-top: 1rem;
+  }
+
+  .hadith-action-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .hadith-action-btn {
+    min-height: 2.35rem;
+    padding: 0.35rem 0.8rem;
+    font-size: 0.95rem;
+  }
+
+  .hadith-action-btn[aria-pressed="true"] {
+    background-color: var(--bg-surface);
+    border-color: var(--accent);
+    color: var(--accent);
+    font-weight: 600;
+  }
+
+  .hadith-source-tag {
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+  }
+
+  .citation-dialog-inner {
+    padding: 1.25rem 1.5rem 1.5rem;
+  }
+
+  .citation-dialog-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-bottom: 0.85rem;
+    border-bottom: 1px solid var(--rule);
+    margin-bottom: 0.75rem;
+  }
+
+  .citation-dialog-header h1 {
+    font-size: var(--text-h3);
+  }
+
+  .citation-panel-wrap {
+    padding-top: 1rem;
+  }
+
+  .citation-box {
+    padding: 0.9rem 1rem;
+    border: 1px solid var(--rule);
+    background-color: var(--bg-surface);
+    font-family: var(--font-serif);
+    line-height: 1.6;
+    margin-bottom: 0.9rem;
+  }
+
+  .citation-copy-row {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    flex-wrap: wrap;
+  }
+
+  .citation-status {
+    color: var(--accent);
+    font-size: 0.95rem;
+  }
+
+  @media (max-width: 640px) {
+    .book-filter-select {
+      max-width: 100%;
+      width: 100%;
+    }
+  }
+</style>

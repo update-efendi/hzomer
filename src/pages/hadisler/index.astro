@@ -1,0 +1,298 @@
+---
+import PortalLayout from '../../layouts/PortalLayout.astro';
+import { withBase } from '../../utils/url';
+import hadithsIndex from '../../data/hadiths-index.json';
+
+interface CollectionSummary {
+  slug: string;
+  title: string;
+  hasTurkish: boolean;
+  count: number;
+  raviCount: number;
+  bahsedilenCount: number;
+  herIkisiCount: number;
+  sourceRepos: string[];
+}
+
+const collections = hadithsIndex.collections as CollectionSummary[];
+const turkishCollections = collections.filter((c) => c.hasTurkish);
+const arabicCollections = collections.filter((c) => !c.hasTurkish);
+const totalFmt = new Intl.NumberFormat('tr-TR');
+---
+
+<PortalLayout
+  title="Hz. Ömer Hadis Külliyatı"
+  description="Kütüb-i Tis'a, Riyâzü's-Sâlihîn, Nevevî Kırk Hadis ve Kütüb-i Sitte Muhtasarı'nda Hz. Ömer b. Hattâb (r.a.) ile ilgili tüm hadis rivayetleri."
+  currentPath="/hadisler/"
+>
+  <article class="hadith-index-page">
+    <header class="hadith-index-header">
+      <h1>Hz. Ömer (r.a.) Hadis Külliyatı</h1>
+      <p class="hadith-index-lead">
+        Kütüb-i Tis'a, Riyâzü's-Sâlihîn, Nevevî Kırk Hadis ve Kütüb-i Sitte Muhtasarı kaynaklarından
+        Hz. Ömer b. Hattâb'ın râvî olarak naklettiği veya metninde zikredildiği sahih ve muhtelif rivayetlerin
+        Arapça asıllarıyla eşleştirilmiş derlemesi.
+      </p>
+
+      <dl class="hadith-summary-stats">
+        <div class="stat-cell">
+          <dt>Toplam Rivayet</dt>
+          <dd>{totalFmt.format(hadithsIndex.totalHadiths)}</dd>
+        </div>
+        <div class="stat-cell">
+          <dt>Râvî (Doğrudan Nakil)</dt>
+          <dd>{totalFmt.format(hadithsIndex.byRole.ravi)}</dd>
+        </div>
+        <div class="stat-cell">
+          <dt>Metinde Bahsedilen</dt>
+          <dd>{totalFmt.format(hadithsIndex.byRole.bahsedilen)}</dd>
+        </div>
+        <div class="stat-cell">
+          <dt>Her İkisi (Râvî ve Muhatap)</dt>
+          <dd>{totalFmt.format(hadithsIndex.byRole.herIkisi)}</dd>
+        </div>
+      </dl>
+    </header>
+
+    <section class="hadith-section" aria-labelledby="quick-role-heading">
+      <h2 id="quick-role-heading">Rol Bazlı Hızlı Erişim</h2>
+      <p class="section-note">
+        Rivayetler senet ve metin analiziyle sınıflandırılmıştır; Abdullah b. Ömer (İbn Ömer) veya Ömer b. Abdülazîz'e ait müstakil rivayetler ayıklanmıştır.
+      </p>
+      <div class="role-quick-links">
+        <a class="btn-secondary" href={withBase('/hadisler/sahih-i-buhari/?rol=ravi')}>
+          Sahîh-i Buhârî: Râvî Rivayetleri
+        </a>
+        <a class="btn-secondary" href={withBase('/hadisler/sahih-i-muslim/?rol=ravi')}>
+          Sahîh-i Müslim: Râvî Rivayetleri
+        </a>
+        <a class="btn-secondary" href={withBase('/hadisler/riyazus-salihin/')}>
+          Riyâzü's-Sâlihîn Seçkisi
+        </a>
+        <a class="btn-secondary" href={withBase('/hadisler/kutub-i-sitte-canan/')}>
+          Kütüb-i Sitte &amp; Rezîn (İbrâhim Canan)
+        </a>
+      </div>
+    </section>
+
+    <section class="hadith-section" aria-labelledby="bilingual-heading">
+      <h2 id="bilingual-heading">Türkçe ve Arapça Paralel Koleksiyonlar</h2>
+      <p class="section-note">
+        Türkçe tercüme ve Arapça asıl metinlerin hadis numaraları üzerinden eşleştirildiği temel hadis kaynakları.
+      </p>
+
+      <div class="editorial-table-wrap">
+        <table class="editorial-table">
+          <thead>
+            <tr>
+              <th scope="col">Koleksiyon</th>
+              <th scope="col">Toplam</th>
+              <th scope="col">Râvî</th>
+              <th scope="col">Bahsedilen</th>
+              <th scope="col">Her İkisi</th>
+              <th scope="col">Kaynak Veri</th>
+            </tr>
+          </thead>
+          <tbody>
+            {turkishCollections.map((col) => (
+              <tr>
+                <td>
+                  <a class="collection-link" href={withBase(`/hadisler/${col.slug}/`)}>
+                    {col.title}
+                  </a>
+                </td>
+                <td>{totalFmt.format(col.count)}</td>
+                <td>
+                  <a href={withBase(`/hadisler/${col.slug}/?rol=ravi`)}>
+                    {totalFmt.format(col.raviCount)}
+                  </a>
+                </td>
+                <td>
+                  <a href={withBase(`/hadisler/${col.slug}/?rol=bahsedilen`)}>
+                    {totalFmt.format(col.bahsedilenCount)}
+                  </a>
+                </td>
+                <td>
+                  <a href={withBase(`/hadisler/${col.slug}/?rol=her-ikisi`)}>
+                    {totalFmt.format(col.herIkisiCount)}
+                  </a>
+                </td>
+                <td class="repo-cell">{col.sourceRepos.join(', ')}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    {arabicCollections.length > 0 && (
+      <section class="hadith-section" aria-labelledby="arabic-only-heading">
+        <h2 id="arabic-only-heading">Arapça Asıl Metin Koleksiyonları</h2>
+        <p class="section-note">
+          Kaynak veri setlerinde Türkçe tercümesi bulunmayan Müsned-i Ahmed b. Hanbel ve Sünen-i Dârimî eserleri, yapay tercüme eklenmeksizin özgün Arapça metinleriyle sunulmuştur.
+        </p>
+
+        <div class="editorial-table-wrap">
+          <table class="editorial-table">
+            <thead>
+              <tr>
+                <th scope="col">Koleksiyon</th>
+                <th scope="col">Toplam</th>
+                <th scope="col">Râvî</th>
+                <th scope="col">Bahsedilen</th>
+                <th scope="col">Her İkisi</th>
+                <th scope="col">Kaynak Veri</th>
+              </tr>
+            </thead>
+            <tbody>
+              {arabicCollections.map((col) => (
+                <tr>
+                  <td>
+                    <a class="collection-link" href={withBase(`/hadisler/${col.slug}/`)}>
+                      {col.title}
+                    </a>
+                  </td>
+                  <td>{totalFmt.format(col.count)}</td>
+                  <td>
+                    <a href={withBase(`/hadisler/${col.slug}/?rol=ravi`)}>
+                      {totalFmt.format(col.raviCount)}
+                    </a>
+                  </td>
+                  <td>
+                    <a href={withBase(`/hadisler/${col.slug}/?rol=bahsedilen`)}>
+                      {totalFmt.format(col.bahsedilenCount)}
+                    </a>
+                  </td>
+                  <td>
+                    <a href={withBase(`/hadisler/${col.slug}/?rol=her-ikisi`)}>
+                      {totalFmt.format(col.herIkisiCount)}
+                    </a>
+                  </td>
+                  <td class="repo-cell">{col.sourceRepos.join(', ')}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+    )}
+
+    <section class="hadith-section" aria-labelledby="sources-heading">
+      <h2 id="sources-heading">Açık Kaynak Veri Sağlayıcıları</h2>
+      <ul class="editorial-list">
+        {hadithsIndex.sourceRepos.map((repo) => (
+          <li class="source-item">
+            <div class="source-item-head">
+              <a href={repo.url} target="_blank" rel="noopener noreferrer">
+                {repo.name}
+              </a>
+            </div>
+            <p class="source-item-desc">{repo.description}</p>
+          </li>
+        ))}
+      </ul>
+    </section>
+  </article>
+</PortalLayout>
+
+<style>
+  .hadith-index-page {
+    max-width: 68rem;
+    margin-inline: auto;
+  }
+
+  .hadith-index-header {
+    padding-bottom: 1.75rem;
+    border-bottom: 1px solid var(--rule);
+    margin-bottom: 2.25rem;
+  }
+
+  .hadith-index-lead {
+    max-width: var(--measure-prose);
+    margin-top: 0.85rem;
+    font-family: var(--font-serif);
+    font-size: calc(var(--text-body) * 1.02);
+    line-height: var(--leading-body);
+    color: var(--text-secondary);
+  }
+
+  .hadith-summary-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
+    gap: 1rem;
+    margin: 1.75rem 0 0;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--rule);
+  }
+
+  .stat-cell {
+    border-inline-start: 1px solid var(--rule);
+    padding-inline-start: 0.85rem;
+  }
+
+  .stat-cell dt {
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+    margin-bottom: 0.25rem;
+  }
+
+  .stat-cell dd {
+    margin: 0;
+    font-family: var(--font-serif);
+    font-size: clamp(1.4rem, 1.2rem + 0.8vw, 1.85rem);
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    color: var(--text-primary);
+  }
+
+  .hadith-section {
+    margin-bottom: 2.75rem;
+  }
+
+  .hadith-section h2 {
+    margin-bottom: 0.5rem;
+  }
+
+  .section-note {
+    max-width: var(--measure-prose);
+    color: var(--text-secondary);
+    margin-bottom: 1.15rem;
+  }
+
+  .role-quick-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+  }
+
+  .collection-link {
+    font-family: var(--font-serif);
+    font-weight: 600;
+    font-size: 1.05rem;
+  }
+
+  .repo-cell {
+    color: var(--text-secondary);
+    font-size: 0.92rem;
+  }
+
+  .source-item-head {
+    font-weight: 600;
+    margin-bottom: 0.25rem;
+  }
+
+  .source-item-desc {
+    margin: 0;
+    color: var(--text-secondary);
+    max-width: var(--measure-prose);
+  }
+
+  @media (max-width: 640px) {
+    .stat-cell {
+      border-inline-start: 0;
+      border-bottom: 1px solid var(--rule);
+      padding-inline-start: 0;
+      padding-bottom: 0.75rem;
+    }
+  }
+</style>

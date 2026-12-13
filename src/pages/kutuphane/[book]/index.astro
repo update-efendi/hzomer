@@ -1,0 +1,293 @@
+---
+import PortalLayout from '../../../layouts/PortalLayout.astro';
+import { withBase } from '../../../utils/url';
+import catalog from '../../../data/catalog.json';
+
+export function getStaticPaths() {
+  return catalog.books.map((book) => ({
+    params: { book: book.slug },
+    props: { book },
+  }));
+}
+
+const { book } = Astro.props;
+const totalReadingMinutes = book.chapters.reduce((sum, ch) => sum + (ch.readingMinutes || 0), 0);
+const firstChapter = book.chapters[0];
+const hasDistinctChapterAuthors = book.chapters.some(
+  (ch) => ch.author && ch.author !== book.author
+);
+---
+
+<PortalLayout
+  title={book.title}
+  description={`${book.title} (${book.author}): İçindekiler, bibliyografik künye ve tam metin okuma arşivi.`}
+>
+  <nav class="breadcrumb" aria-label="Konum yolu">
+    <a href={withBase('/')}>Ana Sayfa</a>
+    <span aria-hidden="true">/</span>
+    <a href={withBase('/kutuphane/')}>Kütüphane</a>
+    <span aria-hidden="true">/</span>
+    <span aria-current="page">{book.title}</span>
+  </nav>
+
+  <header class="book-header">
+    <h1>{book.title}</h1>
+    <p class="book-authors">
+      <span>{book.author}</span>
+      {book.editorOrTranslator && <span> · {book.editorOrTranslator}</span>}
+    </p>
+    <p class="book-description">{book.description}</p>
+
+    <div class="book-actions">
+      {firstChapter && (
+        <a href={withBase(`/kutuphane/${book.slug}/${firstChapter.slug}/`)} class="btn-primary">
+          Okumaya Başla
+        </a>
+      )}
+      <a
+        href={withBase(`/arama/?eser=${encodeURIComponent(book.title)}`)}
+        class="btn-secondary"
+      >
+        Bu Eser İçinde Ara
+      </a>
+    </div>
+  </header>
+
+  <section class="biblio-section" aria-labelledby="biblio-heading">
+    <h2 id="biblio-heading">Bibliyografik Künye</h2>
+    <dl class="biblio-grid">
+      <div class="biblio-row">
+        <dt>Müellif / Editör</dt>
+        <dd>{book.author}</dd>
+      </div>
+      {book.editorOrTranslator && (
+        <div class="biblio-row">
+          <dt>Çevirmen / Hazırlayan</dt>
+          <dd>{book.editorOrTranslator}</dd>
+        </div>
+      )}
+      <div class="biblio-row">
+        <dt>Yayınevi</dt>
+        <dd>{book.publisher}</dd>
+      </div>
+      <div class="biblio-row">
+        <dt>Yayın Yılı</dt>
+        <dd>{book.year}</dd>
+      </div>
+      <div class="biblio-row">
+        <dt>Kategori</dt>
+        <dd>{book.category}</dd>
+      </div>
+      <div class="biblio-row">
+        <dt>Metodoloji / Yaklaşım</dt>
+        <dd>{book.approach}</dd>
+      </div>
+      <div class="biblio-row">
+        <dt>Bölüm Sayısı</dt>
+        <dd>{book.chapterCount} bölüm</dd>
+      </div>
+      <div class="biblio-row">
+        <dt>Toplam Hacim</dt>
+        <dd>
+          {book.wordCount.toLocaleString('tr-TR')} kelime (yaklaşık{' '}
+          {totalReadingMinutes.toLocaleString('tr-TR')} dk okuma)
+        </dd>
+      </div>
+    </dl>
+
+    <p class="archive-notice">
+      Ticari olmayan akademik arşiv bildirimi: Bu eserin tam metni yalnızca bilimsel inceleme, kaynak karşılaştırma ve İSNAD/APA atıf doğrulaması amacıyla erişime açılmıştır; telif ve yayın hakları ilgili müellif ile yayınevine aittir.
+    </p>
+  </section>
+
+  <hr class="editorial-rule" />
+
+  <section class="chapters-section" aria-labelledby="chapters-heading">
+    <div class="chapters-head">
+      <h2 id="chapters-heading">Bölümler ({book.chapters.length})</h2>
+      {book.slug.startsWith('sempozyum-') && (
+        <a href={withBase('/sempozyum/')} class="symposium-link">
+          Sempozyum Tebliğleri Dizinine Geç
+        </a>
+      )}
+    </div>
+
+    <ol class="editorial-list chapter-index-list">
+      {book.chapters.map((chapter, index) => (
+        <li class="chapter-index-item">
+          <span class="chapter-num" aria-hidden="true">
+            {String(index + 1).padStart(2, '0')}
+          </span>
+          <div class="chapter-main">
+            <a
+              href={withBase(`/kutuphane/${book.slug}/${chapter.slug}/`)}
+              class="chapter-title-link"
+            >
+              {chapter.title}
+            </a>
+            {hasDistinctChapterAuthors && chapter.author && (
+              <p class="chapter-author">{chapter.author}</p>
+            )}
+          </div>
+          <div class="chapter-stats">
+            <span>{chapter.wordCount.toLocaleString('tr-TR')} kelime</span>
+            <span>{chapter.readingMinutes} dk</span>
+          </div>
+        </li>
+      ))}
+    </ol>
+  </section>
+</PortalLayout>
+
+<style>
+  .breadcrumb {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.4rem 0.6rem;
+    padding-bottom: 1rem;
+    margin-bottom: 1.5rem;
+    border-bottom: 1px solid var(--rule);
+    color: var(--text-secondary);
+  }
+
+  .breadcrumb a {
+    color: var(--text-secondary);
+    text-decoration: none;
+  }
+
+  .breadcrumb a:hover,
+  .breadcrumb a:focus-visible {
+    color: var(--accent);
+    text-decoration: underline;
+  }
+
+  .book-header {
+    padding-bottom: 1.75rem;
+    border-bottom: 1px solid var(--rule);
+    margin-bottom: 1.75rem;
+  }
+
+  .book-header h1 {
+    margin-bottom: 0.5rem;
+  }
+
+  .book-authors {
+    color: var(--brass);
+    font-size: var(--text-body);
+    margin: 0 0 0.75rem;
+  }
+
+  .book-description {
+    max-width: 68ch;
+    color: var(--text-secondary);
+    font-size: var(--text-body);
+    margin: 0 0 1.25rem;
+  }
+
+  .book-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+
+  .biblio-section h2 {
+    margin-bottom: 1rem;
+  }
+
+  .biblio-grid {
+    margin: 0;
+    border-top: 1px solid var(--rule);
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .biblio-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.25rem 1.5rem;
+    padding-block: 0.7rem;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .biblio-row:last-child {
+    border-bottom: 0;
+  }
+
+  @media (min-width: 640px) {
+    .biblio-row {
+      grid-template-columns: 14rem minmax(0, 1fr);
+    }
+  }
+
+  .biblio-row dt {
+    color: var(--text-secondary);
+    font-weight: 600;
+  }
+
+  .biblio-row dd {
+    margin: 0;
+    color: var(--text-primary);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .archive-notice {
+    margin: 1rem 0 0;
+    padding: 0.9rem 1rem;
+    background-color: var(--bg-surface);
+    border: 1px solid var(--rule);
+    color: var(--text-secondary);
+    max-width: 68ch;
+  }
+
+  .chapters-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 0.5rem 1.5rem;
+    margin-bottom: 1rem;
+  }
+
+  .symposium-link {
+    font-weight: 600;
+  }
+
+  .chapter-index-item {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.5rem 1rem;
+  }
+
+  .chapter-num {
+    font-family: var(--font-serif);
+    font-variant-numeric: tabular-nums;
+    color: var(--brass);
+    font-weight: 600;
+    min-width: 2rem;
+  }
+
+  .chapter-main {
+    flex: 1 1 20rem;
+    min-width: 0;
+  }
+
+  .chapter-title-link {
+    font-family: var(--font-serif);
+    font-size: var(--text-h3);
+    font-weight: 600;
+  }
+
+  .chapter-author {
+    margin: 0.2rem 0 0;
+    color: var(--text-secondary);
+  }
+
+  .chapter-stats {
+    display: flex;
+    gap: 1rem;
+    color: var(--text-secondary);
+    font-variant-numeric: tabular-nums;
+    flex-shrink: 0;
+  }
+</style>

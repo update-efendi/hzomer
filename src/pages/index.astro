@@ -1,0 +1,660 @@
+---
+import PortalLayout from '../layouts/PortalLayout.astro';
+import { withBase } from '../utils/url';
+import catalog from '../data/catalog.json';
+import symposium from '../data/symposium.json';
+
+interface HadithIndexData {
+  totalHadiths?: number;
+  byRole?: {
+    ravi?: number;
+    bahsedilen?: number;
+    herIkisi?: number;
+  };
+  collections?: Array<{ slug: string; title: string; count: number }>;
+}
+
+const hadithModules = import.meta.glob<{ default?: HadithIndexData } & HadithIndexData>(
+  '../data/hadiths-index.json',
+  { eager: true }
+);
+const hadithMod = Object.values(hadithModules)[0];
+const hadithsIndex: HadithIndexData | null = hadithMod
+  ? (hadithMod.default ?? hadithMod)
+  : null;
+
+interface EncyclopediaFrontmatter {
+  order: number;
+  slug: string;
+  title: string;
+  subtitle: string;
+  period: string;
+  summary?: string;
+}
+
+const canonicalEncyclopedia: EncyclopediaFrontmatter[] = [
+  {
+    order: 1,
+    slug: '01-hayati-ve-nesebi',
+    title: 'Hayatı, Nesebi ve Mekke Yılları',
+    subtitle: 'Adî b. Ka‘b soyu, doğumu ve İslâm öncesi şahsiyeti',
+    period: 'Cahiliye ve Mekke',
+  },
+  {
+    order: 2,
+    slug: '02-islami-kabulu-ve-hicret',
+    title: 'İslâm’ı Kabulü ve Hicret',
+    subtitle: 'Müslüman oluşuna dair rivayetlerin tahlili ve Medine’ye hicreti',
+    period: 'Mekke – Hicret',
+  },
+  {
+    order: 3,
+    slug: '03-hz-peygamber-ve-ebu-bekir-donemi',
+    title: 'Hz. Peygamber ve Hz. Ebû Bekir Dönemi',
+    subtitle: 'Gazveler, muvâfakât-ı Ömer ve ilk hilâfetteki konumu',
+    period: 'Medine Dönemi',
+  },
+  {
+    order: 4,
+    slug: '04-hilafete-secilmesi-ve-yonetim',
+    title: 'Hilâfete Seçilmesi ve Yönetim Anlayışı',
+    subtitle: 'İstihlaf, şûra, Emîrü’l-Mü’minîn unvanı ve idare ilkeleri',
+    period: 'Hilâfet (13–23 / 634–644)',
+  },
+  {
+    order: 5,
+    slug: '05-adalet-ve-kaza-teskilati',
+    title: 'Adalet ve Kazâ Teşkilâtı',
+    subtitle: 'Yargı bağımsızlığı ve Ebû Mûsâ el-Eş‘arî’ye Risâletü’l-Kazâ',
+    period: 'Kurumsallaşma',
+  },
+  {
+    order: 6,
+    slug: '06-devlet-teskilati-ve-modern-sistemler',
+    title: 'Devlet Teşkilâtı ve Kurumsal Yapı',
+    subtitle: 'Divanlar, valilik denetimi, hisbe ve merkez-taşra düzeni',
+    period: 'Kurumsallaşma',
+  },
+  {
+    order: 7,
+    slug: '07-iktisat-beytulmal-ve-toprak',
+    title: 'İktisat, Beytülmâl ve Toprak Rejimi',
+    subtitle: 'Sevâd arazisi, haraç, cizye ve sosyal devlet uygulamaları',
+    period: 'Malî Teşkilât',
+  },
+  {
+    order: 8,
+    slug: '08-diplomasi-ve-dis-politika',
+    title: 'Diplomasi ve Dış Politika',
+    subtitle: 'Bizans ve Sâsânîlerle elçilikler, ahitnameler ve fetih hukuku',
+    period: 'Dış İlişkiler',
+  },
+  {
+    order: 9,
+    slug: '09-fetihler-ve-askeri-teskilat',
+    title: 'Fetihler ve Askerî Teşkilât',
+    subtitle: 'Suriye, Irak, Mısır ve İran cepheleri ile ordu düzeni',
+    period: 'Fetihler',
+  },
+  {
+    order: 10,
+    slug: '10-gayrimuslimler-ve-toplum',
+    title: 'Gayrimüslimler ve Toplum Hukuku',
+    subtitle: 'Zimmî statüsü, din hürriyeti, eman ve toplumsal sözleşmeler',
+    period: 'Toplum ve Hukuk',
+  },
+  {
+    order: 11,
+    slug: '11-fikih-ictihat-ve-ilim',
+    title: 'Fıkıh, İçtihat ve İlim Hayatı',
+    subtitle: 'Makâsıd temelli içtihatları, Kur’an ve sünnet yaklaşımı',
+    period: 'İlim ve İçtihat',
+  },
+  {
+    order: 12,
+    slug: '12-sehirlesme-bayindirlik-egitim',
+    title: 'Şehirleşme, Bayındırlık ve Eğitim',
+    subtitle: 'Kûfe, Basra, Fustat emsârları, takvim ve kurumsal eğitim',
+    period: 'Medeniyet ve İmar',
+  },
+  {
+    order: 13,
+    slug: '13-sahsiyeti-ailesi-maneviyati',
+    title: 'Şahsiyeti, Ailesi ve Mâneviyatı',
+    subtitle: 'Zühdü, aile hayatı, murakabe bilinci ve ahlâkî örnekliği',
+    period: 'Şahsiyet',
+  },
+  {
+    order: 14,
+    slug: '14-sehadeti-ve-mirasi',
+    title: 'Şehadeti, Altılı Şûra ve Tarihî Mirası',
+    subtitle: 'Zilhicce 23 suikastı, istihlaf şûrası ve İslâm tarihindeki yeri',
+    period: 'Şehadet (23 / 644)',
+  },
+];
+
+const encyclopediaModules = import.meta.glob<{ frontmatter?: Partial<EncyclopediaFrontmatter> }>(
+  '../content/ansiklopedi/*.md',
+  { eager: true }
+);
+
+const parsedBySlug = new Map<string, EncyclopediaFrontmatter>();
+for (const mod of Object.values(encyclopediaModules)) {
+  const fm = mod?.frontmatter;
+  if (fm?.slug && fm?.title) {
+    parsedBySlug.set(fm.slug, {
+      order: typeof fm.order === 'number' ? fm.order : 99,
+      slug: fm.slug,
+      title: fm.title,
+      subtitle: fm.subtitle || '',
+      period: fm.period || '',
+      summary: fm.summary || '',
+    });
+  }
+}
+
+const encyclopediaEntries = canonicalEncyclopedia
+  .map((fallback) => parsedBySlug.get(fallback.slug) ?? fallback)
+  .sort((a, b) => a.order - b.order);
+
+const researchTools = [
+  {
+    title: 'Hadis Külliyatı',
+    path: '/hadisler/',
+    desc: 'Hz. Ömer’in râvî olarak naklettiği veya metninde zikredildiği hadislerin Türkçe ve Arapça karşılaştırmalı arşivi.',
+  },
+  {
+    title: 'Sempozyum Tebliğleri',
+    path: '/sempozyum/',
+    desc: `Uluslararası Hz. Ömer Sempozyumu’nda (Sivas, 2018) sunulan ${symposium.length} bildirinin cilt ve tema dizini.`,
+  },
+  {
+    title: 'Kronoloji',
+    path: '/kronoloji/',
+    desc: 'Doğumundan şehadetine kadar Hicrî ve Miladî tarih karşılıklarıyla dönemlere ayrılmış olay dizini.',
+  },
+  {
+    title: 'Fetih ve İdare Haritası',
+    path: '/harita/',
+    desc: 'Hicaz, Şam, Irak, Mısır ve İran coğrafyasındaki muharebeler, antlaşmalar ve yeni kurulan ordugâh şehirler.',
+  },
+  {
+    title: 'Belgeler, Kavramlar ve Şahsiyetler Dizini',
+    path: '/dizin/',
+    desc: 'Tarihî resmî mektuplar, idarî-fıkhî ıstılahlar sözlüğü ve dönemin önde gelen şahsiyetleri.',
+  },
+];
+
+const padOrder = (n: number) => String(n).padStart(2, '0');
+---
+
+<PortalLayout
+  title="Hz. Ömer Akademik Portalı"
+  description="Hz. Ömer b. Hattâb (r.a.) hakkında tematik ansiklopedi maddeleri, tam metin akademik eserler, sempozyum tebliğleri ve hadis külliyatı."
+>
+  <section class="masthead" aria-labelledby="portal-heading">
+    <div class="masthead-head">
+      <h1 id="portal-heading" class="masthead-title">Hz. Ömer Akademik Portalı</h1>
+      <p class="masthead-scope">
+        İkinci halife Hz. Ömer b. Hattâb’ın (r.a.) hayatı, hilâfeti, hukuk ve devlet teşkilâtı üzerine hazırlanmış tematik ansiklopedi maddeleri, {catalog.totalBooks} tam metin eser ve {symposium.length} sempozyum bildirisi için açık erişimli akademik inceleme arşivi.
+      </p>
+    </div>
+
+    <form class="masthead-search" action={withBase('/arama/')} method="get" role="search">
+      <label for="home-search-input" class="masthead-search-label">
+        Tüm külliyatta tam metin ara (kitaplar, tebliğler, ansiklopedi maddeleri ve hadisler)
+      </label>
+      <div class="masthead-search-row">
+        <input
+          id="home-search-input"
+          name="q"
+          type="search"
+          class="search-input"
+          placeholder="Örn. Risâletü'l-Kazâ, Sevâd, Beytülmâl, Yermük..."
+          autocomplete="off"
+        />
+        <button type="submit" class="btn-primary search-submit-btn">Ara</button>
+      </div>
+    </form>
+
+    <dl class="metrics-strip" aria-label="Külliye sayısal özeti">
+      <div class="metric-item">
+        <dt>Ansiklopedi Maddesi</dt>
+        <dd>{encyclopediaEntries.length}</dd>
+      </div>
+      <div class="metric-item">
+        <dt>Kaynak Eser</dt>
+        <dd>{catalog.totalBooks}</dd>
+      </div>
+      <div class="metric-item">
+        <dt>Bölüm ve Bildiri</dt>
+        <dd>{catalog.totalChapters.toLocaleString('tr-TR')}</dd>
+      </div>
+      <div class="metric-item">
+        <dt>Sempozyum Tebliği</dt>
+        <dd>{symposium.length}</dd>
+      </div>
+      <div class="metric-item">
+        <dt>Toplam Kelime</dt>
+        <dd>{catalog.totalWords.toLocaleString('tr-TR')}</dd>
+      </div>
+      {hadithsIndex?.totalHadiths && (
+        <div class="metric-item">
+          <dt>Hadis Rivayeti</dt>
+          <dd>{hadithsIndex.totalHadiths.toLocaleString('tr-TR')}</dd>
+        </div>
+      )}
+    </dl>
+  </section>
+
+  <hr class="editorial-rule" />
+
+  <section class="home-section" aria-labelledby="encyclopedia-heading">
+    <div class="section-header">
+      <div>
+        <h2 id="encyclopedia-heading">Tematik Ansiklopedi</h2>
+        <p class="section-lead">
+          Klasik siyer-tarih birikimi ile çağdaş akademik araştırmaları kaynak atıflarıyla sentezleyen {encyclopediaEntries.length} temel madde.
+        </p>
+      </div>
+      <a href={withBase('/ansiklopedi/')} class="section-more-link">Tüm maddeler</a>
+    </div>
+
+    <ol class="encyclopedia-grid">
+      {encyclopediaEntries.map((entry) => (
+        <li class="encyclopedia-item">
+          <span class="encyclopedia-num" aria-hidden="true">{padOrder(entry.order)}</span>
+          <div class="encyclopedia-body">
+            <a href={withBase(`/ansiklopedi/${entry.slug}/`)} class="encyclopedia-title">
+              {entry.title}
+            </a>
+            <p class="encyclopedia-sub">{entry.subtitle}</p>
+            <p class="encyclopedia-meta">{entry.period}</p>
+          </div>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <hr class="editorial-rule" />
+
+  <section class="home-section" aria-labelledby="documents-heading">
+    <div class="section-header">
+      <div>
+        <h2 id="documents-heading">Öne Çıkan Tarihî Belgeler</h2>
+        <p class="section-lead">
+          Hz. Ömer döneminin yargı bağımsızlığı ve toplumsal sözleşme anlayışını belgeleyen aslî metinler.
+        </p>
+      </div>
+      <a href={withBase('/dizin/?sekme=belgeler')} class="section-more-link">Belgeler dizini</a>
+    </div>
+
+    <ul class="editorial-list documents-list">
+      <li>
+        <div class="doc-row">
+          <div>
+            <h3 class="doc-title">
+              <a href={withBase('/dizin/?sekme=belgeler')}>Ebû Mûsâ el-Eş‘arî’ye Risâletü’l-Kazâ</a>
+            </h3>
+            <p class="doc-desc">
+              Basra kadısı Ebû Mûsâ el-Eş‘arî’ye hitaben yazılan; yargı bağımsızlığı, taraflar arasında eşitlik, delil-yemin usulü ve içtihat ilkelerini vazeden temel kazâ talimatnamesi.
+            </p>
+          </div>
+          <a href={withBase('/dizin/?sekme=belgeler')} class="btn-secondary doc-action">Metni incele</a>
+        </div>
+      </li>
+      <li>
+        <div class="doc-row">
+          <div>
+            <h3 class="doc-title">
+              <a href={withBase('/dizin/?sekme=belgeler')}>Kudüs Ahitnamesi (el-Uhdetü’l-Ömeriyye)</a>
+            </h3>
+            <p class="doc-desc">
+              H. 17 / M. 638 yılında Kudüs’ün teslim alınışı sırasında Patrik Sofronios ile akdedilen; halkın can, mal ve mâbed dokunulmazlığını güvence altına alan eman sözleşmesi.
+            </p>
+          </div>
+          <a href={withBase('/dizin/?sekme=belgeler')} class="btn-secondary doc-action">Metni incele</a>
+        </div>
+      </li>
+    </ul>
+  </section>
+
+  <hr class="editorial-rule" />
+
+  <section class="home-section" aria-labelledby="library-heading">
+    <div class="section-header">
+      <div>
+        <h2 id="library-heading">Tam Metin Kütüphane</h2>
+        <p class="section-lead">
+          Ticari olmayan akademik inceleme ve referans amacıyla özgün metin bütünlüğü korunarak indekslenmiş {catalog.totalBooks} kaynak eser.
+        </p>
+      </div>
+      <a href={withBase('/kutuphane/')} class="section-more-link">Kütüphaneyi filtrele</a>
+    </div>
+
+    <ul class="editorial-list library-home-list">
+      {catalog.books.map((book) => (
+        <li class="library-home-item">
+          <div class="library-home-main">
+            <h3 class="library-home-title">
+              <a href={withBase(`/kutuphane/${book.slug}/`)}>{book.title}</a>
+            </h3>
+            <p class="library-home-authors">
+              <span>{book.author}</span>
+              {book.editorOrTranslator && <span> · {book.editorOrTranslator}</span>}
+            </p>
+            <p class="library-home-desc">{book.description}</p>
+          </div>
+          <dl class="library-home-stats">
+            <div>
+              <dt class="sr-only">Kategori</dt>
+              <dd>{book.category}</dd>
+            </div>
+            <div>
+              <dt class="sr-only">Bölüm sayısı</dt>
+              <dd>{book.chapterCount} bölüm</dd>
+            </div>
+            <div>
+              <dt class="sr-only">Kelime sayısı</dt>
+              <dd>{book.wordCount.toLocaleString('tr-TR')} kelime</dd>
+            </div>
+          </dl>
+        </li>
+      ))}
+    </ul>
+
+    <p class="archive-note">
+      Arşiv notu: Bu kütüphanedeki tüm eserler yalnızca akademik araştırma, kaynak doğrulama ve atıf amacıyla ticari olmayan biçimde sunulmaktadır; yayın hakları ilgili müellif ve yayınevlerine aittir.
+    </p>
+  </section>
+
+  <hr class="editorial-rule" />
+
+  <section class="home-section" aria-labelledby="tools-heading">
+    <div class="section-header">
+      <div>
+        <h2 id="tools-heading">Araştırma Araçları</h2>
+        <p class="section-lead">
+          Külliye genelinde tematik, kronolojik, coğrafî ve kavramsal tarama imkânı sunan başvuru modülleri.
+        </p>
+      </div>
+    </div>
+
+    <ul class="editorial-list tools-list">
+      {researchTools.map((tool) => (
+        <li class="tools-item">
+          <h3 class="tools-title">
+            <a href={withBase(tool.path)}>{tool.title}</a>
+          </h3>
+          <p class="tools-desc">{tool.desc}</p>
+        </li>
+      ))}
+    </ul>
+  </section>
+</PortalLayout>
+
+<style>
+  .masthead {
+    padding-bottom: 0.5rem;
+  }
+
+  .masthead-head {
+    max-width: 68ch;
+    margin-bottom: 1.5rem;
+  }
+
+  .masthead-title {
+    margin-bottom: 0.65rem;
+  }
+
+  .masthead-scope {
+    font-size: var(--text-body);
+    line-height: 1.58;
+    color: var(--text-secondary);
+    margin: 0;
+  }
+
+  .masthead-search {
+    padding: 1.25rem;
+    border: 1px solid var(--rule);
+    background-color: var(--bg-surface);
+    margin-bottom: 1.5rem;
+  }
+
+  .masthead-search-label {
+    display: block;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: 0.6rem;
+  }
+
+  .masthead-search-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+    align-items: stretch;
+  }
+
+  .search-input {
+    flex: 1 1 16rem;
+    min-width: 0;
+    min-height: 2.75rem;
+    padding: 0.55rem 0.85rem;
+    border: 1px solid var(--rule-strong);
+    border-radius: var(--radius-control);
+    background-color: var(--bg-page);
+    color: var(--text-primary);
+  }
+
+  .search-submit-btn {
+    min-height: 2.75rem;
+    padding-inline: 1.5rem;
+    font-weight: 600;
+  }
+
+  .metrics-strip {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr));
+    gap: 0.85rem 1.5rem;
+    margin: 0;
+    padding-block: 1rem;
+    border-top: 1px solid var(--rule);
+    border-bottom: 1px solid var(--rule);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .metric-item {
+    min-width: 0;
+  }
+
+  .metric-item dt {
+    color: var(--text-secondary);
+    font-size: 0.92rem;
+    margin-bottom: 0.15rem;
+  }
+
+  .metric-item dd {
+    margin: 0;
+    font-family: var(--font-serif);
+    font-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.6rem);
+    font-weight: 600;
+    color: var(--text-primary);
+  }
+
+  .section-header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 0.75rem 1.5rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .section-lead {
+    color: var(--text-secondary);
+    margin: 0.35rem 0 0;
+    max-width: 64ch;
+  }
+
+  .section-more-link {
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  .encyclopedia-grid {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    border-top: 1px solid var(--rule);
+  }
+
+  @media (min-width: 780px) {
+    .encyclopedia-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      column-gap: 2.5rem;
+    }
+  }
+
+  .encyclopedia-item {
+    display: flex;
+    align-items: baseline;
+    gap: 0.9rem;
+    padding-block: 1rem;
+    border-bottom: 1px solid var(--rule);
+    min-width: 0;
+  }
+
+  .encyclopedia-num {
+    font-family: var(--font-serif);
+    font-variant-numeric: tabular-nums;
+    color: var(--brass);
+    font-weight: 600;
+    flex-shrink: 0;
+  }
+
+  .encyclopedia-body {
+    min-width: 0;
+  }
+
+  .encyclopedia-title {
+    font-family: var(--font-serif);
+    font-size: var(--text-h3);
+    font-weight: 600;
+    display: inline-block;
+    margin-bottom: 0.25rem;
+  }
+
+  .encyclopedia-sub {
+    margin: 0 0 0.2rem;
+    color: var(--text-primary);
+  }
+
+  .encyclopedia-meta {
+    margin: 0;
+    color: var(--text-secondary);
+    font-size: 0.92rem;
+  }
+
+  .doc-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 0.85rem 1.5rem;
+  }
+
+  .doc-row > div {
+    flex: 1 1 24rem;
+    min-width: 0;
+  }
+
+  .doc-title {
+    margin-bottom: 0.35rem;
+  }
+
+  .doc-desc {
+    margin: 0;
+    color: var(--text-secondary);
+    max-width: 66ch;
+  }
+
+  .doc-action {
+    flex-shrink: 0;
+  }
+
+  .library-home-item {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 0.75rem 2rem;
+  }
+
+  .library-home-main {
+    flex: 1 1 26rem;
+    min-width: 0;
+  }
+
+  .library-home-title {
+    margin-bottom: 0.25rem;
+  }
+
+  .library-home-authors {
+    color: var(--brass);
+    margin: 0 0 0.35rem;
+  }
+
+  .library-home-desc {
+    margin: 0;
+    color: var(--text-secondary);
+    max-width: 66ch;
+  }
+
+  .library-home-stats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem 1.15rem;
+    margin: 0;
+    color: var(--text-secondary);
+    font-variant-numeric: tabular-nums;
+    flex-shrink: 0;
+  }
+
+  .library-home-stats dd {
+    margin: 0;
+  }
+
+  .archive-note {
+    margin-top: 1.15rem;
+    color: var(--text-secondary);
+    font-size: 0.94rem;
+    max-width: 68ch;
+  }
+
+  .tools-list {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  @media (min-width: 780px) {
+    .tools-list {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      column-gap: 2.5rem;
+    }
+  }
+
+  .tools-item {
+    min-width: 0;
+  }
+
+  .tools-title {
+    margin-bottom: 0.3rem;
+  }
+
+  .tools-desc {
+    margin: 0;
+    color: var(--text-secondary);
+  }
+</style>

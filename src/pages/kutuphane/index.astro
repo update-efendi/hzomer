@@ -1,0 +1,411 @@
+---
+import PortalLayout from '../../layouts/PortalLayout.astro';
+import { withBase } from '../../utils/url';
+import catalog from '../../data/catalog.json';
+
+const categories = Array.from(new Set(catalog.books.map((book) => book.category)));
+---
+
+<PortalLayout
+  title="Tam Metin Kütüphane"
+  description={`Hz. Ömer Akademik Portalı tam metin kütüphanesi: ${catalog.totalBooks} eser, ${catalog.totalChapters} bölüm ve ${catalog.totalWords.toLocaleString('tr-TR')} kelimelik kaynak arşivi.`}
+>
+  <header class="page-header">
+    <h1>Tam Metin Kütüphane</h1>
+    <p class="page-lead">
+      Klasik siyer ve tarih eserlerinden çağdaş monografilere, Uluslararası Hz. Ömer Sempozyumu bildirilerinden tematik incelemelere kadar {catalog.totalBooks} kaynak eserin eksiksiz metinleri ({catalog.totalChapters.toLocaleString('tr-TR')} bölüm, {catalog.totalWords.toLocaleString('tr-TR')} kelime).
+    </p>
+    <p class="archive-attribution">
+      Akademik arşiv notu: Bu bölümde yer alan eserler yalnızca ticari olmayan bilimsel inceleme, kaynak doğrulama ve atıf amacıyla sunulmaktadır. Müellif ve yayınevi künye bilgileri her eserin sayfasında eksiksiz belirtilmiştir.
+    </p>
+  </header>
+
+  <section class="filter-panel" aria-label="Kütüphane filtreleme araçları">
+    <div class="search-field-group">
+      <label for="library-search" class="filter-label">Eser adı, yazar, yayınevi veya konuda ara</label>
+      <div class="search-input-row">
+        <input
+          id="library-search"
+          type="search"
+          class="filter-input"
+          placeholder="Örn. Sallâbî, Balcı, İdare, Sempozyum, 2018..."
+          autocomplete="off"
+        />
+        <button type="button" id="library-reset" class="btn-secondary" hidden>
+          Filtreleri Sıfırla
+        </button>
+      </div>
+    </div>
+
+    <div class="category-group" role="group" aria-label="Kategori filtresi">
+      <button
+        type="button"
+        class="filter-btn"
+        data-category-filter="Tümü"
+        aria-pressed="true"
+      >
+        Tümü ({catalog.books.length})
+      </button>
+      {categories.map((cat) => {
+        const count = catalog.books.filter((b) => b.category === cat).length;
+        return (
+          <button
+            type="button"
+            class="filter-btn"
+            data-category-filter={cat}
+            aria-pressed="false"
+          >
+            {cat} ({count})
+          </button>
+        );
+      })}
+    </div>
+
+    <p id="library-count" class="results-count" aria-live="polite">
+      {catalog.books.length} eser listeleniyor.
+    </p>
+  </section>
+
+  <ul class="editorial-list library-list" id="library-list">
+    {catalog.books.map((book) => {
+      const searchBlob = [
+        book.title,
+        book.author,
+        book.editorOrTranslator || '',
+        book.publisher || '',
+        book.year || '',
+        book.category,
+        book.approach,
+        book.description,
+      ]
+        .join(' ')
+        .toLocaleLowerCase('tr-TR');
+
+      return (
+        <li
+          class="library-entry"
+          data-category={book.category}
+          data-search={searchBlob}
+        >
+          <div class="library-entry-head">
+            <h2 class="library-entry-title">
+              <a href={withBase(`/kutuphane/${book.slug}/`)}>{book.title}</a>
+            </h2>
+            <span class="library-entry-category">{book.category}</span>
+          </div>
+
+          <dl class="library-meta-row">
+            <div>
+              <dt>Yazar</dt>
+              <dd>{book.author}</dd>
+            </div>
+            {book.editorOrTranslator && (
+              <div>
+                <dt>Çevirmen / Editör</dt>
+                <dd>{book.editorOrTranslator}</dd>
+              </div>
+            )}
+            <div>
+              <dt>Yayınevi / Yıl</dt>
+              <dd>{book.publisher}, {book.year}</dd>
+            </div>
+            <div>
+              <dt>Yaklaşım</dt>
+              <dd>{book.approach}</dd>
+            </div>
+            <div>
+              <dt>Hacim</dt>
+              <dd>{book.chapterCount} bölüm · {book.wordCount.toLocaleString('tr-TR')} kelime</dd>
+            </div>
+          </dl>
+
+          <p class="library-entry-desc">{book.description}</p>
+
+          <div class="library-entry-actions">
+            <a href={withBase(`/kutuphane/${book.slug}/`)} class="entry-link">
+              İçindekiler ve künye
+            </a>
+            <a
+              href={withBase(`/arama/?eser=${encodeURIComponent(book.title)}`)}
+              class="entry-link"
+            >
+              Bu eserde ara
+            </a>
+          </div>
+        </li>
+      );
+    })}
+  </ul>
+
+  <div id="library-empty" class="empty-state" hidden>
+    <p>Seçili kategori veya arama terimiyle eşleşen eser bulunamadı.</p>
+    <button type="button" id="library-empty-reset" class="btn-secondary">
+      Tüm eserleri göster
+    </button>
+  </div>
+</PortalLayout>
+
+<script>
+  (function () {
+    const searchInput = document.getElementById('library-search') as HTMLInputElement | null;
+    const resetBtn = document.getElementById('library-reset') as HTMLButtonElement | null;
+    const emptyResetBtn = document.getElementById('library-empty-reset') as HTMLButtonElement | null;
+    const countEl = document.getElementById('library-count');
+    const emptyEl = document.getElementById('library-empty');
+    const listEl = document.getElementById('library-list');
+    const items = Array.from(document.querySelectorAll<HTMLElement>('.library-entry'));
+    const categoryBtns = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-category-filter]'));
+
+    let activeCategory = 'Tümü';
+    let query = '';
+
+    function readParams() {
+      const params = new URLSearchParams(window.location.search);
+      const cat = params.get('kategori') || 'Tümü';
+      const q = params.get('q') || '';
+
+      const validCat = categoryBtns.some((b) => b.getAttribute('data-category-filter') === cat)
+        ? cat
+        : 'Tümü';
+      activeCategory = validCat;
+      query = q;
+      if (searchInput) searchInput.value = q;
+    }
+
+    function syncUrl() {
+      const url = new URL(window.location.href);
+      if (activeCategory && activeCategory !== 'Tümü') {
+        url.searchParams.set('kategori', activeCategory);
+      } else {
+        url.searchParams.delete('kategori');
+      }
+      const trimmed = query.trim();
+      if (trimmed) {
+        url.searchParams.set('q', trimmed);
+      } else {
+        url.searchParams.delete('q');
+      }
+      window.history.replaceState({}, '', url.toString());
+    }
+
+    function applyFilters(updateHistory = true) {
+      const normQuery = query.trim().toLocaleLowerCase('tr-TR');
+      let visibleCount = 0;
+
+      categoryBtns.forEach((btn) => {
+        const isMatch = btn.getAttribute('data-category-filter') === activeCategory;
+        btn.setAttribute('aria-pressed', isMatch ? 'true' : 'false');
+      });
+
+      items.forEach((item) => {
+        const itemCat = item.getAttribute('data-category') || '';
+        const itemSearch = item.getAttribute('data-search') || '';
+        const catOk = activeCategory === 'Tümü' || itemCat === activeCategory;
+        const queryOk = !normQuery || itemSearch.includes(normQuery);
+        const show = catOk && queryOk;
+        item.hidden = !show;
+        if (show) visibleCount++;
+      });
+
+      const hasActiveFilter = activeCategory !== 'Tümü' || normQuery.length > 0;
+      if (resetBtn) resetBtn.hidden = !hasActiveFilter;
+      if (listEl) listEl.hidden = visibleCount === 0;
+      if (emptyEl) emptyEl.hidden = visibleCount > 0;
+      if (countEl) {
+        countEl.textContent = `${visibleCount} eser listeleniyor.`;
+      }
+
+      if (updateHistory) syncUrl();
+    }
+
+    function resetAll() {
+      activeCategory = 'Tümü';
+      query = '';
+      if (searchInput) searchInput.value = '';
+      applyFilters(true);
+    }
+
+    categoryBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        activeCategory = btn.getAttribute('data-category-filter') || 'Tümü';
+        applyFilters(true);
+      });
+    });
+
+    searchInput?.addEventListener('input', () => {
+      query = searchInput.value;
+      applyFilters(true);
+    });
+
+    resetBtn?.addEventListener('click', resetAll);
+    emptyResetBtn?.addEventListener('click', resetAll);
+
+    window.addEventListener('popstate', () => {
+      readParams();
+      applyFilters(false);
+    });
+
+    readParams();
+    applyFilters(false);
+  })();
+</script>
+
+<style>
+  .page-header {
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid var(--rule);
+    margin-bottom: 1.5rem;
+  }
+
+  .page-header h1 {
+    margin-bottom: 0.6rem;
+  }
+
+  .page-lead {
+    max-width: 68ch;
+    color: var(--text-primary);
+    font-size: var(--text-body);
+    margin-bottom: 0.65rem;
+  }
+
+  .archive-attribution {
+    max-width: 68ch;
+    color: var(--text-secondary);
+    margin: 0;
+  }
+
+  .filter-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .filter-label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 0.45rem;
+  }
+
+  .search-input-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    align-items: stretch;
+  }
+
+  .filter-input {
+    flex: 1 1 16rem;
+    min-width: 0;
+    min-height: 2.6rem;
+    padding: 0.45rem 0.8rem;
+    border: 1px solid var(--rule-strong);
+    border-radius: var(--radius-control);
+    background-color: var(--bg-page);
+    color: var(--text-primary);
+  }
+
+  .category-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+  }
+
+  .filter-btn {
+    min-height: 2.35rem;
+    padding: 0.35rem 0.75rem;
+    border: 1px solid var(--rule-strong);
+    border-radius: var(--radius-control);
+    background-color: var(--bg-page);
+    color: var(--text-secondary);
+    transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+  }
+
+  .filter-btn:hover,
+  .filter-btn:focus-visible {
+    color: var(--text-primary);
+    border-color: var(--accent);
+  }
+
+  .filter-btn[aria-pressed="true"] {
+    background-color: var(--accent);
+    border-color: var(--accent);
+    color: var(--accent-contrast);
+    font-weight: 600;
+  }
+
+  .results-count {
+    margin: 0;
+    color: var(--text-secondary);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .library-entry-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 0.4rem 1rem;
+    margin-bottom: 0.6rem;
+  }
+
+  .library-entry-title {
+    margin: 0;
+  }
+
+  .library-entry-category {
+    color: var(--brass);
+    font-weight: 600;
+  }
+
+  .library-meta-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(11.5rem, 1fr));
+    gap: 0.55rem 1.25rem;
+    margin: 0 0 0.75rem;
+    padding: 0.75rem 0.9rem;
+    background-color: var(--bg-surface);
+    border: 1px solid var(--rule);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .library-meta-row div {
+    min-width: 0;
+  }
+
+  .library-meta-row dt {
+    color: var(--text-secondary);
+    font-size: 0.88rem;
+  }
+
+  .library-meta-row dd {
+    margin: 0.1rem 0 0;
+    color: var(--text-primary);
+  }
+
+  .library-entry-desc {
+    max-width: 68ch;
+    color: var(--text-secondary);
+    margin: 0 0 0.75rem;
+  }
+
+  .library-entry-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem 1.5rem;
+  }
+
+  .entry-link {
+    font-weight: 600;
+  }
+
+  .empty-state {
+    padding: 2rem 1rem;
+    border-top: 1px solid var(--rule);
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .empty-state p {
+    margin-bottom: 0.85rem;
+  }
+</style>

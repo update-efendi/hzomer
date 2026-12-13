@@ -1,0 +1,666 @@
+---
+import PortalLayout from '../layouts/PortalLayout.astro';
+import { withBase } from '../utils/url';
+import dizin from '../data/dizin.json';
+
+const sortedKavramlar = [...dizin.kavramlar].sort((a, b) =>
+  a.term.localeCompare(b.term, 'tr')
+);
+
+const kavramsLetters = Array.from(
+  new Set(sortedKavramlar.map((k) => k.letter))
+).sort((a, b) => a.localeCompare(b, 'tr'));
+
+const sahsiyetGroups = [
+  'Tümü',
+  'Halife / Şûra',
+  'Komutan / Vali',
+  'Âlim / Kadı',
+  'Hanım Sahabi',
+  'Diplomatik Muhatap',
+];
+---
+
+<PortalLayout
+  title="Belgeler, Kavramlar ve Şahsiyetler Dizini"
+  description="Hz. Ömer dönemine ait tarihî mektuplar ve ahitnameler, 40+ temel kavram sözlüğü ve 30+ sahabi, komutan ve diplomatik şahsiyet dizini."
+>
+  <article class="dizin-page" data-pagefind-body data-pagefind-filter="tur:Araştırma Aracı">
+    <header class="page-intro">
+      <h1>Belgeler, Kavramlar ve Şahsiyetler Dizini</h1>
+      <p class="page-lead">
+        Hz. Ömer (r.a.) döneminin kurucu hukukî ve diplomatik metinleri, idarî-fıkhî kavram sözlüğü ({sortedKavramlar.length} madde) ve öne çıkan tarihî şahsiyetleri ({dizin.sahsiyetler.length} biyografi).
+      </p>
+    </header>
+
+    <section class="dizin-search-bar" aria-label="Dizin içinde süz">
+      <div class="search-field-group">
+        <label for="dizin-search" class="search-label">
+          Etkin sekmede ara (başlık, terim, isim veya açıklama)
+        </label>
+        <div class="search-input-row">
+          <input
+            type="search"
+            id="dizin-search"
+            class="dizin-search-input"
+            placeholder="Örn: Risâletü'l-Kazâ, Sevâd, Ebû Ubeyde..."
+            autocomplete="off"
+          />
+          <button type="button" class="btn-secondary" id="dizin-clear-search">
+            Temizle
+          </button>
+        </div>
+      </div>
+      <p class="dizin-status" id="dizin-status" role="status" aria-live="polite">
+        {dizin.belgeler.length} tarihî belge gösteriliyor.
+      </p>
+    </section>
+
+    <div class="dizin-tabs-shell">
+      <div
+        class="editorial-tablist"
+        role="tablist"
+        focusgroup="tablist nomemory"
+        aria-label="Araştırma dizini sekmeleri"
+      >
+        <button
+          type="button"
+          class="editorial-tab"
+          role="tab"
+          id="tab-belgeler"
+          aria-selected="true"
+          aria-controls="panel-belgeler"
+          tabindex="0"
+          focusgroupstart
+          data-tab-key="belgeler"
+        >
+          Tarihî Belgeler &amp; Mektuplar ({dizin.belgeler.length})
+        </button>
+        <button
+          type="button"
+          class="editorial-tab"
+          role="tab"
+          id="tab-kavramlar"
+          aria-selected="false"
+          aria-controls="panel-kavramlar"
+          tabindex="-1"
+          data-tab-key="kavramlar"
+        >
+          Kavramlar Sözlüğü ({sortedKavramlar.length})
+        </button>
+        <button
+          type="button"
+          class="editorial-tab"
+          role="tab"
+          id="tab-sahsiyetler"
+          aria-selected="false"
+          aria-controls="panel-sahsiyetler"
+          tabindex="-1"
+          data-tab-key="sahsiyetler"
+        >
+          Şahsiyetler Dizini ({dizin.sahsiyetler.length})
+        </button>
+      </div>
+
+      <!-- TAB 1: BELGELER -->
+      <section
+        role="tabpanel"
+        id="panel-belgeler"
+        aria-labelledby="tab-belgeler"
+        tabindex="0"
+        data-tab-panel="belgeler"
+        class="dizin-panel"
+      >
+        <ul class="editorial-list" id="list-belgeler">
+          {dizin.belgeler.map((doc) => {
+            const searchHaystack = `${doc.title} ${doc.date} ${doc.recipient} ${doc.context} ${doc.excerpt.join(' ')} ${doc.sources}`.toLocaleLowerCase('tr');
+            return (
+              <li class="doc-item" data-search-text={searchHaystack}>
+                <div class="doc-header">
+                  <p class="doc-meta">
+                    <span class="doc-date">{doc.date}</span> · Muhatap: {doc.recipient}
+                  </p>
+                  <h2 class="doc-title">{doc.title}</h2>
+                </div>
+
+                <p class="doc-context">{doc.context}</p>
+
+                <blockquote class="doc-excerpt">
+                  {doc.excerpt.map((para) => (
+                    <p>{para}</p>
+                  ))}
+                </blockquote>
+
+                <p class="doc-sources">
+                  <strong>Külliyattaki Kaynaklar:</strong> {doc.sources}
+                </p>
+
+                <ul class="item-links" aria-label="İlgili bölüm bağlantıları">
+                  {doc.links.map((lnk) => (
+                    <li>
+                      <a href={withBase(lnk.path)}>{lnk.label}</a>
+                    </li>
+                  ))}
+                </ul>
+              </li>
+            );
+          })}
+        </ul>
+      </section>
+
+      <!-- TAB 2: KAVRAMLAR -->
+      <section
+        role="tabpanel"
+        id="panel-kavramlar"
+        aria-labelledby="tab-kavramlar"
+        hidden
+        data-tab-panel="kavramlar"
+        class="dizin-panel"
+      >
+        <div class="subfilter-bar" role="group" aria-label="Baş harfe göre süz">
+          <button
+            type="button"
+            class="subfilter-btn"
+            data-letter-btn="tumu"
+            aria-pressed="true"
+          >
+            Tümü
+          </button>
+          {kavramsLetters.map((ltr) => (
+            <button
+              type="button"
+              class="subfilter-btn"
+              data-letter-btn={ltr}
+              aria-pressed="false"
+            >
+              {ltr}
+            </button>
+          ))}
+        </div>
+
+        <dl class="glossary-list" id="list-kavramlar">
+          {sortedKavramlar.map((item) => {
+            const searchHaystack = `${item.term} ${item.arabic || ''} ${item.category} ${item.definition} ${item.corpusNote}`.toLocaleLowerCase('tr');
+            return (
+              <div
+                class="glossary-item"
+                data-letter={item.letter}
+                data-search-text={searchHaystack}
+              >
+                <dt class="glossary-term-row">
+                  <span class="glossary-term">{item.term}</span>
+                  {item.arabic && (
+                    <span class="glossary-arabic" lang="ar" dir="rtl">
+                      {item.arabic}
+                    </span>
+                  )}
+                  <span class="glossary-cat">{item.category}</span>
+                </dt>
+                <dd class="glossary-def">
+                  <p>{item.definition}</p>
+                  <p class="glossary-note">{item.corpusNote}</p>
+                  {item.links && item.links.length > 0 && (
+                    <ul class="item-links" aria-label="İlgili kaynaklar">
+                      {item.links.map((lnk) => (
+                        <li>
+                          <a href={withBase(lnk.path)}>{lnk.label}</a>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                </dd>
+              </div>
+            );
+          })}
+        </dl>
+      </section>
+
+      <!-- TAB 3: ŞAHSİYETLER -->
+      <section
+        role="tabpanel"
+        id="panel-sahsiyetler"
+        aria-labelledby="tab-sahsiyetler"
+        hidden
+        data-tab-panel="sahsiyetler"
+        class="dizin-panel"
+      >
+        <div class="subfilter-bar" role="group" aria-label="Görev grubuna göre süz">
+          {sahsiyetGroups.map((grp, idx) => (
+            <button
+              type="button"
+              class="subfilter-btn"
+              data-group-btn={idx === 0 ? 'tumu' : grp}
+              aria-pressed={idx === 0 ? 'true' : 'false'}
+            >
+              {grp}
+            </button>
+          ))}
+        </div>
+
+        <ul class="editorial-list" id="list-sahsiyetler">
+          {dizin.sahsiyetler.map((person) => {
+            const searchHaystack = `${person.name} ${person.role} ${person.group} ${person.lifespan} ${person.bio}`.toLocaleLowerCase('tr');
+            return (
+              <li
+                class="person-item"
+                data-group={person.group}
+                data-search-text={searchHaystack}
+              >
+                <div class="person-head">
+                  <h2 class="person-name">{person.name}</h2>
+                  <p class="person-meta">
+                    <span class="person-role">{person.role}</span> ·{' '}
+                    <span class="person-life">{person.lifespan}</span> ·{' '}
+                    <span>{person.group}</span>
+                  </p>
+                </div>
+                <p class="person-bio">{person.bio}</p>
+                {person.links && person.links.length > 0 && (
+                  <ul class="item-links" aria-label="İlgili çalışmalar">
+                    {person.links.map((lnk) => (
+                      <li>
+                        <a href={withBase(lnk.path)}>{lnk.label}</a>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </li>
+            );
+          })}
+        </ul>
+      </section>
+    </div>
+  </article>
+</PortalLayout>
+
+<style>
+  .dizin-page {
+    max-width: 1040px;
+  }
+
+  .page-intro {
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid var(--rule);
+    margin-bottom: 1.5rem;
+  }
+
+  .page-lead {
+    margin-top: 0.75rem;
+    margin-bottom: 0;
+    max-width: 68ch;
+    color: var(--text-secondary);
+    font-size: 1.0625rem;
+    line-height: 1.6;
+  }
+
+  .dizin-search-bar {
+    margin-bottom: 1.25rem;
+  }
+
+  .search-field-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    max-width: 42rem;
+  }
+
+  .search-label {
+    font-weight: 600;
+    font-size: 0.95rem;
+    color: var(--text-primary);
+  }
+
+  .search-input-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .dizin-search-input {
+    flex: 1 1 15rem;
+    min-height: 2.5rem;
+    padding: 0.45rem 0.75rem;
+    border: 1px solid var(--rule-strong);
+    border-radius: var(--radius-control);
+    background-color: var(--bg-page);
+    color: var(--text-primary);
+  }
+
+  .dizin-status {
+    margin: 0.65rem 0 0;
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+  }
+
+  .dizin-panel {
+    padding-top: 1.25rem;
+  }
+
+  .dizin-panel[hidden] {
+    display: none;
+  }
+
+  .subfilter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--rule);
+    margin-bottom: 0.5rem;
+  }
+
+  .subfilter-btn {
+    min-height: 2.25rem;
+    min-width: 2.25rem;
+    padding: 0.3rem 0.65rem;
+    border: 1px solid var(--rule-strong);
+    border-radius: var(--radius-control);
+    background-color: var(--bg-page);
+    color: var(--text-secondary);
+    font-size: 0.92rem;
+    transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease;
+  }
+
+  .subfilter-btn:hover,
+  .subfilter-btn:focus-visible {
+    background-color: var(--bg-surface);
+    color: var(--text-primary);
+  }
+
+  .subfilter-btn[aria-pressed="true"] {
+    background-color: var(--accent);
+    border-color: var(--accent);
+    color: var(--accent-contrast);
+    font-weight: 600;
+  }
+
+  .doc-item,
+  .person-item {
+    padding-block: 1.5rem;
+  }
+
+  .doc-item[hidden],
+  .person-item[hidden],
+  .glossary-item[hidden] {
+    display: none;
+  }
+
+  .doc-meta,
+  .person-meta {
+    margin: 0 0 0.35rem;
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+  }
+
+  .doc-date,
+  .person-life {
+    color: var(--brass);
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .doc-title,
+  .person-name {
+    font-size: var(--text-h2);
+    margin-bottom: 0.65rem;
+  }
+
+  .doc-context,
+  .person-bio {
+    max-width: var(--measure-prose);
+    line-height: 1.65;
+    margin-bottom: 0.85rem;
+  }
+
+  .doc-excerpt {
+    margin: 1rem 0;
+    padding: 1rem 1.25rem;
+    border: 1px solid var(--rule);
+    background-color: var(--bg-surface);
+    font-family: var(--font-serif);
+    font-size: 1.05rem;
+    line-height: 1.68;
+    max-width: var(--measure-prose);
+  }
+
+  .doc-excerpt p:last-child {
+    margin-bottom: 0;
+  }
+
+  .doc-sources {
+    max-width: var(--measure-prose);
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+    margin-bottom: 0.65rem;
+  }
+
+  .item-links {
+    list-style: none;
+    margin: 0.45rem 0 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem 1.25rem;
+    font-size: 0.95rem;
+  }
+
+  .glossary-list {
+    margin: 0;
+    padding: 0;
+  }
+
+  .glossary-item {
+    padding-block: 1.25rem;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .glossary-term-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.45rem 0.9rem;
+    margin-bottom: 0.45rem;
+  }
+
+  .glossary-term {
+    font-family: var(--font-serif);
+    font-size: var(--text-h3);
+    font-weight: 600;
+    color: var(--text-primary);
+  }
+
+  .glossary-arabic {
+    font-family: var(--font-arabic);
+    font-size: 1.25rem;
+    color: var(--brass);
+  }
+
+  .glossary-cat {
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+  }
+
+  .glossary-def {
+    margin: 0;
+    max-width: var(--measure-prose);
+    line-height: 1.62;
+  }
+
+  .glossary-def p {
+    margin-bottom: 0.45rem;
+  }
+
+  .glossary-note {
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+  }
+
+  .person-role {
+    color: var(--text-primary);
+    font-weight: 600;
+  }
+</style>
+
+<script>
+  (function () {
+    const tabs = Array.from(document.querySelectorAll<HTMLButtonElement>('[role="tab"][data-tab-key]'));
+    const panels = Array.from(document.querySelectorAll<HTMLElement>('[role="tabpanel"][data-tab-panel]'));
+    const searchInput = document.getElementById('dizin-search') as HTMLInputElement | null;
+    const clearBtn = document.getElementById('dizin-clear-search');
+    const statusEl = document.getElementById('dizin-status');
+
+    const letterButtons = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-letter-btn]'));
+    const groupButtons = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-group-btn]'));
+
+    let activeTabKey = 'belgeler';
+    let activeLetter = 'tumu';
+    let activeGroup = 'tumu';
+
+    function updateStatus() {
+      if (!statusEl) return;
+      const activePanel = document.querySelector<HTMLElement>(`[data-tab-panel="${activeTabKey}"]`);
+      if (!activePanel) return;
+      const items = activePanel.querySelectorAll('[data-search-text]');
+      let visible = 0;
+      items.forEach((el) => {
+        if (!el.hasAttribute('hidden')) visible += 1;
+      });
+      const labelMap: Record<string, string> = {
+        belgeler: 'tarihî belge',
+        kavramlar: 'kavram',
+        sahsiyetler: 'şahsiyet',
+      };
+      statusEl.textContent = `${visible} ${labelMap[activeTabKey] || 'kayıt'} gösteriliyor.`;
+    }
+
+    function applyFilters() {
+      const q = (searchInput?.value || '').trim().toLocaleLowerCase('tr');
+
+      // Belgeler
+      document.querySelectorAll<HTMLElement>('#list-belgeler > [data-search-text]').forEach((el) => {
+        const hay = el.getAttribute('data-search-text') || '';
+        if (!q || hay.includes(q)) el.removeAttribute('hidden');
+        else el.setAttribute('hidden', '');
+      });
+
+      // Kavramlar
+      document.querySelectorAll<HTMLElement>('#list-kavramlar > [data-search-text]').forEach((el) => {
+        const hay = el.getAttribute('data-search-text') || '';
+        const letter = el.getAttribute('data-letter') || '';
+        const letterOk = activeLetter === 'tumu' || letter === activeLetter;
+        const textOk = !q || hay.includes(q);
+        if (letterOk && textOk) el.removeAttribute('hidden');
+        else el.setAttribute('hidden', '');
+      });
+
+      // Şahsiyetler
+      document.querySelectorAll<HTMLElement>('#list-sahsiyetler > [data-search-text]').forEach((el) => {
+        const hay = el.getAttribute('data-search-text') || '';
+        const grp = el.getAttribute('data-group') || '';
+        const grpOk = activeGroup === 'tumu' || grp === activeGroup;
+        const textOk = !q || hay.includes(q);
+        if (grpOk && textOk) el.removeAttribute('hidden');
+        else el.setAttribute('hidden', '');
+      });
+
+      updateStatus();
+    }
+
+    function selectTab(key: string, moveFocus = false, syncUrl = true) {
+      const valid = tabs.some((t) => t.getAttribute('data-tab-key') === key);
+      const targetKey = valid ? key : 'belgeler';
+      activeTabKey = targetKey;
+
+      let focusTarget: HTMLButtonElement | null = null;
+      tabs.forEach((tab) => {
+        const isMatch = tab.getAttribute('data-tab-key') === targetKey;
+        tab.setAttribute('aria-selected', isMatch ? 'true' : 'false');
+        tab.tabIndex = isMatch ? 0 : -1;
+        tab.toggleAttribute('focusgroupstart', isMatch);
+        if (isMatch) focusTarget = tab;
+      });
+
+      panels.forEach((panel) => {
+        const isMatch = panel.getAttribute('data-tab-panel') === targetKey;
+        if (isMatch) {
+          panel.removeAttribute('hidden');
+          panel.tabIndex = 0;
+        } else {
+          panel.setAttribute('hidden', '');
+          panel.removeAttribute('tabindex');
+        }
+      });
+
+      if (moveFocus && focusTarget) {
+        (focusTarget as HTMLButtonElement).focus();
+      }
+
+      if (syncUrl) {
+        try {
+          const url = new URL(window.location.href);
+          url.searchParams.set('sekme', targetKey);
+          window.history.replaceState({}, '', url.toString());
+        } catch {}
+      }
+
+      updateStatus();
+    }
+
+    // Tab events + roving tabindex keyboard support (ArrowLeft/Right, Home, End)
+    tabs.forEach((tab, index) => {
+      tab.addEventListener('click', () => {
+        const key = tab.getAttribute('data-tab-key') || 'belgeler';
+        selectTab(key, false, true);
+      });
+
+      tab.addEventListener('keydown', (e) => {
+        let nextIdx: number | null = null;
+        if (e.key === 'ArrowRight') nextIdx = (index + 1) % tabs.length;
+        else if (e.key === 'ArrowLeft') nextIdx = (index - 1 + tabs.length) % tabs.length;
+        else if (e.key === 'Home') nextIdx = 0;
+        else if (e.key === 'End') nextIdx = tabs.length - 1;
+
+        if (nextIdx !== null) {
+          e.preventDefault();
+          const key = tabs[nextIdx].getAttribute('data-tab-key') || 'belgeler';
+          selectTab(key, true, true);
+        }
+      });
+    });
+
+    letterButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        activeLetter = btn.getAttribute('data-letter-btn') || 'tumu';
+        letterButtons.forEach((b) =>
+          b.setAttribute('aria-pressed', b === btn ? 'true' : 'false')
+        );
+        applyFilters();
+      });
+    });
+
+    groupButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        activeGroup = btn.getAttribute('data-group-btn') || 'tumu';
+        groupButtons.forEach((b) =>
+          b.setAttribute('aria-pressed', b === btn ? 'true' : 'false')
+        );
+        applyFilters();
+      });
+    });
+
+    searchInput?.addEventListener('input', applyFilters);
+    clearBtn?.addEventListener('click', () => {
+      if (searchInput) {
+        searchInput.value = '';
+        searchInput.focus();
+      }
+      applyFilters();
+    });
+
+    // Hydrate initial tab from ?sekme=
+    const params = new URLSearchParams(window.location.search);
+    const initialTab = params.get('sekme') || 'belgeler';
+    selectTab(initialTab, false, false);
+    applyFilters();
+  })();
+</script>

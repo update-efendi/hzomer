@@ -1,0 +1,244 @@
+---
+import '../styles/reader.css';
+import PortalLayout from './PortalLayout.astro';
+import ReaderToolbar from '../components/ReaderToolbar.astro';
+import { withBase } from '../utils/url';
+
+interface ChapterNavItem {
+  slug: string;
+  title: string;
+  author?: string;
+}
+
+interface TocItem {
+  id: string;
+  text: string;
+  level: number;
+}
+
+interface Props {
+  title: string;
+  description?: string;
+  bookTitle: string;
+  bookSlug: string;
+  chapterSlug: string;
+  author: string;
+  chapterAuthor?: string;
+  readingMinutes?: number;
+  wordCount?: number;
+  chapters: ChapterNavItem[];
+  toc?: TocItem[];
+  citation: {
+    isnad: string;
+    apa: string;
+    footnote: string;
+  };
+  prev?: { slug: string; title: string } | null;
+  next?: { slug: string; title: string } | null;
+  baseChapterPath?: string;
+  breadcrumbParent?: { label: string; path: string };
+  pagefindFilters?: Record<string, string>;
+}
+
+const {
+  title,
+  description,
+  bookTitle,
+  bookSlug,
+  chapterSlug,
+  author,
+  chapterAuthor,
+  readingMinutes,
+  wordCount,
+  chapters = [],
+  toc = [],
+  citation,
+  prev = null,
+  next = null,
+  baseChapterPath = `/kutuphane/${bookSlug}`,
+  breadcrumbParent = { label: 'Kütüphane', path: '/kutuphane/' },
+  pagefindFilters = {},
+} = Astro.props;
+
+const chapterUrl = (slug: string) => withBase(`${baseChapterPath}/${slug}/`);
+const currentChapterHref = chapterUrl(chapterSlug);
+const displayAuthor = chapterAuthor && chapterAuthor !== author ? `${chapterAuthor} (${author})` : author;
+---
+
+<PortalLayout title={`${title} — ${bookTitle}`} description={description || `${bookTitle}: ${title}`}>
+  <div class="reader-shell">
+    <nav class="reader-breadcrumb" aria-label="Konum yolu">
+      <a href={withBase('/')}>Ana Sayfa</a>
+      <span aria-hidden="true">/</span>
+      <a href={withBase(breadcrumbParent.path)}>{breadcrumbParent.label}</a>
+      <span aria-hidden="true">/</span>
+      <a href={withBase(`${baseChapterPath}/`)}>{bookTitle}</a>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page">{title}</span>
+    </nav>
+
+    <div class="reader-grid">
+      <aside class="reader-rail-left" aria-label="Bölüm listesi">
+        <details class="reader-rail-details" data-desktop-open>
+          <summary class="reader-rail-summary">
+            <span>Bölümler ({chapters.length})</span>
+          </summary>
+          <nav aria-label="Eser bölümleri">
+            <ul class="chapter-nav-list">
+              {chapters.map((ch) => (
+                <li class="chapter-nav-item">
+                  <a
+                    href={chapterUrl(ch.slug)}
+                    class="chapter-nav-link"
+                    aria-current={ch.slug === chapterSlug ? 'page' : undefined}
+                  >
+                    <span>{ch.title}</span>
+                    {ch.author && ch.author !== author && (
+                      <span class="chapter-nav-author">{ch.author}</span>
+                    )}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        </details>
+      </aside>
+
+      <div class="reader-main-col">
+        <article
+          class="reader-article"
+          data-pagefind-body
+          data-pagefind-filter={pagefindFilters.tur ? `tur:${pagefindFilters.tur}` : 'tur:Kitap'}
+        >
+          <header class="reader-article-header">
+            <p class="reader-book-label" data-pagefind-meta="kaynak">{bookTitle}</p>
+            <h1 class="reader-article-title">{title}</h1>
+            <div class="reader-article-meta">
+              <span data-pagefind-meta="yazar">{displayAuthor}</span>
+              {readingMinutes && <span>Yaklaşık {readingMinutes} dk okuma</span>}
+              {wordCount && <span>{wordCount.toLocaleString('tr-TR')} kelime</span>}
+            </div>
+            <a href="#okuma-araclari" class="reader-mobile-jump">Okuma araçları ve içindekiler</a>
+          </header>
+
+          <div class="reader-prose" data-reader-prose>
+            <slot />
+          </div>
+
+          {(prev || next) && (
+            <nav class="reader-pager" aria-label="Bölüm geçişi">
+              <div>
+                {prev && (
+                  <a href={chapterUrl(prev.slug)} class="reader-pager-link" rel="prev">
+                    <span class="reader-pager-dir">Önceki bölüm</span>
+                    <span class="reader-pager-title">{prev.title}</span>
+                  </a>
+                )}
+              </div>
+              <div>
+                {next && (
+                  <a href={chapterUrl(next.slug)} class="reader-pager-link reader-pager-next" rel="next">
+                    <span class="reader-pager-dir">Sonraki bölüm</span>
+                    <span class="reader-pager-title">{next.title}</span>
+                  </a>
+                )}
+              </div>
+            </nav>
+          )}
+        </article>
+      </div>
+
+      <aside class="reader-rail-right" aria-label="Okuma araçları ve içindekiler">
+        <ReaderToolbar
+          bookSlug={bookSlug}
+          bookTitle={bookTitle}
+          chapterSlug={chapterSlug}
+          title={title}
+          author={displayAuthor}
+          href={currentChapterHref}
+          citation={citation}
+        />
+
+        {toc.length > 0 && (
+          <details class="reader-rail-details" data-desktop-open>
+            <summary class="reader-rail-summary">
+              <span>İçindekiler ({toc.length})</span>
+            </summary>
+            <nav class="toc-nav" aria-label="Bölüm içi başlıklar">
+              <ul class="toc-list">
+                {toc.map((item) => (
+                  <li class={item.level >= 3 ? 'toc-item-sub' : undefined}>
+                    <a href={`#${item.id}`} class="toc-link">
+                      {item.text}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          </details>
+        )}
+      </aside>
+    </div>
+  </div>
+</PortalLayout>
+
+<script is:inline>
+  (function () {
+    if (window.matchMedia('(min-width: 1080px)').matches) {
+      document.querySelectorAll('.reader-rail-details[data-desktop-open]').forEach(function (el) {
+        el.setAttribute('open', '');
+      });
+    }
+  })();
+</script>
+
+<script>
+  // Scrollspy & accessible anchor focus targets (modern-web-guidance: scrollspy)
+  (function () {
+    const prose = document.querySelector('[data-reader-prose]');
+    const tocLinks = Array.from(document.querySelectorAll<HTMLAnchorElement>('.toc-list .toc-link'));
+    if (!prose || tocLinks.length === 0) return;
+
+    const targetIds = new Set(
+      tocLinks.map((link) => link.getAttribute('href')?.replace(/^#/, '') || '').filter(Boolean)
+    );
+
+    const headings = Array.from(prose.querySelectorAll<HTMLElement>('h2[id], h3[id], h4[id]')).filter(
+      (el) => targetIds.has(el.id)
+    );
+
+    headings.forEach((heading) => {
+      if (!heading.hasAttribute('tabindex')) {
+        heading.setAttribute('tabindex', '-1');
+      }
+    });
+
+    if (CSS.supports('scroll-target-group: auto')) {
+      const syncAriaCurrent = () => {
+        const currentLink = document.querySelector('.toc-list .toc-link:target-current');
+        tocLinks.forEach((link) => {
+          link.setAttribute('aria-current', link === currentLink ? 'true' : 'false');
+        });
+      };
+      syncAriaCurrent();
+      document.addEventListener('scrollend', syncAriaCurrent, { passive: true });
+    } else if (headings.length > 0) {
+      const observer = new IntersectionObserver(
+        (entries) => {
+          for (const entry of entries) {
+            if (entry.isIntersecting) {
+              const id = entry.target.getAttribute('id');
+              tocLinks.forEach((link) => {
+                const isActive = link.getAttribute('href') === `#${id}`;
+                link.classList.toggle('target-current', isActive);
+                link.setAttribute('aria-current', isActive ? 'true' : 'false');
+              });
+            }
+          }
+        },
+        { rootMargin: '-15% 0px -75% 0px', threshold: 0 }
+      );
+      headings.forEach((h) => observer.observe(h));
+    }
+  })();
+</script>

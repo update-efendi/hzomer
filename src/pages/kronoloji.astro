@@ -1,0 +1,850 @@
+---
+import PortalLayout from '../layouts/PortalLayout.astro';
+import { withBase } from '../utils/url';
+import events from '../data/kronoloji.json';
+
+const periods = [
+  { id: 'tumu', label: 'Tümü' },
+  { id: 'Cahiliye & Mekke', label: 'Cahiliye & Mekke' },
+  { id: 'Medine & Hz. Peygamber', label: 'Medine & Hz. Peygamber' },
+  { id: 'Hz. Ebû Bekir Dönemi', label: 'Hz. Ebû Bekir Dönemi' },
+  { id: 'Hilâfet & Fetihler', label: 'Hilâfet & Fetihler' },
+  { id: 'Kurumsallaşma & İçtihat', label: 'Kurumsallaşma & İçtihat' },
+  { id: 'Şehadet', label: 'Şehadet' },
+];
+
+const periodCounts = new Map<string, number>();
+for (const ev of events) {
+  periodCounts.set(ev.period, (periodCounts.get(ev.period) ?? 0) + 1);
+}
+
+const serializedEvents = events.map((ev) => ({
+  id: ev.id,
+  hijri: ev.hijri,
+  gregorian: ev.gregorian,
+  period: ev.period,
+  title: ev.title,
+  summary: ev.summary,
+  location: ev.location,
+  haritaHref: ev.location.haritaId ? withBase(`/harita/?secili=${ev.location.haritaId}`) : null,
+}));
+
+const defaultEvent = serializedEvents[0];
+const eventsJson = JSON.stringify(serializedEvents);
+---
+
+<PortalLayout
+  title="Kronoloji (581–644 M.)"
+  description="Hz. Ömer'in (r.a.) doğumundan şehadetine kadar Hicrî ve Miladî tarihli kronolojik olaylar, harita senkronizasyonu ve kaynak bağlantıları."
+>
+  <article class="chrono-page" data-pagefind-body data-pagefind-filter="tur:Araştırma Aracı">
+    <header class="page-intro">
+      <h1>Kronoloji (581–644 M.)</h1>
+      <p class="page-lead">
+        Hz. Ömer b. Hattâb'ın (r.a.) Mekke yıllarından hilâfet devri fetihlerine, kurumsal içtihatlarından 26 Zilhicce H. 23 (3 Kasım 644 M.) suikastına uzanan {events.length} temel olayın Hicrî, Miladî ve coğrafî dizini.
+      </p>
+    </header>
+
+    <section class="filter-bar" aria-label="Döneme göre filtrele">
+      <div class="filter-buttons" role="group" aria-label="Tarih dönemleri">
+        {periods.map((p, idx) => {
+          const count = p.id === 'tumu' ? events.length : (periodCounts.get(p.id) ?? 0);
+          return (
+            <button
+              type="button"
+              class="filter-btn"
+              data-period-btn={p.id}
+              aria-pressed={idx === 0 ? 'true' : 'false'}
+            >
+              <span>{p.label}</span>
+              <span class="filter-count">({count})</span>
+            </button>
+          );
+        })}
+      </div>
+      <p class="filter-status" id="chrono-status" role="status" aria-live="polite">
+        Toplam {events.length} olay gösteriliyor.
+      </p>
+    </section>
+
+    <div class="chrono-split-grid">
+      <aside class="chrono-map-rail" aria-label="Harita üzerinde olay takibi">
+        <div class="chrono-map-card">
+          <div class="chrono-stepper-bar">
+            <div class="stepper-buttons">
+              <button type="button" class="btn-secondary stepper-btn" id="chrono-prev-btn">
+                Önceki Olay
+              </button>
+              <button type="button" class="btn-secondary stepper-btn" id="chrono-next-btn">
+                Sonraki Olay
+              </button>
+            </div>
+            <span class="stepper-counter" id="chrono-step-counter" aria-live="polite">
+              1 / {events.length}
+            </span>
+          </div>
+
+          <div
+            id="chrono-tile-fallback"
+            class="chrono-tile-notice"
+            role="status"
+            aria-live="polite"
+            hidden
+          >
+            Harita karolarına şu an ulaşılamıyor; kronolojik konum bilgileri aşağıda güncel olarak gösterilmektedir.
+          </div>
+
+          <div
+            id="chrono-leaflet-map"
+            class="chrono-leaflet-stage"
+            role="region"
+            aria-label="Kronolojik olayların günümüz haritasındaki konumu"
+          ></div>
+
+          <div class="chrono-summary-box" aria-live="polite" id="chrono-summary-box">
+            <h2 class="summary-title" data-summary-title>{defaultEvent.title}</h2>
+            <dl class="summary-dl">
+              <div>
+                <dt>Hicrî / Miladî Tarih</dt>
+                <dd data-summary-date>{defaultEvent.hijri} ({defaultEvent.gregorian})</dd>
+              </div>
+              <div>
+                <dt>Tarihî Yer</dt>
+                <dd data-summary-place>{defaultEvent.location.name} ({defaultEvent.location.region})</dd>
+              </div>
+              <div>
+                <dt>Günümüz Konumu</dt>
+                <dd data-summary-modern>{defaultEvent.location.modernLocation}</dd>
+              </div>
+              <div>
+                <dt>Olay Özeti</dt>
+                <dd data-summary-text>{defaultEvent.summary}</dd>
+              </div>
+            </dl>
+            <p class="summary-harita-link-wrap" data-summary-harita-wrap hidden={!defaultEvent.haritaHref}>
+              <a
+                href={defaultEvent.haritaHref || withBase('/harita/')}
+                data-summary-harita-link
+              >
+                Harita sayfasında ayrıntılı incele
+              </a>
+            </p>
+          </div>
+        </div>
+      </aside>
+
+      <div class="chrono-list-column">
+        <ol class="timeline-list" id="chrono-list">
+          {events.map((ev, idx) => (
+            <li
+              class="timeline-item"
+              id={`olay-${ev.id}`}
+              data-event-id={ev.id}
+              data-period={ev.period}
+              aria-current={idx === 0 ? 'true' : undefined}
+            >
+              <div class="timeline-dates">
+                <time class="date-hijri" datetime={ev.gregorian}>{ev.hijri}</time>
+                <time class="date-gregorian" datetime={ev.gregorian}>{ev.gregorian}</time>
+                <span class="date-period">{ev.period}</span>
+                <span class="date-place">{ev.location.name}</span>
+              </div>
+              <div class="timeline-body">
+                <h2 class="timeline-title">{ev.title}</h2>
+                <p class="timeline-summary">{ev.summary}</p>
+                {ev.alternateDating && (
+                  <p class="timeline-note">
+                    <strong>Tarihlendirme Notu:</strong> {ev.alternateDating}
+                  </p>
+                )}
+                <div class="timeline-actions">
+                  <button
+                    type="button"
+                    class="loc-trigger-btn"
+                    data-select-event={ev.id}
+                    aria-pressed={idx === 0 ? 'true' : 'false'}
+                  >
+                    Haritada göster: {ev.location.name}
+                  </button>
+                </div>
+                {ev.links && ev.links.length > 0 && (
+                  <ul class="timeline-links" aria-label="İlgili kaynaklar">
+                    {ev.links.map((lnk) => (
+                      <li>
+                        <a href={withBase(lnk.path)}>{lnk.label}</a>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </div>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </div>
+  </article>
+
+  <script type="application/json" id="kronoloji-data" set:html={eventsJson}></script>
+</PortalLayout>
+
+<style>
+  .chrono-page {
+    width: 100%;
+  }
+
+  .page-intro {
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid var(--rule);
+    margin-bottom: 1.5rem;
+  }
+
+  .page-lead {
+    margin-top: 0.75rem;
+    margin-bottom: 0;
+    max-width: 70ch;
+    color: var(--text-secondary);
+    font-size: 1.0625rem;
+    line-height: 1.6;
+  }
+
+  .filter-bar {
+    padding-bottom: 1.25rem;
+    border-bottom: 1px solid var(--rule);
+    margin-bottom: 1.5rem;
+  }
+
+  .filter-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .filter-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    min-height: 2.5rem;
+    padding: 0.4rem 0.8rem;
+    border: 1px solid var(--rule-strong);
+    border-radius: var(--radius-control);
+    background-color: var(--bg-page);
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+    line-height: 1.25;
+    transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease;
+  }
+
+  .filter-btn:hover,
+  .filter-btn:focus-visible {
+    background-color: var(--bg-surface);
+    color: var(--text-primary);
+    border-color: var(--text-secondary);
+  }
+
+  .filter-btn[aria-pressed="true"] {
+    background-color: var(--accent);
+    border-color: var(--accent);
+    color: var(--accent-contrast);
+    font-weight: 600;
+  }
+
+  .filter-count {
+    opacity: 0.85;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .filter-status {
+    margin: 0.75rem 0 0;
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+  }
+
+  .chrono-split-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.75rem;
+    align-items: start;
+  }
+
+  @media (min-width: 980px) {
+    .chrono-split-grid {
+      grid-template-columns: minmax(0, 1.25fr) minmax(22rem, 0.95fr);
+    }
+
+    .chrono-list-column {
+      order: 1;
+    }
+
+    .chrono-map-rail {
+      order: 2;
+      position: sticky;
+      top: 1.25rem;
+    }
+  }
+
+  .chrono-list-column,
+  .chrono-map-rail {
+    min-width: 0;
+  }
+
+  .chrono-map-card {
+    border: 1px solid var(--rule);
+    background-color: var(--bg-surface);
+    padding: 1rem;
+  }
+
+  .chrono-stepper-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .stepper-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+  }
+
+  .stepper-btn {
+    min-height: 2.25rem;
+    padding: 0.35rem 0.75rem;
+    font-size: 0.92rem;
+  }
+
+  .stepper-counter {
+    color: var(--text-secondary);
+    font-size: 0.92rem;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .chrono-tile-notice {
+    border: 1px solid var(--rule-strong);
+    background-color: var(--bg-page);
+    padding: 0.6rem 0.8rem;
+    margin-bottom: 0.75rem;
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+  }
+
+  .chrono-tile-notice[hidden],
+  .summary-harita-link-wrap[hidden] {
+    display: none;
+  }
+
+  .chrono-leaflet-stage {
+    width: 100%;
+    height: clamp(15rem, 42vw, 22rem);
+    border: 1px solid var(--rule-strong);
+    background-color: var(--bg-page);
+    margin-bottom: 1rem;
+    z-index: 1;
+  }
+
+  :global(:root[data-theme="sepia"] .chrono-leaflet-stage .leaflet-tile-pane) {
+    filter: sepia(0.32) saturate(0.88) brightness(0.97);
+  }
+
+  :global(:root[data-theme="dark"] .chrono-leaflet-stage .leaflet-tile-pane) {
+    filter: invert(0.92) hue-rotate(180deg) brightness(0.92) contrast(0.9) saturate(0.8);
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :global(:root:not([data-theme="light"]):not([data-theme="sepia"]) .chrono-leaflet-stage .leaflet-tile-pane) {
+      filter: invert(0.92) hue-rotate(180deg) brightness(0.92) contrast(0.9) saturate(0.8);
+    }
+  }
+
+  :global(.chrono-leaflet-icon) {
+    background: transparent;
+    border: 0;
+  }
+
+  :global(.chrono-pin) {
+    display: block;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background-color: var(--brass);
+    border: 2px solid var(--bg-page);
+    opacity: 0.85;
+    transition: transform 150ms ease, background-color 150ms ease;
+  }
+
+  :global(.chrono-pin.is-active) {
+    width: 16px;
+    height: 16px;
+    background-color: var(--accent);
+    opacity: 1;
+    box-shadow: 0 0 0 3px var(--bg-page), 0 0 0 5px var(--accent);
+    transform: scale(1.1);
+  }
+
+  :global(.leaflet-popup-content-wrapper),
+  :global(.leaflet-popup-tip) {
+    background-color: var(--bg-page);
+    color: var(--text-primary);
+    border: 1px solid var(--rule-strong);
+    border-radius: var(--radius-control);
+    box-shadow: none;
+  }
+
+  .chrono-summary-box {
+    border-top: 1px solid var(--rule);
+    padding-top: 0.9rem;
+  }
+
+  .summary-title {
+    font-size: var(--text-h3);
+    margin-bottom: 0.65rem;
+  }
+
+  .summary-dl {
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+  }
+
+  .summary-dl dt {
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+    margin-bottom: 0.1rem;
+  }
+
+  .summary-dl dd {
+    margin: 0;
+    font-size: 0.96rem;
+    line-height: 1.5;
+    color: var(--text-primary);
+  }
+
+  .summary-harita-link-wrap {
+    margin: 0.85rem 0 0;
+    font-size: 0.94rem;
+  }
+
+  .timeline-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border-top: 1px solid var(--rule);
+  }
+
+  .timeline-item {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.65rem 1.5rem;
+    padding: 1.35rem 0.85rem;
+    border-bottom: 1px solid var(--rule);
+    transition: background-color 150ms ease;
+  }
+
+  .timeline-item[hidden] {
+    display: none;
+  }
+
+  .timeline-item[aria-current="true"] {
+    background-color: var(--bg-surface);
+    outline: 1px solid var(--accent);
+    outline-offset: -1px;
+  }
+
+  @media (min-width: 680px) {
+    .timeline-item {
+      grid-template-columns: 12.5rem minmax(0, 1fr);
+    }
+  }
+
+  .timeline-dates {
+    display: flex;
+    flex-direction: column;
+    gap: 0.18rem;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .date-hijri {
+    font-family: var(--font-serif);
+    font-weight: 600;
+    color: var(--text-primary);
+    font-size: 1.02rem;
+  }
+
+  .date-gregorian {
+    color: var(--brass);
+    font-weight: 600;
+    font-size: 0.94rem;
+  }
+
+  .date-period,
+  .date-place {
+    color: var(--text-secondary);
+    font-size: 0.88rem;
+  }
+
+  .timeline-body {
+    min-width: 0;
+  }
+
+  .timeline-title {
+    font-size: var(--text-h3);
+    margin-bottom: 0.45rem;
+  }
+
+  .timeline-summary {
+    max-width: var(--measure-prose);
+    margin-bottom: 0.6rem;
+    line-height: 1.62;
+  }
+
+  .timeline-note {
+    max-width: var(--measure-prose);
+    padding: 0.6rem 0.85rem;
+    border: 1px solid var(--rule);
+    background-color: var(--bg-surface);
+    color: var(--text-secondary);
+    font-size: 0.93rem;
+    line-height: 1.55;
+    margin-bottom: 0.65rem;
+  }
+
+  .timeline-note strong {
+    color: var(--text-primary);
+  }
+
+  .timeline-actions {
+    margin-bottom: 0.6rem;
+  }
+
+  .loc-trigger-btn {
+    min-height: 2.25rem;
+    padding: 0.3rem 0.7rem;
+    border: 1px solid var(--rule-strong);
+    border-radius: var(--radius-control);
+    background-color: var(--bg-page);
+    color: var(--accent);
+    font-size: 0.92rem;
+    font-weight: 600;
+    transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+  }
+
+  .loc-trigger-btn:hover,
+  .loc-trigger-btn:focus-visible {
+    background-color: var(--bg-surface);
+    border-color: var(--accent);
+  }
+
+  .loc-trigger-btn[aria-pressed="true"] {
+    background-color: var(--accent);
+    border-color: var(--accent);
+    color: var(--accent-contrast);
+  }
+
+  .timeline-links {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem 1.15rem;
+    font-size: 0.93rem;
+  }
+</style>
+
+<script>
+  import L from 'leaflet';
+  import 'leaflet/dist/leaflet.css';
+
+  interface EventLocation {
+    name: string;
+    modernLocation: string;
+    lat: number;
+    lng: number;
+    region: string;
+    haritaId?: string;
+  }
+
+  interface ChronoEvent {
+    id: string;
+    hijri: string;
+    gregorian: string;
+    period: string;
+    title: string;
+    summary: string;
+    location: EventLocation;
+    haritaHref: string | null;
+  }
+
+  (function () {
+    const rawJson = document.getElementById('kronoloji-data')?.textContent || '[]';
+    const events: ChronoEvent[] = JSON.parse(rawJson);
+    const byId = new Map<string, ChronoEvent>(events.map((ev) => [ev.id, ev]));
+
+    const buttons = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-period-btn]'));
+    const items = Array.from(document.querySelectorAll<HTMLLIElement>('#chrono-list > li[data-event-id]'));
+    const locButtons = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-select-event]'));
+    const statusEl = document.getElementById('chrono-status');
+
+    const prevBtn = document.getElementById('chrono-prev-btn') as HTMLButtonElement | null;
+    const nextBtn = document.getElementById('chrono-next-btn') as HTMLButtonElement | null;
+    const stepCounterEl = document.getElementById('chrono-step-counter');
+
+    const sumTitle = document.querySelector('[data-summary-title]');
+    const sumDate = document.querySelector('[data-summary-date]');
+    const sumPlace = document.querySelector('[data-summary-place]');
+    const sumModern = document.querySelector('[data-summary-modern]');
+    const sumText = document.querySelector('[data-summary-text]');
+    const sumHaritaWrap = document.querySelector('[data-summary-harita-wrap]');
+    const sumHaritaLink = document.querySelector('[data-summary-harita-link]') as HTMLAnchorElement | null;
+    const tileFallback = document.getElementById('chrono-tile-fallback');
+
+    let activePeriod = 'tumu';
+    let activeEventId = events[0]?.id || '';
+    let visibleIds: string[] = events.map((e) => e.id);
+
+    // --- Leaflet Map ---
+    const mapEl = document.getElementById('chrono-leaflet-map');
+    let map: L.Map | null = null;
+    let tileLayer: L.TileLayer | null = null;
+    const eventMarkers = new Map<string, L.Marker>();
+    let tileLoaded = 0;
+    let tileErrors = 0;
+
+    function prefersReducedMotion(): boolean {
+      return window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
+    }
+
+    function makeIcon(isActive: boolean): L.DivIcon {
+      const size = isActive ? 18 : 14;
+      const anchor = size / 2;
+      return L.divIcon({
+        className: 'chrono-leaflet-icon',
+        iconSize: [size, size],
+        iconAnchor: [anchor, anchor],
+        popupAnchor: [0, -anchor],
+        html: `<span class="chrono-pin${isActive ? ' is-active' : ''}"></span>`,
+      });
+    }
+
+    function escapeHtml(str: string): string {
+      return str
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    if (mapEl) {
+      const initialEv = byId.get(activeEventId);
+      map = L.map(mapEl, {
+        center: initialEv ? [initialEv.location.lat, initialEv.location.lng] : [24.47, 39.61],
+        zoom: 5,
+        minZoom: 3,
+        maxZoom: 12,
+        scrollWheelZoom: false,
+      });
+
+      tileLayer = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        maxZoom: 18,
+        attribution:
+          '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
+      }).addTo(map);
+
+      tileLayer.on('tileload', () => {
+        tileLoaded += 1;
+        tileFallback?.setAttribute('hidden', '');
+      });
+
+      tileLayer.on('tileerror', () => {
+        tileErrors += 1;
+        if (tileLoaded === 0 && tileErrors >= 3) {
+          tileFallback?.removeAttribute('hidden');
+        }
+      });
+
+      events.forEach((ev) => {
+        const marker = L.marker([ev.location.lat, ev.location.lng], {
+          icon: makeIcon(ev.id === activeEventId),
+          title: `${ev.location.name}: ${ev.title}`,
+          alt: `${ev.location.name}, ${ev.location.modernLocation}`,
+          zIndexOffset: ev.id === activeEventId ? 1000 : 0,
+        });
+
+        marker.bindTooltip(`${ev.location.name} (${ev.gregorian})`, { direction: 'top', offset: [0, -8] });
+        marker.bindPopup(
+          `<p style="font-weight:600;margin:0 0 4px;">${escapeHtml(ev.title)}</p>` +
+            `<p style="margin:0;font-size:0.88rem;">${escapeHtml(ev.location.modernLocation)}<br/>${escapeHtml(ev.hijri)} (${escapeHtml(ev.gregorian)})</p>`
+        );
+
+        marker.on('click', () => {
+          selectEvent(ev.id, { scrollToList: true, panMap: false });
+        });
+
+        marker.addTo(map!);
+        eventMarkers.set(ev.id, marker);
+      });
+    }
+
+    function updateStepper() {
+      const idx = visibleIds.indexOf(activeEventId);
+      const total = visibleIds.length;
+      if (stepCounterEl) {
+        stepCounterEl.textContent = total > 0 && idx >= 0 ? `${idx + 1} / ${total}` : `0 / ${total}`;
+      }
+      if (prevBtn) prevBtn.disabled = total <= 1 || idx <= 0;
+      if (nextBtn) nextBtn.disabled = total <= 1 || idx < 0 || idx >= total - 1;
+    }
+
+    function selectEvent(id: string, opts: { scrollToList?: boolean; panMap?: boolean } = {}) {
+      const ev = byId.get(id);
+      if (!ev) return;
+      activeEventId = id;
+
+      items.forEach((li) => {
+        if (li.getAttribute('data-event-id') === id) {
+          li.setAttribute('aria-current', 'true');
+        } else {
+          li.removeAttribute('aria-current');
+        }
+      });
+
+      locButtons.forEach((btn) => {
+        btn.setAttribute('aria-pressed', btn.getAttribute('data-select-event') === id ? 'true' : 'false');
+      });
+
+      eventMarkers.forEach((marker, mId) => {
+        const isMatch = mId === id;
+        marker.setIcon(makeIcon(isMatch));
+        marker.setZIndexOffset(isMatch ? 1000 : 0);
+      });
+
+      if (map && opts.panMap !== false) {
+        const targetZoom = 6;
+        if (prefersReducedMotion()) {
+          map.setView([ev.location.lat, ev.location.lng], targetZoom, { animate: false });
+        } else {
+          map.flyTo([ev.location.lat, ev.location.lng], targetZoom, { duration: 0.7 });
+        }
+      }
+
+      if (opts.scrollToList) {
+        const row = document.getElementById(`olay-${id}`);
+        row?.scrollIntoView({
+          behavior: prefersReducedMotion() ? 'auto' : 'smooth',
+          block: 'nearest',
+        });
+      }
+
+      if (sumTitle) sumTitle.textContent = ev.title;
+      if (sumDate) sumDate.textContent = `${ev.hijri} (${ev.gregorian})`;
+      if (sumPlace) sumPlace.textContent = `${ev.location.name} (${ev.location.region})`;
+      if (sumModern) sumModern.textContent = ev.location.modernLocation;
+      if (sumText) sumText.textContent = ev.summary;
+
+      if (sumHaritaWrap && sumHaritaLink) {
+        if (ev.haritaHref) {
+          sumHaritaLink.href = ev.haritaHref;
+          sumHaritaWrap.removeAttribute('hidden');
+        } else {
+          sumHaritaWrap.setAttribute('hidden', '');
+        }
+      }
+
+      updateStepper();
+    }
+
+    function applyFilter(periodId: string, syncUrl = true) {
+      activePeriod = periodId;
+      visibleIds = [];
+
+      items.forEach((item) => {
+        const evId = item.getAttribute('data-event-id') || '';
+        const match = periodId === 'tumu' || item.getAttribute('data-period') === periodId;
+        const marker = eventMarkers.get(evId);
+
+        if (match) {
+          item.removeAttribute('hidden');
+          visibleIds.push(evId);
+          if (map && marker && !map.hasLayer(marker)) {
+            marker.addTo(map);
+          }
+        } else {
+          item.setAttribute('hidden', '');
+          if (map && marker && map.hasLayer(marker)) {
+            map.removeLayer(marker);
+          }
+        }
+      });
+
+      buttons.forEach((btn) => {
+        const isCurrent = btn.getAttribute('data-period-btn') === periodId;
+        btn.setAttribute('aria-pressed', isCurrent ? 'true' : 'false');
+      });
+
+      if (statusEl) {
+        statusEl.textContent =
+          periodId === 'tumu'
+            ? `Toplam ${visibleIds.length} olay gösteriliyor.`
+            : `"${periodId}" dönemi için ${visibleIds.length} olay gösteriliyor.`;
+      }
+
+      if (visibleIds.length > 0 && !visibleIds.includes(activeEventId)) {
+        selectEvent(visibleIds[0], { scrollToList: false, panMap: true });
+      } else {
+        updateStepper();
+      }
+
+      if (syncUrl) {
+        try {
+          const url = new URL(window.location.href);
+          if (periodId === 'tumu') {
+            url.searchParams.delete('donem');
+          } else {
+            url.searchParams.set('donem', periodId);
+          }
+          window.history.replaceState({}, '', url.toString());
+        } catch {}
+      }
+    }
+
+    const params = new URLSearchParams(window.location.search);
+    const initial = params.get('donem') || 'tumu';
+    const validIds = new Set(buttons.map((b) => b.getAttribute('data-period-btn') || ''));
+    applyFilter(validIds.has(initial) ? initial : 'tumu', false);
+    if (visibleIds.length > 0) {
+      selectEvent(visibleIds[0], { scrollToList: false, panMap: false });
+    }
+
+    buttons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const id = btn.getAttribute('data-period-btn') || 'tumu';
+        applyFilter(id, true);
+      });
+    });
+
+    locButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const evId = btn.getAttribute('data-select-event');
+        if (evId) selectEvent(evId, { scrollToList: false, panMap: true });
+      });
+    });
+
+    prevBtn?.addEventListener('click', () => {
+      const idx = visibleIds.indexOf(activeEventId);
+      if (idx > 0) {
+        selectEvent(visibleIds[idx - 1], { scrollToList: true, panMap: true });
+      }
+    });
+
+    nextBtn?.addEventListener('click', () => {
+      const idx = visibleIds.indexOf(activeEventId);
+      if (idx >= 0 && idx < visibleIds.length - 1) {
+        selectEvent(visibleIds[idx + 1], { scrollToList: true, panMap: true });
+      }
+    });
+  })();
+</script>

@@ -1,0 +1,19 @@
+---
+interface Props {
+  title?: string;
+  label?: string;
+}
+
+const {
+  title = 'Farklı Yaklaşımlar / Rivayet Değerlendirmesi',
+  label,
+} = Astro.props;
+---
+
+<aside class="viewpoint-callout" aria-label={title}>
+  <h3 class="viewpoint-callout-title">{title}</h3>
+  {label && <p class="viewpoint-callout-meta">{label}</p>}
+  <div class="viewpoint-callout-body">
+    <slot />
+  </div>
+</aside>

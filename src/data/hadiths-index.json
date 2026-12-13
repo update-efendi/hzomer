@@ -1,0 +1,185 @@
+{
+  "generatedAt": "2026-12-13T13:56:55.533424+00:00",
+  "totalHadiths": 4107,
+  "byRole": {
+    "ravi": 618,
+    "bahsedilen": 3307,
+    "herIkisi": 182
+  },
+  "collections": [
+    {
+      "slug": "sahih-i-buhari",
+      "title": "Sahîh-i Buhârî",
+      "hasTurkish": true,
+      "count": 505,
+      "raviCount": 53,
+      "bahsedilenCount": 437,
+      "herIkisiCount": 15,
+      "sourceRepos": [
+        "fawazahmed0/hadith-api"
+      ]
+    },
+    {
+      "slug": "sahih-i-muslim",
+      "title": "Sahîh-i Müslim",
+      "hasTurkish": true,
+      "count": 340,
+      "raviCount": 37,
+      "bahsedilenCount": 295,
+      "herIkisiCount": 8,
+      "sourceRepos": [
+        "fawazahmed0/hadith-api"
+      ]
+    },
+    {
+      "slug": "sunen-i-ebu-davud",
+      "title": "Sünen-i Ebû Dâvûd",
+      "hasTurkish": true,
+      "count": 230,
+      "raviCount": 38,
+      "bahsedilenCount": 183,
+      "herIkisiCount": 9,
+      "sourceRepos": [
+        "fawazahmed0/hadith-api"
+      ]
+    },
+    {
+      "slug": "camiut-tirmizi",
+      "title": "Câmiu't-Tirmizî",
+      "hasTurkish": true,
+      "count": 301,
+      "raviCount": 37,
+      "bahsedilenCount": 244,
+      "herIkisiCount": 20,
+      "sourceRepos": [
+        "fawazahmed0/hadith-api"
+      ]
+    },
+    {
+      "slug": "sunen-i-nesai",
+      "title": "Sünen-i Nesâî",
+      "hasTurkish": true,
+      "count": 98,
+      "raviCount": 24,
+      "bahsedilenCount": 64,
+      "herIkisiCount": 10,
+      "sourceRepos": [
+        "03tekno/hadis-akademi",
+        "fawazahmed0/hadith-api"
+      ]
+    },
+    {
+      "slug": "sunen-i-ibn-mace",
+      "title": "Sünen-i İbn Mâce",
+      "hasTurkish": true,
+      "count": 174,
+      "raviCount": 40,
+      "bahsedilenCount": 126,
+      "herIkisiCount": 8,
+      "sourceRepos": [
+        "fawazahmed0/hadith-api"
+      ]
+    },
+    {
+      "slug": "muvatta",
+      "title": "Muvatta",
+      "hasTurkish": true,
+      "count": 235,
+      "raviCount": 35,
+      "bahsedilenCount": 189,
+      "herIkisiCount": 11,
+      "sourceRepos": [
+        "fawazahmed0/hadith-api"
+      ]
+    },
+    {
+      "slug": "riyazus-salihin",
+      "title": "Riyâzü's-Sâlihîn",
+      "hasTurkish": true,
+      "count": 56,
+      "raviCount": 21,
+      "bahsedilenCount": 34,
+      "herIkisiCount": 1,
+      "sourceRepos": [
+        "HasanEksi/Riyazus-Salihin-Veritabani-HadisKitaplari.com"
+      ]
+    },
+    {
+      "slug": "nevevi-kirk-hadis",
+      "title": "Nevevî Kırk Hadis",
+      "hasTurkish": true,
+      "count": 2,
+      "raviCount": 1,
+      "bahsedilenCount": 0,
+      "herIkisiCount": 1,
+      "sourceRepos": [
+        "fawazahmed0/hadith-api"
+      ]
+    },
+    {
+      "slug": "kutub-i-sitte-canan",
+      "title": "Kütüb-i Sitte Muhtasarı ve Rezîn",
+      "hasTurkish": true,
+      "count": 325,
+      "raviCount": 69,
+      "bahsedilenCount": 234,
+      "herIkisiCount": 22,
+      "sourceRepos": [
+        "03tekno/hadis-akademi"
+      ]
+    },
+    {
+      "slug": "musned-i-ahmed",
+      "title": "Müsned-i Ahmed b. Hanbel",
+      "hasTurkish": false,
+      "count": 1514,
+      "raviCount": 210,
+      "bahsedilenCount": 1236,
+      "herIkisiCount": 68,
+      "sourceRepos": [
+        "AhmedBaset/hadith-json",
+        "mhashim6/Open-Hadith-Data"
+      ]
+    },
+    {
+      "slug": "sunen-i-darimi",
+      "title": "Sünen-i Dârimî",
+      "hasTurkish": false,
+      "count": 327,
+      "raviCount": 53,
+      "bahsedilenCount": 265,
+      "herIkisiCount": 9,
+      "sourceRepos": [
+        "AhmedBaset/hadith-json",
+        "mhashim6/Open-Hadith-Data"
+      ]
+    }
+  ],
+  "sourceRepos": [
+    {
+      "name": "fawazahmed0/hadith-api",
+      "url": "https://github.com/fawazahmed0/hadith-api",
+      "description": "Kütüb-i Sitte, Muvatta ve Nevevî Kırk Hadis Türkçe ve Arapça eşleştirilmiş edisyonları"
+    },
+    {
+      "name": "HasanEksi/Riyazus-Salihin-Veritabani-HadisKitaplari.com",
+      "url": "https://github.com/HasanEksi/Riyazus-Salihin-Veritabani-HadisKitaplari.com",
+      "description": "Riyâzü's-Sâlihîn Türkçe ve Arapça paralel hadis veritabanı"
+    },
+    {
+      "name": "03tekno/hadis-akademi",
+      "url": "https://github.com/03tekno/hadis-akademi",
+      "description": "İbrâhim Canan Kütüb-i Sitte Muhtasarı, Sünen-i Nesâî ve Rezîn Türkçe hadis derlemesi"
+    },
+    {
+      "name": "AhmedBaset/hadith-json",
+      "url": "https://github.com/AhmedBaset/hadith-json",
+      "description": "Bölüm/kitâb üst verileri, Riyâzü's-Sâlihîn bâb eşleştirmeleri, Müsned-i Ahmed ve Sünen-i Dârimî Arapça metinleri"
+    },
+    {
+      "name": "mhashim6/Open-Hadith-Data",
+      "url": "https://github.com/mhashim6/Open-Hadith-Data",
+      "description": "Müsned-i Ahmed b. Hanbel ve Sünen-i Dârimî tam Arapça hadis külliyatı"
+    }
+  ]
+}

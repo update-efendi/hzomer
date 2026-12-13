@@ -1,0 +1,31 @@
+{
+  "bookSlug": "sallabi",
+  "bookTitle": "Hz. Ömer (r.a.): Hayatı, Şahsiyeti ve Dönemi",
+  "author": "Prof. Ali Muhammed Sallâbî",
+  "slug": "sam-misir-ve-libya-nin-fethi",
+  "title": "Şam, Mısır ve Libya'nın Fethi",
+  "chapterAuthor": "Prof. Ali Muhammed Sallâbî",
+  "wordCount": 8,
+  "readingMinutes": 1,
+  "html": "<h3 id=\"sam-mi-sir-ve-lib-ya-nin-fet-hi\">ŞAM, MI SIR VE LİB YA’NIN FET Hİ</h3>",
+  "toc": [
+    {
+      "id": "sam-mi-sir-ve-lib-ya-nin-fet-hi",
+      "text": "ŞAM, MI SIR VE LİB YA’NIN FET Hİ",
+      "level": 3
+    }
+  ],
+  "citation": {
+    "isnad": "Prof. Ali Muhammed Sallâbî, Hz. Ömer (r.a.): Hayatı, Şahsiyeti ve Dönemi, Dr. Mehmet Akbaş (Trc.) (Ravza Yayınları, 2006), \"Şam, Mısır ve Libya'nın Fethi\".",
+    "apa": "Prof. Ali Muhammed Sallâbî (2006). Şam, Mısır ve Libya'nın Fethi. İçinde Hz. Ömer (r.a.): Hayatı, Şahsiyeti ve Dönemi. Ravza Yayınları.",
+    "footnote": "Prof. Ali Muhammed Sallâbî, Hz. Ömer (r.a.): Hayatı, Şahsiyeti ve Dönemi, Dr. Mehmet Akbaş (Trc.), Ravza Yayınları, 2006, \"Şam, Mısır ve Libya'nın Fethi\"."
+  },
+  "prev": {
+    "slug": "irak-ve-dogu-daki-fetihlerden-cikan-dersler-ve-ibretler",
+    "title": "Irak ve Doğu'daki Fetihlerden Çıkan Dersler ve İbretler"
+  },
+  "next": {
+    "slug": "sam-fetihleri",
+    "title": "Şam Fetihleri"
+  }
+}

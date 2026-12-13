@@ -1,0 +1,923 @@
+{
+  "belgeler": [
+    {
+      "id": "risaletul-kaza",
+      "title": "Ebû Mûsâ el-Eş'arî'ye Yargı Mektubu (Risâletü'l-Kazâ)",
+      "date": "H. 17–21 / 638–642 M.",
+      "recipient": "Basra Valisi ve Kadısı Abdullah b. Kays (Ebû Mûsâ el-Eş'arî)",
+      "context": "Hz. Ömer'in yargı bağımsızlığı, ispat yükü, duruşmada eşitlik, sulh, içtihattan rücû ve kıyas metodolojisini özetleyen temel hukuk metni. İbn Şebbe, Beyhakî ve Dârekutnî kanalıyla aktarılmış; Sempozyum C.3 ve Sallâbî külliyatında yargı etiği ve muhakeme usulü açısından ayrıntılı şerh edilmiştir.",
+      "excerpt": [
+        "Rahmân ve Rahîm olan Allah'ın adıyla. Allah'ın kulu Mü'minlerin Emîri Ömer'den Abdullah b. Kays'a: Allah'ın selâmı üzerine olsun.",
+        "Yargılama, sağlam bir farz (farîza-i muhkeme) ve uyulması gereken bir sünnettir. Sana bir dâva getirildiğinde onu iyice anla; haklı ile haksız belli olunca kararını ver ve uygula. Zira icra edilmeyecek bir hakkı konuşmanın faydası yoktur.",
+        "Duruşmada taraflara verdiğin yer ve bakışlarında insanlara eşit davran ki, güçlü olan kendisini kayırabileceğin beklentisine kapılmasın, güçsüz de adaletinden ümit kesmesin.",
+        "Beyyine (delil getirmek) dâvacıya, yemin etmek ise inkâr edene düşer. Haramı helâl veya helâli haram kılmamak şartıyla Müslümanlar arasında sulh câizdir.",
+        "Dün verdiğin, sonra üzerinde düşünüp doğruya ulaştığın bir yargı kararı seni hakka dönmekten alıkoymasın. Zira hiçbir şey hakkı iptal edemez; hakka dönmek, bâtılda ısrar etmekten hayırlıdır.",
+        "Kur'ân ve Sünnette hükmü bulunmayan konularda emsal olayları araştır, benzerlikleri tespit edip kıyas yap; hakkaniyete ve Allah katında en sevimli olana en yakın hükmü ver. Mahkeme meclisinde öfkelenme ve taraflara karşı sabırsızlık gösterme."
+      ],
+      "sources": "Sempozyum C.3 (Yılmaz Fidan, 'Risâletü'l-Kazâ'); Sallâbî, Yargı Müessesesi; Temmâvî, Yargı Bağımsızlığı.",
+      "links": [
+        { "label": "Sempozyum C.3: Risâletü'l-Kazâ ve Hakimlik Etiği", "path": "/kutuphane/sempozyum-3/hz-omer-in-risaletu-l-kaza-adli-mektubundan-hareketle-islam-yarg/" },
+        { "label": "Sallâbî: Yargı Müessesesi", "path": "/kutuphane/sallabi/yargi-muessesesi/" },
+        { "label": "Ansiklopedi: Adalet ve Kaza Teşkilatı", "path": "/ansiklopedi/05-adalet-ve-kaza-teskilati/" }
+      ]
+    },
+    {
+      "id": "kudus-emanname",
+      "title": "Kudüs Emannamesi (İlya Ahitnamesi)",
+      "date": "H. 16–17 / 637–638 M.",
+      "recipient": "İlya (Kudüs) Halkı ve Patrik Sofronios",
+      "context": "Kudüs yöneticilerinin şehri bizzat halifeye teslim etme şartı üzerine Hz. Ömer'in Câbiye üzerinden Kudüs'e gelerek akdettiği tarihî emân belgesi. Taberî (Seyf b. Ömer rivayeti) ve Belâzürî'de yer alır; Sempozyum C.1 ve Balcı'nın diplomasi çalışmasında insan hakları ve zimmet hukuku bakımından tahlil edilmiştir.",
+      "excerpt": [
+        "Rahmân ve Rahîm olan Allah'ın adıyla! Bu, Allah'ın kulu Mü'minlerin Emîri Ömer tarafından İlya halkına verilen emandır:",
+        "Halife bu emanı onların canları, malları, kiliseleri, haçları, hastaları, sağlamları ve bütün dindaşları için vermiştir. Kiliseleri mesken edilmeyecek, yıkılmayacak; kiliselere, avlularına, haçlarına ve mallarına hiçbir şekilde zarar verilmeyecektir.",
+        "Dinlerinde hiçbir zorlama yapılmayacak ve onlardan hiçbiri inancından dolayı zarar görmeyecektir.",
+        "İlya halkı diğer şehir sakinleri gibi cizye ödemeyi ve Bizans askerî birliklerini şehirden çıkarmayı taahhüt eder. Şehri terk eden Bizanslıların canı ve malı güvenli bir yere ulaşıncaya kadar emniyet altındadır; İlya'da kalmak isteyenler ise halkla aynı şartlarda cizye öder.",
+        "Bu ahitnamedeki şartlar üzerine, cizyelerini ödedikleri ve sorumluluklarını yerine getirdikleri sürece Allah'ın ahdi, Resûlü'nün, halifelerin ve müminlerin zimmeti vardır."
+      ],
+      "sources": "Sempozyum C.1 (Mustafa Göregen, 'Kudüs'ün Fethi'); Balcı, Bizans İmparatorluğu ile İlişkiler; Nu'mânî, Suriye, Şam, Yermük ve Kudüs.",
+      "links": [
+        { "label": "Sempozyum C.1: Kudüs'ün Müslümanlar Tarafından Fethi", "path": "/kutuphane/sempozyum-1/hz-omer-doneminde-kudus-un-muslumanlar-tarafindan-fethi/" },
+        { "label": "Balcı: Bizans ile İlişkiler", "path": "/kutuphane/balci-diplomasi/ii-bolum-bizans-imparatorlugu-ile-iliskiler/" },
+        { "label": "Ansiklopedi: Gayrimüslimler ve Toplum", "path": "/ansiklopedi/10-gayrimuslimler-ve-toplum/" }
+      ]
+    },
+    {
+      "id": "ilk-hilafet-hutbesi",
+      "title": "İlk Hilâfet Hutbesi (Bey'at Sonrası Program Konuşması)",
+      "date": "23 Cemâziyelâhir H. 13 / 24 Ağustos 634 M.",
+      "recipient": "Medine Halkı (Mescid-i Nebevî)",
+      "context": "Hz. Ebû Bekir'in vefatı üzerine hilâfeti üstlenen Hz. Ömer'in Mescid-i Nebevî minberinde irat ettiği, yönetim anlayışını, istişareyi, liyakati ve idarî hesap verebilirliği özetleyen ilk program metni. Köse, Sallâbî ve Temmâvî'nin eserlerinde nakledilir.",
+      "excerpt": [
+        "Ben sizinle, siz de benimle imtihan edildiniz. İki arkadaşımdan (Resûlullah ve Hz. Ebû Bekir) sonra size halife oldum.",
+        "Burada hazır bulunanlarınızla bizzat görüşür, işlerimizi istişare ile değerlendiririz. Buradan uzakta bulunan beldelere ise kuvvetli ve güvenilir kimseleri yönetici tayin ederiz.",
+        "Her kim iyilik ve güzellikte bulunursa ona daha fazlasıyla mukabele ederiz; her kim de kötülük yapar veya zulme saparsa onu cezalandırırız. Allah bizi ve sizi bağışlasın."
+      ],
+      "sources": "Köse, Hz. Ömer (9. Hilafeti); Sallâbî, Ömer'in İdaresinin Dayandığı Temeller; Temmâvî, İslâm İdaresi.",
+      "links": [
+        { "label": "Köse: Hilafeti ve İlk Hutbe", "path": "/kutuphane/kose-hz-omer/9-hilafeti/" },
+        { "label": "Temmâvî: İslâm İdaresi ve Halife Seçimi", "path": "/kutuphane/temmavi-sistemler/ii-bolum-islam-idaresi-ve-halife-secimi/" },
+        { "label": "Ansiklopedi: Hilâfete Seçilmesi ve Yönetim", "path": "/ansiklopedi/04-hilafete-secilmesi-ve-yonetim/" }
+      ]
+    },
+    {
+      "id": "sad-kadisiye-sevad-talimatlari",
+      "title": "Sa'd b. Ebî Vakkâs'a Kadisiye ve Sevâd Talimatları",
+      "date": "H. 14–16 / 635–637 M.",
+      "recipient": "Irak Başkomutanı ve Valisi Sa'd b. Ebî Vakkâs",
+      "context": "Hz. Ömer'in Kâdisiye öncesi askerî-coğrafî keşif yazışmaları ile fetih sonrasında Irak'ın verimli Sevâd topraklarının ganimet olarak dağıtılmayıp kamu yararına haraca bağlanmasına dair emirlerini içerir.",
+      "excerpt": [
+        "Kâdisiye'ye vardığında bil ki orası Farsların câhiliye döneminden beri kapısıdır; verimli, yüksek köprü ve nehirlerle çevrili müstahkem bir mevkidir. Silahlı birliklerini su geçitlerine yerleştir ve belirlenen günde harekete geç.",
+        "Sevâd arazisi ve nehirleri hakkında yazdığın mektup bana ulaştı. Arazi ve nehirleri işleyicilerinin elinde bırak ki, bunlardan elde edilecek gelirler umum Müslümanların ve gelecek nesillerin maaşlarına (atâ) dahil olsun.",
+        "Eğer araziyi bugün hazır bulunanlar arasında taksim ederseniz, sizden sonra gelecek kuşaklara hiçbir şey kalmaz; oysa onlar da bu toprakların gelirinde hak sahibidir."
+      ],
+      "sources": "Temmâvî, Valiler ve İdarî Denetim; Sempozyum C.3 (Arif Atalay; Nasi Aslan); Sallâbî, Malî Müesseseler.",
+      "links": [
+        { "label": "Temmâvî: Valiler ve İdarî Denetim", "path": "/kutuphane/temmavi-sistemler/ii-bolum-2-fasil-valiler-ve-idari-denetim/" },
+        { "label": "Sempozyum C.3: Gâî Yorum Açısından Sevâd Arazisi", "path": "/kutuphane/sempozyum-3/gai-yorum-acisindan-hz-omer-in-sevad-arazisi-ile-ilgili-uygulama/" },
+        { "label": "Ansiklopedi: İktisat, Beytülmal ve Toprak", "path": "/ansiklopedi/07-iktisat-beytulmal-ve-toprak/" }
+      ]
+    },
+    {
+      "id": "amr-misir-mektuplari",
+      "title": "Amr b. Âs'a Mısır Seferi ve Yardım Sevkiyatı Mektupları",
+      "date": "H. 18–21 / 639–642 M.",
+      "recipient": "Mısır Fatihi ve Valisi Amr b. Âs",
+      "context": "Mısır'a giriş anındaki ihtiyat talimatı, Fustat'ın kuruluşunda deniz/nehir engelinden kaçınma direktifi ve Hicaz'daki Âmü'r-Ramâde kıtlığında Mısır'dan Medine'ye gıda sevkiyatı emirlerini kapsayan yazışmalar bütünü.",
+      "excerpt": [
+        "Mektubum sana Mısır topraklarına girmeden önce ulaşırsa geri dön; şayet Mısır sınırını geçmiş halde iken eline geçerse yoluna devam et ve Allah'tan yardım dile, arkandan takviye göndereceğim.",
+        "Müslümanları aramızda su bulunacak bir yerde iskân etme; konakladığınız yerde Medine ile aranıza nehir veya deniz girmesin (bu talimat üzerine İskenderiye yerine Fustat kuruldu).",
+        "Kıtlık yılında Medine'ye bir ucu Medine'de, diğer ucu Mısır'da olan kesintisiz yük kervanları ve Kızıldeniz üzerinden tahıl gemileri sevk et."
+      ],
+      "sources": "Sempozyum C.1 (Âdem Apak, 'Mısır'ı Fethi'); Balcı, Afrika ile İlişkiler; Sallâbî, Mısır ve Libya Fetihleri.",
+      "links": [
+        { "label": "Sempozyum C.1: Müslümanların Mısır'ı Fethi", "path": "/kutuphane/sempozyum-1/hz-omer-doneminde-muslumanlarin-misir-i-fethi/" },
+        { "label": "Balcı: Afrika ile İlişkiler", "path": "/kutuphane/balci-diplomasi/ii-bolum-afrika-ile-iliskiler/" },
+        { "label": "Sallâbî: Mısır ve Libya Fetihleri", "path": "/kutuphane/sallabi/misir-ve-li-bya-feti-hleri/" }
+      ]
+    },
+    {
+      "id": "altili-sura-talimati",
+      "title": "Altılı Şûrâ Talimatı ve Halife Seçim Usulü",
+      "date": "27–28 Zilhicce H. 23 / 4–5 Kasım 644 M.",
+      "recipient": "Altılı Şûrâ Heyeti (Osman, Ali, Talha, Zübeyr, Sa'd, Abdurrahman) ve Suheyb b. Sinân",
+      "context": "Suikast sonrası yaralı halde iken yerine tek bir isim tayin etmek yerine Resûlullah'ın kendilerinden razı olarak vefat ettiği altı sahabîden oluşan bir Şûrâ heyeti teşkil etmesi ve seçimin üç gün içinde tamamlanmasını emretmesi.",
+      "excerpt": [
+        "Bu işi, Resûlullah'ın kendilerinden razı olduğu şu altı kişiye bırakıyorum: Osman b. Affân, Ali b. Ebî Tâlib, Talha b. Ubeydullah, Zübeyr b. Avvâm, Sa'd b. Ebî Vakkâs ve Abdurrahman b. Avf.",
+        "Oğlum Abdullah sizinle istişarede bulunsun fakat halifelikte onun bir hakkı yoktur. Dördüncü güne girmeden aranızdan birini seçerek bu işi neticelendirin.",
+        "Ey Suheyb! Üç gün insanlara namazı sen kıldır ve bu heyeti bir evde topla. Eğer beş kişi bir zat üzerinde birleşir de biri muhalefet ederse veya dörde iki ayrılırlarsa Abdurrahman b. Avf'ın bulunduğu tarafı tercih edin; fitneye izin vermeyin."
+      ],
+      "sources": "Sallâbî, Ömer'in Son Günleri; Sempozyum C.3 (Hasan Türkmen, 'Şûrâ Meclisinin Meşruluğu'); Sempozyum C.2 (Adnan Demircan, 'Hz. Ömer Suikastı').",
+      "links": [
+        { "label": "Sallâbî: Ömer'in Son Günleri", "path": "/kutuphane/sallabi/omer-ra-in-son-gunleri/" },
+        { "label": "Sempozyum C.3: Şûrâ Meclisinin Meşruluğu", "path": "/kutuphane/sempozyum-3/vesayetci-anlayis-karsisinda-hz-omer-in-sura-meclisinin-bakillan/" },
+        { "label": "Ansiklopedi: Şehadeti ve Mirası", "path": "/ansiklopedi/14-sehadeti-ve-mirasi/" }
+      ]
+    }
+  ],
+  "kavramlar": [
+    {
+      "id": "faruk",
+      "term": "Fârûk",
+      "letter": "F",
+      "category": "Unvan & Nitelik",
+      "arabic": "الفاروق",
+      "definition": "Hak ile bâtılı birbirinden kesin biçimde ayıran. Müslüman olup Kâbe'de açıktan namaz kılınmasına vesile olmasından dolayı Hz. Ömer'e verilen unvan.",
+      "corpusNote": "Siyer ve biyografi kaynakları bu lakabın bizzat Hz. Peygamber tarafından veya Ehl-i Kitap/sahabe tarafından verildiğine dair rivayetleri değerlendirir.",
+      "links": [{ "label": "Köse: Kabilesi ve İslam Öncesi", "path": "/kutuphane/kose-hz-omer/1-2-kabilesi-ailesi-ve-islam-oncesi-hayati/" }]
+    },
+    {
+      "id": "emirul-muminin",
+      "term": "Emîrü'l-Mü'minîn",
+      "letter": "E",
+      "category": "Siyaset & İdare",
+      "arabic": "أمير المؤمنين",
+      "definition": "Müminlerin emîri / yöneticisi. \"Halîfetü Halîfeti Resûlillah\" ifadesinin uzaması sebebiyle Hz. Ömer döneminde ilk kez resmî devlet başkanlığı unvanı olarak kullanılmaya başlandı.",
+      "corpusNote": "Köse ve Sallâbî, unvanın İslâm anayasa tarihindeki kurucu niteliğini vurgular.",
+      "links": [{ "label": "Ansiklopedi: Hilâfete Seçilmesi ve Yönetim", "path": "/ansiklopedi/04-hilafete-secilmesi-ve-yonetim/" }]
+    },
+    {
+      "id": "sura",
+      "term": "Şûrâ",
+      "letter": "Ş",
+      "category": "Siyaset & İdare",
+      "arabic": "الشورى",
+      "definition": "Devlet kararlarının ve önemli fıkhî meselelerin muhacir ve ensarın ileri gelenleriyle müzakere edilerek karara bağlanması ilkesi. Sevâd arazisi, Kudüs seferi ve halife seçimi şûrâ ile kararlaştırıldı.",
+      "corpusNote": "Temmâvî ve Sempozyum C.1'de yasama-istişare meclisinin kurumsallaşması olarak incelenir.",
+      "links": [{ "label": "Sempozyum C.1: Hz. Ömer ve Şûrâ Anlayışı", "path": "/kutuphane/sempozyum-1/hz-omer-ve-sura-anlayisi/" }]
+    },
+    {
+      "id": "divan",
+      "term": "Dîvân (Dîvânü'l-Cünd)",
+      "letter": "D",
+      "category": "Devlet Teşkilatı",
+      "arabic": "الديوان",
+      "definition": "Askerî ve sivil hak sahiplerinin isimlerinin, kabilelerinin ve maaş (atâ) miktarlarının kaydedildiği resmî devlet defteri ve maliye dairesi.",
+      "corpusNote": "Sempozyum C.1'de (Mehmet Şimşir) Dîvân'ın Sâsânî/Bizans etkileri ile özgün İslâmî yapısı tartışılır.",
+      "links": [{ "label": "Sempozyum C.1: Dîvân Teşkilatı; Tecdid Mi İthal Mi?", "path": "/kutuphane/sempozyum-1/hz-omer-donemi-ve-oncesi-divan-teskilati-konusundaki-gelismeler/" }]
+    },
+    {
+      "id": "beytulmal",
+      "term": "Beytülmal",
+      "letter": "B",
+      "category": "Maliye & İktisat",
+      "arabic": "بيت المال",
+      "definition": "Devletin merkezî ve taşra hazinesi. Hz. Ömer döneminde müstakil bir kuruma dönüşmüş, gelir-gider kayıtları ve muhasebe görevlileri atanmıştır.",
+      "corpusNote": "Sallâbî ve Sempozyum C.1'de zekât, haraç, cizye ve fey kalemlerinin ayrı fasıllar halinde tutulduğu belirtilir.",
+      "links": [{ "label": "Ansiklopedi: İktisat, Beytülmal ve Toprak", "path": "/ansiklopedi/07-iktisat-beytulmal-ve-toprak/" }]
+    },
+    {
+      "id": "harac",
+      "term": "Haraç",
+      "letter": "H",
+      "category": "Maliye & İktisat",
+      "arabic": "الخراج",
+      "definition": "Fethedilen ve eski sahiplerinin elinde bırakılan verimli topraklardan alınan yıllık arazi vergisi. Sevâd arazisi uygulaması haraç sisteminin temelidir.",
+      "corpusNote": "Toprağın verimine, sulama biçimine ve ekilen ürüne göre âdil tarife (cerîb ölçüsü) uygulandı.",
+      "links": [
+        { "label": "Fayda: Sevâd, Suriye, el-Cezîre ve Mısır Haracı", "path": "/kutuphane/fayda-gayrimuslimler/ii-bolum-1-sevad-suriye-el-cezire-ve-misir-haraci/" },
+        { "label": "Sempozyum C.2: Tarım ve Toprak Sistemi", "path": "/kutuphane/sempozyum-2/hz-omer-doneminde-tarim-ve-toprak-sistemi/" }
+      ]
+    },
+    {
+      "id": "cizye",
+      "term": "Cizye",
+      "letter": "C",
+      "category": "Maliye & Hukuk",
+      "arabic": "الجزية",
+      "definition": "İslâm devleti himayesinde yaşayan gayrimüslim erkeklerden can, mal ve dinî özgürlük güvenliği ile askerlik muafiyeti karşılığında alınan vergi.",
+      "corpusNote": "Hz. Ömer kadınları, çocukları, din adamlarını, hastaları ve yoksul yaşlıları cizyeden muaf tuttu; muhtaçlara Beytülmal'den maaş bağladı.",
+      "links": [
+        { "label": "Fayda: Hz. Ömer Zamanında Cizye", "path": "/kutuphane/fayda-gayrimuslimler/iii-bolum-2-hz-omer-zamaninda-cizye-ve-diger-sartlar/" },
+        { "label": "Ansiklopedi: Gayrimüslimler ve Toplum", "path": "/ansiklopedi/10-gayrimuslimler-ve-toplum/" }
+      ]
+    },
+    {
+      "id": "fey",
+      "term": "Fey",
+      "letter": "F",
+      "category": "Maliye & İktisat",
+      "arabic": "الفيء",
+      "definition": "Savaşsız veya barış yoluyla elde edilen gelirler ile Hz. Ömer'in kamu mülkiyetinde bıraktığı fetih arazilerinin bütün Müslüman nesillere tahsis edilen geliri (Haşr Sûresi 7–10).",
+      "corpusNote": "Sevâd arazisinin dağıtılmamasında fey âyetleri temel delil olarak kullanılmıştır.",
+      "links": [{ "label": "Sempozyum C.3: Sevâd Arazisi Uygulaması", "path": "/kutuphane/sempozyum-3/gai-yorum-acisindan-hz-omer-in-sevad-arazisi-ile-ilgili-uygulama/" }]
+    },
+    {
+      "id": "sevad",
+      "term": "Sevâd (Sevâd Arazisi)",
+      "letter": "S",
+      "category": "Toprak & Hukuk",
+      "arabic": "السواد",
+      "definition": "Fırat ve Dicle havzasında ekili alanların ve hurmalıkların koyu yeşil görünümü sebebiyle Irak'ın verimli topraklarına verilen ad.",
+      "corpusNote": "Hz. Ömer bu toprakları askerlere dağıtmayıp devletleştirerek haraç sistemini kurdu.",
+      "links": [{ "label": "Sempozyum C.2: Yeni Fethedilen Toprak Rejimi", "path": "/kutuphane/sempozyum-2/hz-omer-in-yeni-fethedilen-topraklara-yonelik-uyguladigi-toprak/" }]
+    },
+    {
+      "id": "muellefe-i-kulub",
+      "term": "Müellefe-i Kulûb",
+      "letter": "M",
+      "category": "Fıkıh & İçtihat",
+      "arabic": "المؤلفة قلوبهم",
+      "definition": "Kalpleri İslâm'a ısındırılmak veya şerlerinden korunmak üzere zekâttan pay ayrılan kimseler. Hz. Ömer, İslâm'ın güçlenmesiyle illetin ortadan kalktığı gerekçesiyle bu tahsisatı durdurdu.",
+      "corpusNote": "Sempozyum C.3'te Hanefî mezhebinin illet-hüküm ilişkisi ve kamu otoritesinin yetkisi bağlamında ele alınır.",
+      "links": [{ "label": "Sempozyum C.3: Müellefe-i Kulûb Uygulaması", "path": "/kutuphane/sempozyum-3/hz-omer-in-muellefe-i-kulub-a-zekat-konusundaki-uygulamasi-ve-ha/" }]
+    },
+    {
+      "id": "zimmi",
+      "term": "Zimmî",
+      "letter": "Z",
+      "category": "Hukuk & Toplum",
+      "arabic": "الذمي",
+      "definition": "İslâm ülkesinin vatandaşlığı ve güvencesi (zimmet) altında yaşayan Ehl-i Kitap ve antlaşmalı gayrimüslim tebaa.",
+      "corpusNote": "Can, mal, mâbet dokunulmazlığı ve aile hukuku özerkliği Kudüs ve diğer şehir emannameleriyle güvence altına alındı.",
+      "links": [{ "label": "Sempozyum C.2: Hıristiyanlarla Münasebetler", "path": "/kutuphane/sempozyum-2/hz-omer-in-arap-yarimadasi-ve-cevresindeki-hiristiyanlarla-munas/" }]
+    },
+    {
+      "id": "hisbe",
+      "term": "Hisbe",
+      "letter": "H",
+      "category": "Devlet Teşkilatı",
+      "arabic": "الحسبة",
+      "definition": "Çarşı-pazar nizamını, ölçü-tartı doğruluğunu, fiyat istikrarını ve genel âdâbı denetleyen kamu kurumu.",
+      "corpusNote": "Hz. Ömer Medine çarşısının denetiminde Şifâ bint Abdullah'a da görev vermiştir.",
+      "links": [{ "label": "Sallâbî: Toplumsal Hayatı ve Hisbe Teşkilatı", "path": "/kutuphane/sallabi/omer-ra-in-toplumsal-hayati-ve-hi-sbe-teski-latina-onem-vermesi/" }]
+    },
+    {
+      "id": "istihlaf",
+      "term": "İstihlâf",
+      "letter": "İ",
+      "category": "Siyaset & İdare",
+      "arabic": "الاستخلاف",
+      "definition": "Görevdeki halifenin kendisinden sonraki yöneticiyi ashapla istişare ederek ümmetin bey'atına sunmak üzere aday göstermesi; Hz. Ebû Bekir'in Hz. Ömer'i önermesi.",
+      "corpusNote": "İstihlâfın geçerliliği ümmetin rızası ve genel bey'atla tamamlanmıştır.",
+      "links": [{ "label": "Sallâbî: Ebû Bekir'in Ömer'i Halife Tayin Etmesi", "path": "/kutuphane/sallabi/ebubeki-r-ra-in-omer-ra-i-hali-fe-tayi-n-etmesi-omer-ra-in-idare/" }]
+    },
+    {
+      "id": "ikta",
+      "term": "İktâ",
+      "letter": "İ",
+      "category": "Toprak & Maliye",
+      "arabic": "الإقطاع",
+      "definition": "Devletin sahipsiz veya işlenmeyen (mevât) arazileri tarıma kazandırmak şartıyla şahıslara tahsis etmesi. Hz. Ömer işlenmeyen iktâları üç yıl sonra geri alırdı.",
+      "corpusNote": "Sempozyum C.2'de tarım politikası içinde incelenir.",
+      "links": [{ "label": "Sempozyum C.2: Tarım ve Toprak Sistemi", "path": "/kutuphane/sempozyum-2/hz-omer-doneminde-tarim-ve-toprak-sistemi/" }]
+    },
+    {
+      "id": "emsar",
+      "term": "Emsâr",
+      "letter": "E",
+      "category": "Şehirleşme & İdare",
+      "arabic": "الأمصار",
+      "definition": "Fetih bölgelerinde askerî üs ve yeni medeniyet merkezi olarak sıfırdan planlanıp kurulan şehirler: Basra, Kûfe ve Fustat.",
+      "corpusNote": "Merkezde cami ve Dâru'l-İmâre, çevresinde kabile mahalleleri ve standart genişlikte sokak planıyla inşa edildi.",
+      "links": [{ "label": "Ansiklopedi: Şehirleşme, Bayındırlık ve Eğitim", "path": "/ansiklopedi/12-sehirlesme-bayindirlik-egitim/" }]
+    },
+    {
+      "id": "hicri-takvim",
+      "term": "Hicrî Takvim",
+      "letter": "H",
+      "category": "Kurumsallaşma",
+      "arabic": "التقويم الهجري",
+      "definition": "Hz. Peygamber'in Mekke'den Medine'ye hicret yılını başlangıç, Muharrem ayını yılbaşı kabul eden kamerî resmî devlet takvimi (H. 16–17).",
+      "corpusNote": "Ebû Mûsâ el-Eş'arî'nin yazışmalardaki tarih belirsizliği uyarısı üzerine şûrâ ile kararlaştırıldı.",
+      "links": [{ "label": "Sempozyum C.1: Evveliyyât-ı Ömer", "path": "/kutuphane/sempozyum-1/evveliyyatu-omer-ilk-defa-hz-omer-tarafindan-yapilan-dini-ve-sos/" }]
+    },
+    {
+      "id": "osur",
+      "term": "Öşür",
+      "letter": "Ö",
+      "category": "Maliye & İktisat",
+      "arabic": "العشر",
+      "definition": "Müslümanların sahip olduğu tarım arazilerinden sulama durumuna göre onda bir (%10) veya yirmide bir (%5) oranında alınan toprak zekâtı.",
+      "corpusNote": "Haraç arazisinin öşür arazisinden ayrımı Hz. Ömer döneminde netleşti.",
+      "links": [{ "label": "Sempozyum C.1: Hz. Ömer Döneminde Mâli Sistem", "path": "/kutuphane/sempozyum-1/hz-omer-doneminde-mali-sistem/" }]
+    },
+    {
+      "id": "usur",
+      "term": "Uşûr (Gümrük Vergisi)",
+      "letter": "U",
+      "category": "Maliye & İktisat",
+      "arabic": "العشور",
+      "definition": "Ülke sınırlarından geçen yerli ve yabancı tüccar mallarından mütekabiliyet esasına göre alınan gümrük vergisi (Müslümanlardan %2,5, zimmîlerden %5, harbîlerden %10).",
+      "corpusNote": "Hz. Ömer'in dış ticaret ve mütekabiliyet uygulamaları arasında yer alır.",
+      "links": [{ "label": "Sempozyum C.1: Hz. Ömer Döneminde Mâli Sistem", "path": "/kutuphane/sempozyum-1/hz-omer-doneminde-mali-sistem/" }]
+    },
+    {
+      "id": "makasid",
+      "term": "Makâsıd (Gâî Yorum)",
+      "letter": "M",
+      "category": "Fıkıh & İçtihat",
+      "arabic": "المقاصد",
+      "definition": "Şer'î hükümlerin lafzî görünümüyle birlikte dinin korumayı amaçladığı temel gayeleri (adalet, maslahat, nesil, mal ve kamu yararı) merkeze alan içtihat yaklaşımı.",
+      "corpusNote": "Sevâd arazisi, kıtlıkta haddin ertelenmesi ve müellefe-i kulûb kararları makâsıdçı yaklaşımın öncü örnekleri sayılır.",
+      "links": [{ "label": "Sempozyum C.3: Gâî Yorum Açısından Sevâd Arazisi", "path": "/kutuphane/sempozyum-3/gai-yorum-acisindan-hz-omer-in-sevad-arazisi-ile-ilgili-uygulama/" }]
+    },
+    {
+      "id": "istislah",
+      "term": "İstislâh (Mesâlih-i Mürsele)",
+      "letter": "İ",
+      "category": "Fıkıh & İçtihat",
+      "arabic": "الاستصلاح",
+      "definition": "Hakkında özel nass bulunmayan konularda toplumun genel yararını (maslahat) gözeterek hüküm üretme yöntemi.",
+      "corpusNote": "Hapishane inşası, dîvânların kurulması ve tarım topraklarının korunması istislâha dayanır.",
+      "links": [{ "label": "Ansiklopedi: Fıkıh, İçtihat ve İlim", "path": "/ansiklopedi/11-fikih-ictihat-ve-ilim/" }]
+    },
+    {
+      "id": "muvafakat",
+      "term": "Muvâfakât-ı Ömer",
+      "letter": "M",
+      "category": "Kur'an & Siyer",
+      "arabic": "موافقات عمر",
+      "definition": "Hz. Ömer'in çeşitli konularda dile getirdiği görüş ve temennilerin ardından aynı yönde Kur'an âyetlerinin nâzil olması (Bedir esirleri, Makâm-ı İbrâhim, Hicap, içki yasağı, münafık cenazesi vb.).",
+      "corpusNote": "Sempozyum C.3 ve Azimli rivayetlerin sıhhat ve kapsamını karşılaştırmalı biçimde inceler.",
+      "links": [
+        { "label": "Sempozyum C.3: Muvâfakât-ı Ömer", "path": "/kutuphane/sempozyum-3/muvafakat-i-omer/" },
+        { "label": "Azimli: Muvafakat-ı Ömer", "path": "/kutuphane/azimli-farkli-okumak/ii-bolum-muvafakat-i-omer/" }
+      ]
+    },
+    {
+      "id": "beyat",
+      "term": "Bey'at",
+      "letter": "B",
+      "category": "Siyaset & İdare",
+      "arabic": "البيعة",
+      "definition": "Müslümanların yöneticinin meşruiyetini kabul edip Kitap ve Sünnet üzere itaat sözleşmesi akdetmesi. Hâs bey'at (seçkinlerin istişaresi) ve âm bey'at (halkın onayı) aşamalarından oluşur.",
+      "corpusNote": "Temmâvî, bey'atı çağdaş toplumsal sözleşme ve meşruiyet ilkeleriyle mukayese eder.",
+      "links": [{ "label": "Temmâvî: İslâm İdaresi ve Halife Seçimi", "path": "/kutuphane/temmavi-sistemler/ii-bolum-islam-idaresi-ve-halife-secimi/" }]
+    },
+    {
+      "id": "eman",
+      "term": "Emân",
+      "letter": "E",
+      "category": "Diplomasi & Hukuk",
+      "arabic": "الأمان",
+      "definition": "Savaş hâlindeki bir topluluğa, elçiye veya şehre can, mal ve din dokunulmazlığı tanıyan bağlayıcı hukukî güvence.",
+      "corpusNote": "Balcı, elçilere tanınan dokunulmazlık ile Kudüs gibi şehir emanlarını diplomatik hukuk içinde inceler.",
+      "links": [{ "label": "Balcı: Savaş ve Barış Diplomasisinin İşleyişi", "path": "/kutuphane/balci-diplomasi/i-bolum-savas-ve-baris-diplomasisinin-isleyisi/" }]
+    },
+    {
+      "id": "sulh",
+      "term": "Sulh (Sulhen Fetih)",
+      "letter": "S",
+      "category": "Diplomasi & Hukuk",
+      "arabic": "الصلح",
+      "definition": "Savaşmaksızın karşılıklı antlaşma şartları (ahidnâme) belirlenerek şehir veya bölgenin İslâm yönetimine katılması. Şam, Kudüs, Hîre ve İskenderiye antlaşmaları başlıca örnekleridir.",
+      "corpusNote": "Sulh şartlarına riayet etmenin devletin bağlayıcı hukuku olduğu vurgulanır.",
+      "links": [{ "label": "Balcı: Barışa Yönelik Dış Politika", "path": "/kutuphane/balci-diplomasi/i-bolum-barisa-yonelik-dis-politika-uygulamalari/" }]
+    },
+    {
+      "id": "anveten-fetih",
+      "term": "Anveten Fetih",
+      "letter": "A",
+      "category": "Hukuk & Savaş",
+      "arabic": "عنوة",
+      "definition": "Bir yerin barış antlaşması olmaksızın fiilî savaş ve kuvvet yoluyla fethedilmesi. Sevâd toprakları anveten fethedildiği halde kamu yararı gereği taksim edilmeyip haraca bağlandı.",
+      "corpusNote": "Sempozyum C.1'de Mısır'ın anveten mi sulhen mi fethedildiğine dair klasik tartışmalar aktarılır.",
+      "links": [{ "label": "Sempozyum C.1: Müslümanların Mısır'ı Fethi", "path": "/kutuphane/sempozyum-1/hz-omer-doneminde-muslumanlarin-misir-i-fethi/" }]
+    },
+    {
+      "id": "berid",
+      "term": "Berîd (Haberleşme Ağı)",
+      "letter": "B",
+      "category": "Devlet Teşkilatı",
+      "arabic": "البريد",
+      "definition": "Başkent Medine ile cephe komutanları ve eyalet valileri arasında hızlı kurye ve resmî evrak iletişimini sağlayan posta teşkilatı.",
+      "corpusNote": "Hz. Ömer önemli kararlarda habercilerden ayrıntılı cephe raporu alırdı.",
+      "links": [{ "label": "Sempozyum C.2: Merkez-Taşra Münasebeti", "path": "/kutuphane/sempozyum-2/hz-omer-ve-merkez-tasra-munasebeti/" }]
+    },
+    {
+      "id": "kaza",
+      "term": "Kaza (Yargı Teşkilatı)",
+      "letter": "K",
+      "category": "Yargı & Hukuk",
+      "arabic": "القضاء",
+      "definition": "İhtilafların şer'î deliller, şahitlik ve yemin usulü çerçevesinde bağlayıcı hükme bağlanması. Hz. Ömer döneminde yürütmeden ayrılmış bağımsız bir müessese niteliği kazandı.",
+      "corpusNote": "Sempozyum C.1 (Mustafa Necati Barış) ve Sallâbî yargı teşkilatının kuruculuğunu inceler.",
+      "links": [{ "label": "Sempozyum C.1: Adlî Teşkilat", "path": "/kutuphane/sempozyum-1/hz-omer-doneminde-adli-teskilat/" }]
+    },
+    {
+      "id": "kadi",
+      "term": "Kadı",
+      "letter": "K",
+      "category": "Yargı & Hukuk",
+      "arabic": "القاضي",
+      "definition": "Hüküm vermekle görevli bağımsız hâkim. Hz. Ömer kadılara geçim kaygısından uzak kalmaları için Beytülmal'den yüksek maaş bağladı.",
+      "corpusNote": "Şüreyh el-Kâdî (Kûfe), Ebû Mûsâ el-Eş'arî (Basra) ve Ebû'd-Derdâ (Medine) önde gelen kadılardandır.",
+      "links": [{ "label": "Sallâbî: Yargı Müessesesi", "path": "/kutuphane/sallabi/yargi-muessesesi/" }]
+    },
+    {
+      "id": "tazir",
+      "term": "Ta'zîr",
+      "letter": "T",
+      "category": "Ceza Hukuku",
+      "arabic": "التعزير",
+      "definition": "Kur'an ve Sünnette miktarı sabit had veya kısas dışında kalan suçlarda hâkimin ve kamu otoritesinin ıslah ve caydırıcılık amacıyla takdir ettiği ceza.",
+      "corpusNote": "Sempozyum C.3'te (Sabri Erturhan) hapis cezası ve sürgün gibi ta'zîr uygulamaları incelenir.",
+      "links": [{ "label": "Sempozyum C.3: Ceza Hukukuna Dair Uygulamaları", "path": "/kutuphane/sempozyum-3/hz-omer-in-ceza-hukukuna-dair-bazi-uygulamalari/" }]
+    },
+    {
+      "id": "ata",
+      "term": "Atâ",
+      "letter": "A",
+      "category": "Maliye & Sosyal Devlet",
+      "arabic": "العطاء",
+      "definition": "Dîvân kayıtlarına göre askerlere, İslâm'a girişteki önceliğe (sâbıka), ailelere, yetimlere ve süt çocuklarına Beytülmal'den bağlanan düzenli yıllık maaş ve tahsisat.",
+      "corpusNote": "Sempozyum C.1'de sosyal devlet ve sosyal hizmet uygulamalarının çekirdeği olarak değerlendirilir.",
+      "links": [{ "label": "Sempozyum C.1: Sosyal Hizmet Uygulamaları", "path": "/kutuphane/sempozyum-1/hz-omer-in-devlet-yonetiminde-sosyal-hizmet-uygulamalari/" }]
+    },
+    {
+      "id": "humus",
+      "term": "Humus",
+      "letter": "H",
+      "category": "Maliye & İktisat",
+      "arabic": "الخُمس",
+      "definition": "Savaşta elde edilen menkul ganimetlerin beşte birlik (1/5) devlet payı (Enfâl Sûresi 41). Kadisiye ve Medâin ganimetlerinin humusu Medine'deki Beytülmal'e gönderilmiştir.",
+      "corpusNote": "Kalan 4/5 oranındaki menkul ganimet ise muharip askerler arasında dağıtılmıştır.",
+      "links": [{ "label": "Bursalı: Kadisiye Zaferi ve İran'ın Hazineleri", "path": "/kutuphane/bursali-adalet/kadisiye-zaferi-ve-iran-in-hazineleri/" }]
+    },
+    {
+      "id": "ases",
+      "term": "Ases (Gece Devriyesi)",
+      "letter": "A",
+      "category": "İç Güvenlik",
+      "arabic": "العسس",
+      "definition": "Şehirlerde asayişi sağlamak, yangın ve hırsızlıkları önlemek ve ihtiyaç sahiplerini tespit etmek amacıyla gece devriyesi gezen kolluk ve bizzat halifenin teftiş usulü.",
+      "corpusNote": "Sempozyum C.1'de (Metin Yılmaz) iç güvenliğin kurumsallaşması çerçevesinde ele alınır.",
+      "links": [{ "label": "Sempozyum C.1: İç Güvenliğin Temini", "path": "/kutuphane/sempozyum-1/hz-omer-donemi-ic-guvenligin-teminine-yonelik-kurumsallasma-tese/" }]
+    },
+    {
+      "id": "mezalim",
+      "term": "Mezâlim / Vali Teftişi",
+      "letter": "M",
+      "category": "Devlet Teşkilatı",
+      "arabic": "المظالم",
+      "definition": "Halkın vali ve memurlar hakkındaki şikâyetlerini doğrudan devlet başkanına iletmesi ve müfettişler (Muhammed b. Mesleme vb.) eliyle idarecilerin mal varlığı ve icraatlarının soruşturulması.",
+      "corpusNote": "Hac mevsimi, tüm eyalet halklarının halifeye doğrudan şikâyet sunabildiği yıllık denetim mekanizmasıydı.",
+      "links": [{ "label": "Sallâbî: Valilerin Kontrolü ve Hesaba Çekilmeleri", "path": "/kutuphane/sallabi/valilerin-kontrolu-ve-hesaba-cekilmeleri/" }]
+    },
+    {
+      "id": "vakif-semg",
+      "term": "Vakıf (Semğ Arazisi)",
+      "letter": "V",
+      "category": "Fıkıh & İktisat",
+      "arabic": "الوقف",
+      "definition": "Hz. Ömer'in Hayber'den payına düşen Semğ hurmalığını Hz. Peygamber'in \"aslı satılmamak, hibe edilmemek ve miras bırakılmamak, geliri infak edilmek\" tavsiyesiyle vakfetmesi.",
+      "corpusNote": "İslâm vakıf hukukunun ilk yazılı ve kurucu uygulamalarından biri olarak kabul edilir.",
+      "links": [{ "label": "Sempozyum C.1: Evveliyyât-ı Ömer", "path": "/kutuphane/sempozyum-1/evveliyyatu-omer-ilk-defa-hz-omer-tarafindan-yapilan-dini-ve-sos/" }]
+    },
+    {
+      "id": "cemul-kuran",
+      "term": "Cem'ü'l-Kur'ân",
+      "letter": "C",
+      "category": "Kur'an & İlim",
+      "arabic": "جمع القرآن",
+      "definition": "Yemâme Savaşı'nda hafız sahabilerin şehit düşmesi üzerine Hz. Ömer'in teklifiyle dağınık yazılı malzemelerin ve hafızlardaki metinlerin Hz. Ebû Bekir döneminde tek bir mushafta toplanması.",
+      "corpusNote": "Sempozyum C.3'te (Ömer Aslan) Kur'ân ilimlerine katkısı ayrıntılı incelenir.",
+      "links": [{ "label": "Sempozyum C.3: Kur'ân İlimlerinde Hz. Ömer", "path": "/kutuphane/sempozyum-3/kur-an-ilimlerinde-hz-omer/" }]
+    },
+    {
+      "id": "amur-ramade",
+      "term": "Âmü'r-Ramâde (Kıtlık Yılı)",
+      "letter": "A",
+      "category": "Sosyal Tarih",
+      "arabic": "عام الرمادة",
+      "definition": "H. 17–18 (638–639 M.) yıllarında Hicaz bölgesini vuran ve toprağın kuraklıktan kül rengine dönmesi sebebiyle bu adla anılan büyük kıtlık dönemi.",
+      "corpusNote": "Hz. Ömer bu dönemde et ve yağ yememiş, Mısır ve Şam'dan yardım getirmiş, zaruret sebebiyle hırsızlık haddini uygulamamıştır.",
+      "links": [{ "label": "Sempozyum C.2: Kıtlık (Âmü'r-Ramâde) Yılı", "path": "/kutuphane/sempozyum-2/hz-omer-ve-kitlik-amu-r-ramade-yili/" }]
+    },
+    {
+      "id": "surut-u-omeriyye",
+      "term": "Şurût-u Ömeriyye",
+      "letter": "Ş",
+      "category": "Hukuk & Tarih Yazıcılığı",
+      "arabic": "الشروط العمرية",
+      "definition": "Sonraki dönem fıkıh ve tarih literatüründe Hz. Ömer'e nispet edilen, zimmîlerin şehir içi statü ve yükümlülüklerini sıralayan düzenleme metinleri.",
+      "corpusNote": "Sempozyum C.2 ve Mustafa Fayda'nın eserinde bu metnin özgün Kudüs/Şam emannameleriyle farkı ve sonraki devirlerde geçirdiği tarihî dönüşüm tenkitli biçimde tahlil edilir.",
+      "links": [
+        { "label": "Fayda: Şurût-u Ömeriyye Değerlendirmesi", "path": "/kutuphane/fayda-gayrimuslimler/iii-bolum-3-cizye-diger-sartlar-ve-surut-u-omeriyye-degerlendirm/" },
+        { "label": "Sempozyum C.2: İslâm Tarihi Kaynaklarına Göre Şurût-u Ömeriyye", "path": "/kutuphane/sempozyum-2/islam-tarihi-kaynaklarina-gore-surut-u-omeriyye/" }
+      ]
+    },
+    {
+      "id": "kuran-rey-ictihat",
+      "term": "Re'y ve İçtihat",
+      "letter": "R",
+      "category": "Fıkıh & İçtihat",
+      "arabic": "الرأي والاجتهاد",
+      "definition": "Kitap ve Sünnette açık hükmü yer almayan meselelerde nasların ruhuna uygun biçimde akıl yürütme ve hukukî kanaat oluşturma.",
+      "corpusNote": "Sempozyum C.3'te Hz. Ömer'in re'y anlayışının Irak/Hanefî fıkıh ekolüne etkisi ele alınır.",
+      "links": [
+        { "label": "Sempozyum C.3: İctihatlarında Re'yin Rolü", "path": "/kutuphane/sempozyum-3/hz-omer-in-ictihatlarinda-re-yin-rolu/" },
+        { "label": "Sempozyum C.3: Hanefî Mezhebine Yansımaları", "path": "/kutuphane/sempozyum-3/hz-omer-in-fikih-anlayisinin-hanefi-mezhebine-yansimalari-haber/" }
+      ]
+    },
+    {
+      "id": "icma",
+      "term": "İcmâ (Sahabe İcmâı)",
+      "letter": "İ",
+      "category": "Fıkıh & İçtihat",
+      "arabic": "الإجماع",
+      "definition": "Halifenin önemli hukukî veya idarî meseleleri Medine'deki ashap müçtehitlerine danışarak ortak görüşe bağlaması; teravih cemaati ve Sevâd kararı gibi konularda kurumsallaşmıştır.",
+      "corpusNote": "Sallâbî ve Sempozyum C.3 şûrânın icmâa zemin hazırladığını vurgular.",
+      "links": [{ "label": "Sempozyum C.3: Hz. Ömer'in Fıkıh İlmindeki Yeri", "path": "/kutuphane/sempozyum-3/hz-omer-in-ra-fikih-ilmindeki-yeri/" }]
+    },
+    {
+      "id": "kiyas",
+      "term": "Kıyas",
+      "letter": "K",
+      "category": "Fıkıh & İçtihat",
+      "arabic": "القياس",
+      "definition": "Hükmü bilinen bir olaydan ortak illet sebebiyle hükmü açık olmayan benzer olaya hüküm aktarma metodu. Risâletü'l-Kazâ'da kadılara doğrudan tavsiye edilmiştir.",
+      "corpusNote": "Emsal arama ve hakkaniyete yaklaştırma ilkesiyle birlikte uygulanmıştır.",
+      "links": [{ "label": "Sempozyum C.3: Risâletü'l-Kazâ", "path": "/kutuphane/sempozyum-3/hz-omer-in-risaletu-l-kaza-adli-mektubundan-hareketle-islam-yarg/" }]
+    },
+    {
+      "id": "evveliyyat",
+      "term": "Evveliyyât-ı Ömer",
+      "letter": "E",
+      "category": "Kurumsallaşma",
+      "arabic": "أوليات عمر",
+      "definition": "İslâm tarihinde ilk kez Hz. Ömer tarafından başlatılan dinî, idarî, malî ve sosyal uygulamalar (Hicrî takvim, dîvân, beytülmal, emsâr şehirler, gece devriyesi, teravihin tek imamla kılınması vb.).",
+      "corpusNote": "Sempozyum C.1'de Mustafa Kılıç tarafından sistematik olarak sınıflandırılmıştır.",
+      "links": [{ "label": "Sempozyum C.1: Evveliyyâtu Ömer", "path": "/kutuphane/sempozyum-1/evveliyyatu-omer-ilk-defa-hz-omer-tarafindan-yapilan-dini-ve-sos/" }]
+    },
+    {
+      "id": "sefaret",
+      "term": "Sefâret",
+      "letter": "S",
+      "category": "Diplomasi",
+      "arabic": "السفارة",
+      "definition": "Câhiliye döneminde Kureyş'in dış ilişkilerinde ve kabileler arası hakemlikte Adîoğulları kabilesinin (özellikle Hz. Ömer'in) yürüttüğü elçilik görevi.",
+      "corpusNote": "Balcı, bu tecrübenin Hz. Ömer dönemindeki devletlerarası diplomasi birikimine temel oluşturduğunu belirtir.",
+      "links": [{ "label": "Balcı: Kurum Olarak Diplomasinin Doğuşu", "path": "/kutuphane/balci-diplomasi/giris-devam-kurum-olarak-diplomasinin-dogusu/" }]
+    },
+    {
+      "id": "kirtas",
+      "term": "Kırtâs Hadisesi",
+      "letter": "K",
+      "category": "Tarih & Rivayet",
+      "arabic": "حديث القرطاس",
+      "definition": "Hz. Peygamber'in vefatından önceki ağır hastalığı sırasında yazı malzemesi istemesi ve Hz. Ömer'in hastalığın şiddetinden dolayı O'nu yormamak ve vahyin tamamlandığını ifade etmek üzere \"Allah'ın Kitabı bize yeter\" demesi.",
+      "corpusNote": "Sempozyum C.2'de Sünnî ve Şiî tarih yazıcılığındaki farklı yorumları karşılaştırılır.",
+      "links": [{ "label": "Sempozyum C.2: Sünnî ve Şiî Kaynaklara Göre Kırtâs", "path": "/kutuphane/sempozyum-2/sunni-ve-sii-kaynaklarina-gore-hz-omer-ve-kirtas-olayi/" }]
+    },
+    {
+      "id": "kisas",
+      "term": "Kısas",
+      "letter": "K",
+      "category": "Ceza Hukuku",
+      "arabic": "القصاص",
+      "definition": "Kasten öldürme ve yaralama suçlarında suçlu ile mağdur arasındaki hukukî denkliği sağlayan ceza; Hz. Ömer toplu iştirak hâlinde öldürmede (Yemen olayı) tüm faillere kısas uygulanmasına hükmetti.",
+      "corpusNote": "Sempozyum C.3'te (Arif Atalay ve Sabri Erturhan) hukukî eşitlik ve kamu düzeni açısından incelenir.",
+      "links": [{ "label": "Sempozyum C.3: Ceza Hukukuna Dair Uygulamaları", "path": "/kutuphane/sempozyum-3/hz-omer-in-ceza-hukukuna-dair-bazi-uygulamalari/" }]
+    },
+    {
+      "id": "feraiz",
+      "term": "Ferâiz (Miras Paylaşımı)",
+      "letter": "F",
+      "category": "Fıkıh & İçtihat",
+      "arabic": "الفرائض",
+      "definition": "Miras hukukunda hisse oranlarının hesaplanması; Hz. Ömer avliye (avliyye) meselesi ile müşerrikiye (hımâriyye) davasında sahabe şûrâsı ile kalıcı içtihatlar geliştirmiştir.",
+      "corpusNote": "Sempozyum C.3'te mezheplere yansıyan fıkhî uygulamaları arasında zikredilir.",
+      "links": [{ "label": "Sempozyum C.3: Uygulamalarının Fıkhi Mezheplere Yansıması", "path": "/kutuphane/sempozyum-3/hz-omer-in-bazi-uygulamalarinin-fikhi-mezheplere-yansimasi/" }]
+    },
+    {
+      "id": "zekat-miskin",
+      "term": "Zekât ve Miskîn Açılımı",
+      "letter": "Z",
+      "category": "Maliye & Sosyal Devlet",
+      "arabic": "الزكاة والمسكين",
+      "definition": "Zekâtın sarf yerlerinden olan \"mesâkîn\" (miskinler) kavramının Hz. Ömer tarafından çalışamayacak durumda olan yaşlı ve muhtaç gayrimüslimleri de kapsayacak şekilde yorumlanması (Hîre ve Şam örnekleri).",
+      "corpusNote": "Sempozyum C.3'te (Ahmet Ekşi) sosyal güvenlik hukukunun erken örneği olarak ele alınır.",
+      "links": [{ "label": "Sempozyum C.3: Miskin Kavramıyla Zekât Açılımı", "path": "/kutuphane/sempozyum-3/hz-omer-in-miskin-kavramiyla-zekat-uygulamalarina-getirdigi-acil/" }]
+    },
+    {
+      "id": "durre",
+      "term": "Dürre (Kırbaç / İdarî İkaz)",
+      "letter": "D",
+      "category": "İç Güvenlik & İdare",
+      "arabic": "الدرة",
+      "definition": "Hz. Ömer'in çarşı denetimi ve günlük asayiş sırasında taşıdığı küçük kırbaç. Kaynaklarda \"Ömer'in dürresi, başkalarının kılıcından daha heybetlidir\" sözüyle sivil caydırıcılığın simgesi olarak anılır.",
+      "corpusNote": "Halkı incitmeden düzeni koruma ve taşkınlığı önleme aracı olarak vurgulanır.",
+      "links": [{ "label": "Sallâbî: Toplumsal Hayatı ve Hisbe Teşkilatı", "path": "/kutuphane/sallabi/omer-ra-in-toplumsal-hayati-ve-hi-sbe-teski-latina-onem-vermesi/" }]
+    },
+    {
+      "id": "teravih",
+      "term": "Teravih Cemaati",
+      "letter": "T",
+      "category": "İbadet & Kurumsallaşma",
+      "arabic": "التراويح",
+      "definition": "Ramazan gecelerinde mescitte dağınık gruplar hâlinde kılınan teravih namazının, Hz. Ömer'in emriyle Übey b. Kâ'b arkasında tek bir cemaat düzenine kavuşturulması.",
+      "corpusNote": "Hz. Ömer bu manzarayı gördüğünde \"Ne güzel bir bid'at (yenilik) oldu\" demiştir.",
+      "links": [{ "label": "Sempozyum C.3: Bid'atlere Karşı Tutumu", "path": "/kutuphane/sempozyum-3/hz-omer-in-bid-atlere-karsi-tutumu/" }]
+    },
+    {
+      "id": "hadis-tevsiki",
+      "term": "Hadis Rivayetinde Tevsîk",
+      "letter": "H",
+      "category": "Hadis & İlim",
+      "arabic": "التثبت في الرواية",
+      "definition": "Hz. Ömer'in hadis naklinde aceleci davranılmaması, bilhassa ahkâm rivayetlerinde şahit veya güçlü karine istemesi şeklindeki ilmî ve idarî ihtiyat politikası.",
+      "corpusNote": "Sempozyum C.3'te (Sema Tombul) bir devlet politikası olarak hadis rivayetleriyle ilgili tutumu incelenir.",
+      "links": [{ "label": "Sempozyum C.3: Hadis Rivayetleriyle İlgili Tutumu", "path": "/kutuphane/sempozyum-3/bir-devlet-politikasi-olarak-hz-omer-in-hadis-rivayetleriyle-ilg/" }]
+    }
+  ],
+  "sahsiyetler": [
+    {
+      "id": "hz-ebu-bekir",
+      "name": "Hz. Ebû Bekir (r.a.)",
+      "role": "Birinci Halife",
+      "group": "Halife / Şûra",
+      "lifespan": "573–634 M.",
+      "bio": "İlk halife ve Hz. Ömer'in en yakın dava arkadaşı. Sakîfe'de Hz. Ömer'in desteğiyle bey'at aldı; Ridde savaşlarında ve Kur'an'ın cem'inde onunla istişare etti; vefatından önce ashapla danışarak Hz. Ömer'i istihlâf etti.",
+      "links": [
+        { "label": "Sempozyum C.1: Hz. Ebu Bekir'in Hilafeti Zamanında", "path": "/kutuphane/sempozyum-1/hz-ebu-bekir-in-hilafeti-zamaninda-hz-omer/" },
+        { "label": "Sempozyum C.2: Râşid Halifelerle İlişkileri", "path": "/kutuphane/sempozyum-2/hz-omer-in-rasid-halifelerle-iliskilerine-dair-bazi-mulahazalar/" }
+      ]
+    },
+    {
+      "id": "hz-osman",
+      "name": "Hz. Osman b. Affân (r.a.)",
+      "role": "Şûrâ Üyesi ve Üçüncü Halife",
+      "group": "Halife / Şûra",
+      "lifespan": "574–656 M.",
+      "bio": "Hz. Ömer'in önemli kararlarında (Sevâd, Mısır seferi, divan tertibi) başvurduğu önde gelen istişare heyetindeydi. Altılı Şûrâ heyetinin ardından üçüncü halife seçildi.",
+      "links": [{ "label": "Sempozyum C.2: Râşid Halifelerle İlişkileri", "path": "/kutuphane/sempozyum-2/hz-omer-in-rasid-halifelerle-iliskilerine-dair-bazi-mulahazalar/" }]
+    },
+    {
+      "id": "hz-ali",
+      "name": "Hz. Ali b. Ebî Tâlib (r.a.)",
+      "role": "Başmüşavir, Şûrâ Üyesi ve Dördüncü Halife",
+      "group": "Halife / Şûra",
+      "lifespan": "600–661 M.",
+      "bio": "Hz. Ömer döneminin en yakın hukuk ve siyaset müşavirlerinden biri. Hicrî takvimin başlangıcı, Sevâd arazisi, karmaşık ceza ve miras davalarında onun görüşlerine sıkça başvuruldu; kızı Ümmü Külsûm ile evlenerek akrabalık kurdu.",
+      "links": [
+        { "label": "Sempozyum C.2: Ümmü Külsûm Evliliği ve Ömer Algısı", "path": "/kutuphane/sempozyum-2/hz-omer-in-ummu-kulsum-bt-ali-ile-evliligi-baglaminda-sii-imami/" },
+        { "label": "Sempozyum C.2: Râşid Halifelerle İlişkileri", "path": "/kutuphane/sempozyum-2/hz-omer-in-rasid-halifelerle-iliskilerine-dair-bazi-mulahazalar/" }
+      ]
+    },
+    {
+      "id": "ebu-ubeyde-b-cerrah",
+      "name": "Ebû Ubeyde b. Cerrâh (r.a.)",
+      "role": "Şam Cephesi Başkomutanı ve Valisi",
+      "group": "Komutan / Vali",
+      "lifespan": "583–639 M.",
+      "bio": "\"Ümmetin emîni\" unvanlı sahabi. Hz. Ömer tarafından Şam orduları başkomutanlığına getirildi; Dımaşk, Humus, Yermük, Halep ve Antakya fetihlerini yönetti. H. 18'de Amvâs vebasında vefat etti.",
+      "links": [{ "label": "Sempozyum C.2: Ebu Ubeyde b. El-Cerrah ile İlişkisi", "path": "/kutuphane/sempozyum-2/hz-omer-in-ebu-ubeyde-b-el-cerrah-ile-iliskisi/" }]
+    },
+    {
+      "id": "halid-b-velid",
+      "name": "Hâlid b. Velîd (r.a.)",
+      "role": "Askerî Komutan (Seyfullah)",
+      "group": "Komutan / Vali",
+      "lifespan": "592–642 M.",
+      "bio": "Irak ve Şam fetihlerinin öncü komutanı; Yermük ve Dımaşk zaferlerinde kilit rol oynadı. Hz. Ömer tarafından başkomutanlıktan alınması kaynaklarda idarî merkezîleşme ve itikat hassasiyetiyle açıklanır.",
+      "links": [
+        { "label": "Ağırakça: Hz. Hâlid İbnü'l-Velid'in Azli", "path": "/kutuphane/agirakca-hz-omer/ii-bolum-2-kisim-hz-halid-ibnu-l-velid-in-azli/" },
+        { "label": "Sempozyum C.2: Halid b. Velîd ile İlişkisi", "path": "/kutuphane/sempozyum-2/hz-omer-in-halid-b-velid-ile-ilisikisi/" }
+      ]
+    },
+    {
+      "id": "sad-b-ebi-vakkas",
+      "name": "Sa'd b. Ebî Vakkâs (r.a.)",
+      "role": "Irak Başkomutanı, Kûfe Kurucusu ve Şûrâ Üyesi",
+      "group": "Komutan / Vali",
+      "lifespan": "595–674 M.",
+      "bio": "Kâdisiye ve Medâin fatihi, Kûfe'nin kurucu valisi. Hz. Ömer'in Sevâd toprakları hakkındaki mektubunun muhatabı olup Altılı Şûrâ heyetinde yer aldı.",
+      "links": [{ "label": "Sallâbî: Kadisiye Meydan Savaşı", "path": "/kutuphane/sallabi/kadisiye-meydan-savasi/" }]
+    },
+    {
+      "id": "amr-b-as",
+      "name": "Amr b. Âs (r.a.)",
+      "role": "Filistin ve Mısır Fatihi / Valisi",
+      "group": "Komutan / Vali",
+      "lifespan": "580–664 M.",
+      "bio": "Ecnâdeyn, Yermük ve Kudüs kuşatmalarında öne çıktı; ardından Mısır'ı fethederek Fustat'ı kurdu. Amvâs vebasında birlikleri dağıtarak salgının durdurulmasında rol oynadı.",
+      "links": [{ "label": "Sempozyum C.1: Müslümanların Mısır'ı Fethi", "path": "/kutuphane/sempozyum-1/hz-omer-doneminde-muslumanlarin-misir-i-fethi/" }]
+    },
+    {
+      "id": "ebu-musa-el-esari",
+      "name": "Ebû Mûsâ el-Eş'arî (r.a.)",
+      "role": "Basra ve Kûfe Valisi / Kadı",
+      "group": "Komutan / Vali",
+      "lifespan": "602–662 M.",
+      "bio": "Basra valiliği sırasında Ahvaz ve İsfahan cephelerine destek verdi; resmî yazışmalarda tarih belirsizliğini bildirerek Hicrî takvimin kabulüne vesile oldu ve meşhur Risâletü'l-Kazâ mektubunu aldı.",
+      "links": [{ "label": "Sempozyum C.2: Ebû Mûsâ el-Eş'arî ile İlişkileri", "path": "/kutuphane/sempozyum-2/hz-omer-in-basra-valisi-ebu-musa-el-es-ari-ile-iliskileri/" }]
+    },
+    {
+      "id": "muaviye-b-ebi-sufyan",
+      "name": "Muâviye b. Ebî Süfyân (r.a.)",
+      "role": "Şam Valisi ve Kaysâriyye Fatihi",
+      "group": "Komutan / Vali",
+      "lifespan": "602–680 M.",
+      "bio": "Ağabeyi Yezîd'in Amvâs salgınında vefatının ardından Hz. Ömer tarafından Şam valiliğine atandı; Kaysâriyye'yi fethetti ve Suriye sınırlarını tahkim etti.",
+      "links": [{ "label": "Sempozyum C.1: Kaysâriyye'nin Fethi", "path": "/kutuphane/sempozyum-1/kaysariyye-nin-caesarea-maritima-caesarea-palestinae-fethi/" }]
+    },
+    {
+      "id": "abdurrahman-b-avf",
+      "name": "Abdurrahman b. Avf (r.a.)",
+      "role": "Şûrâ Üyesi ve Hakemi",
+      "group": "Halife / Şûra",
+      "lifespan": "580–652 M.",
+      "bio": "Hz. Ömer'in istişare meclisinin önde gelen üyesi ve Câbiye/Amvâs kararlarında yakın danışmanı. Altılı Şûrâ heyetinde kendi adaylığından çekilerek üç gün süren istişare sonunda Hz. Osman'ın seçimini yönetti.",
+      "links": [{ "label": "Sallâbî: Ömer'in Son Günleri", "path": "/kutuphane/sallabi/omer-ra-in-son-gunleri/" }]
+    },
+    {
+      "id": "zeyd-b-sabit",
+      "name": "Zeyd b. Sâbit (r.a.)",
+      "role": "Vahiy Kâtibi, Medine Müftüsü ve Dîvân Görevlisi",
+      "group": "Âlim / Kadı",
+      "lifespan": "611–665 M.",
+      "bio": "Hz. Ömer'in teklifiyle Kur'an'ı cem eden heyetin başkanlığını yaptı; hilâfet döneminde Medine'de fetva, feraiz (miras), kadılık vekilliği ve Dîvân tertibinde kilit görevler üstlendi.",
+      "links": [{ "label": "Sallâbî: İlme, Âlimlere ve Davetçilere Önem Vermesi", "path": "/kutuphane/sallabi/omer-ra-in-ilme-ali-mlere-ve-davetci-lere-onem-vermesi/" }]
+    },
+    {
+      "id": "abdullah-b-mesud",
+      "name": "Abdullah b. Mes'ûd (r.a.)",
+      "role": "Kûfe Muallimi, Kadısı ve Beytülmal Sorumlusu",
+      "group": "Âlim / Kadı",
+      "lifespan": "ö. 652 M.",
+      "bio": "Hz. Ömer tarafından Kûfe halkına Kur'an ve fıkıh öğretmek üzere gönderildi. Kûfe fıkıh okulunun (Irak ehli re'y geleneğinin) temellerini attı ve Hz. Ömer'in vefatını \"İslâm'ın sağlam kalesinin delinmesi\" sözleriyle andı.",
+      "links": [{ "label": "Sempozyum C.2: Hz. Ömer Suikastı", "path": "/kutuphane/sempozyum-2/hz-omer-suikasti/" }]
+    },
+    {
+      "id": "selman-i-farisi",
+      "name": "Selmân-ı Fârisî (r.a.)",
+      "role": "Medâin Valisi ve İran Cephesi Rehberi",
+      "group": "Komutan / Vali",
+      "lifespan": "ö. 656 M.",
+      "bio": "Irak fetihlerinde Sâsânî halkına İslâm'a davet elçiliği yaptı ve Medâin valiliğine getirildi. Zühdü ve adaletiyle Hz. Ömer'in değer verdiği sahabilerdendi.",
+      "links": [{ "label": "Balcı: İran (Sâsânî) ile İlişkiler", "path": "/kutuphane/balci-diplomasi/ii-bolum-iran-sasani-imparatorlugu-ile-iliskiler/" }]
+    },
+    {
+      "id": "huzeyfe-b-yeman",
+      "name": "Huzeyfe b. Yemân (r.a.)",
+      "role": "Nihâvend ve Azerbaycan Komutanı / Medâin Valisi",
+      "group": "Komutan / Vali",
+      "lifespan": "ö. 656 M.",
+      "bio": "Nu'mân b. Mukarrin'in şehadetinden sonra Nihâvend zaferini tamamladı, Azerbaycan antlaşmasını yürüttü ve Sevâd arazisinin mesahasını (ölçümünü) gerçekleştirdi.",
+      "links": [{ "label": "Sallâbî: Nihavent Savaşı", "path": "/kutuphane/sallabi/nihavent-savasi-fetihler-fetihi-h-21/" }]
+    },
+    {
+      "id": "numan-b-mukarrin",
+      "name": "Nu'mân b. Mukarrin (r.a.)",
+      "role": "Nihâvend Başkomutanı",
+      "group": "Komutan / Vali",
+      "lifespan": "ö. 642 M.",
+      "bio": "Kâdisiye elçilik heyetinde yer aldı; Hz. Ömer tarafından Fethü'l-Fütûh sayılan Nihâvend Muharebesi'nin başkomutanlığına atandı ve zafer günü şehit düştü.",
+      "links": [{ "label": "Nu'mânî: İran, Azerbaycan ve Horasan", "path": "/kutuphane/numani-hz-omer/ix-bolum-4-iran-azerbaycan-ve-horasan/" }]
+    },
+    {
+      "id": "ubey-b-kab",
+      "name": "Übey b. Kâ'b (r.a.)",
+      "role": "Seyyidü'l-Kurrâ, Şûrâ ve Fetva Âlimi",
+      "group": "Âlim / Kadı",
+      "lifespan": "ö. 649 M.",
+      "bio": "Kur'an ve kıraat alanındaki otoritesiyle Hz. Ömer'in Medine şûrâsında sürekli yer aldı; teravih namazının cemaatle kılınmasında imamlık görevini üstlendi ve Hz. Ömer ile aralarında meşhur fıkhî/kazâî davalaşma örneği yaşandı.",
+      "links": [{ "label": "Sallâbî: İlme ve Âlimlere Önem Vermesi", "path": "/kutuphane/sallabi/omer-ra-in-ilme-ali-mlere-ve-davetci-lere-onem-vermesi/" }]
+    },
+    {
+      "id": "sureyh-el-kadi",
+      "name": "Şüreyh el-Kâdî",
+      "role": "Kûfe Kadısı",
+      "group": "Âlim / Kadı",
+      "lifespan": "ö. 697 M.",
+      "bio": "Bir at alım-satım davasında Hz. Ömer'in aleyhine hüküm verecek kadar bağımsız davranması üzerine bizzat Hz. Ömer tarafından takdir edilerek Kûfe kadılığına tayin edildi.",
+      "links": [{ "label": "Temmâvî: Yargı Bağımsızlığı ve Haklar", "path": "/kutuphane/temmavi-sistemler/iii-bolum-3-4-fasil-yargi-bagimsizligi-ve-haklar/" }]
+    },
+    {
+      "id": "sifa-bint-abdullah",
+      "name": "Şifâ bint Abdullah (r.anha)",
+      "role": "Medine Çarşı Denetçisi (Hisbe)",
+      "group": "Hanım Sahabi",
+      "lifespan": "ö. yakl. 640 M.",
+      "bio": "Okuryazar ve feraset sahibi Adîoğulları hanım sahabisi. Hz. Ömer kendisinin görüşlerine büyük değer verir ve Medine çarşısının (hisbe) denetiminde görevlendirirdi.",
+      "links": [{ "label": "Sallâbî: Toplumsal Hayatı ve Hisbe Teşkilatı", "path": "/kutuphane/sallabi/omer-ra-in-toplumsal-hayati-ve-hi-sbe-teski-latina-onem-vermesi/" }]
+    },
+    {
+      "id": "atike-bint-zeyd",
+      "name": "Âtike bint Zeyd (r.anha)",
+      "role": "Hz. Ömer'in Eşi ve Şaire Sahabiye",
+      "group": "Hanım Sahabi",
+      "lifespan": "ö. 672 M.",
+      "bio": "Hz. Ömer ile evlenirken cemaatle namaz için mescide gitme şartını kabul ettirmiş ve sabah namazında mescitte bulunmuştur. Hz. Ömer'in şehadetinin ardından meşhur mersiyeyi söylemiştir.",
+      "links": [{ "label": "Sempozyum C.2: Eşleriyle İlişkileri", "path": "/kutuphane/sempozyum-2/hz-omer-in-esleriyle-iliskileri/" }]
+    },
+    {
+      "id": "hafsa-bint-omer",
+      "name": "Hafsa bint Ömer (r.anha)",
+      "role": "Hz. Ömer'in Kızı, Müminlerin Annesi",
+      "group": "Hanım Sahabi",
+      "lifespan": "605–665 M.",
+      "bio": "Resûlullah'ın eşi. Hz. Ebû Bekir döneminde cem edilen ilk Kur'an mushafı onun muhafazasına emanet edilmiş, babası Hz. Ömer aile içi ve kadınlarla ilgili fıkhî hükümlerde kendisine danışmıştır.",
+      "links": [{ "label": "Köse: Eşleri, Çocukları ve Vefatı", "path": "/kutuphane/kose-hz-omer/10-11-esleri-cocuklari-ve-vefati/" }]
+    },
+    {
+      "id": "patrik-sofronios",
+      "name": "Patrik Sofronios",
+      "role": "Kudüs Patriği",
+      "group": "Diplomatik Muhatap",
+      "lifespan": "560–638 M.",
+      "bio": "Kudüs kuşatması sırasında şehri bizzat Halife Hz. Ömer'e teslim etme talebinde bulunan ve Kudüs Emannamesi'nin muhatabı olan Bizans patriği.",
+      "links": [{ "label": "Sempozyum C.1: Kudüs'ün Müslümanlar Tarafından Fethi", "path": "/kutuphane/sempozyum-1/hz-omer-doneminde-kudus-un-muslumanlar-tarafindan-fethi/" }]
+    },
+    {
+      "id": "mukavkis",
+      "name": "Mukavkıs (Kyrus)",
+      "role": "Mısır Bizans Yöneticisi ve Patriği",
+      "group": "Diplomatik Muhatap",
+      "lifespan": "ö. 641/642 M.",
+      "bio": "Babilon Kalesi kuşatması ve İskenderiye müzakerelerinde Amr b. Âs ile barış görüşmeleri yürüten Mısır idarecisi.",
+      "links": [{ "label": "Balcı: Afrika ile İlişkiler", "path": "/kutuphane/balci-diplomasi/ii-bolum-afrika-ile-iliskiler/" }]
+    },
+    {
+      "id": "hurmuzan",
+      "name": "Hürmüzân",
+      "role": "Eski Sâsânî Ahvaz Valisi / Mühtedi Danışman",
+      "group": "Diplomatik Muhatap",
+      "lifespan": "ö. 644 M.",
+      "bio": "Tüster kuşatmasının ardından Medine'ye getirilerek Hz. Ömer tarafından affedilen ve İslâm'ı kabul ederek İran seferlerinde danışmanlık yapan Sâsânî komutanı. Suikast sonrası Ubeydullah b. Ömer tarafından itham edilerek öldürülmesi önemli fıkhî tartışmalara konu oldu.",
+      "links": [{ "label": "Sempozyum C.2: Ubeydullah b. Ömer'in Hayatı", "path": "/kutuphane/sempozyum-2/ubeydullah-b-omer-in-hayati-ve-siyasi-faaliyetleri/" }]
+    },
+    {
+      "id": "talha-b-ubeydullah",
+      "name": "Talha b. Ubeydullah (r.a.)",
+      "role": "Aşere-i Mübeşşere ve Şûrâ Üyesi",
+      "group": "Halife / Şûra",
+      "lifespan": "594–656 M.",
+      "bio": "Hz. Ebû Bekir'in istihlâf istişaresinde görüşü alınan ve Hz. Ömer tarafından kurulan Altılı Şûrâ heyetinde yer alan sahabi.",
+      "links": [{ "label": "Sallâbî: Ömer'in Son Günleri", "path": "/kutuphane/sallabi/omer-ra-in-son-gunleri/" }]
+    },
+    {
+      "id": "zubeyr-b-avvam",
+      "name": "Zübeyr b. Avvâm (r.a.)",
+      "role": "Komutan ve Altılı Şûrâ Üyesi",
+      "group": "Halife / Şûra",
+      "lifespan": "594–656 M.",
+      "bio": "Yermük Savaşı'nda ve Mısır'da Babilon Kalesi kuşatmasında takviye komutanı olarak kritik rol oynadı; Altılı Şûrâ heyetinin üyelerindendi.",
+      "links": [{ "label": "Sempozyum C.1: Müslümanların Mısır'ı Fethi", "path": "/kutuphane/sempozyum-1/hz-omer-doneminde-muslumanlarin-misir-i-fethi/" }]
+    },
+    {
+      "id": "musenna-b-harise",
+      "name": "Müsennâ b. Hârise eş-Şeybânî (r.a.)",
+      "role": "Irak Cephesi Komutanı",
+      "group": "Komutan / Vali",
+      "lifespan": "ö. 635 M.",
+      "bio": "Hz. Ebû Bekir'in son günlerinde Medine'ye gelerek Irak cephesine destek istedi; Köprü yenilgisinin ardından Büveyb Zaferi'ni kazandı ve Kâdisiye öncesi yaralarından dolayı vefat etti.",
+      "links": [{ "label": "Nu'mânî: Irak Fetihleri ve Büveyb", "path": "/kutuphane/numani-hz-omer/vii-viii-bolum-irak-fetihleri-ve-buveyb/" }]
+    },
+    {
+      "id": "utbe-b-gazvan",
+      "name": "Utbe b. Gazvân (r.a.)",
+      "role": "Basra Kurucusu ve İlk Valisi",
+      "group": "Komutan / Vali",
+      "lifespan": "584–638 M.",
+      "bio": "Hz. Ömer'in emriyle Übülle'yi alarak Basra ordugâh şehrini (emsâr) kuran ilk muhacirlerden sahabi komutan.",
+      "links": [{ "label": "Sempozyum C.2: Bir Şehir Kurucusu Hz. Ömer", "path": "/kutuphane/sempozyum-2/bir-sehir-kurucusu-ve-bayindirlik-faaliyetleri-yonuyle-hz-omer/" }]
+    },
+    {
+      "id": "iyaz-b-ganm",
+      "name": "Iyâz b. Ganm (r.a.)",
+      "role": "el-Cezîre Fatihi",
+      "group": "Komutan / Vali",
+      "lifespan": "ö. 641 M.",
+      "bio": "Kuzey Suriye'de Menbic fethinin ardından el-Cezîre (Rakka, Ruha, Harran, Nusaybin) bölgesini sulh antlaşmalarıyla İslâm yönetimine katan komutan.",
+      "links": [{ "label": "Sempozyum C.1: El-Cezire Futuhatı", "path": "/kutuphane/sempozyum-1/hz-omer-doneminde-13-23-634-644-anadolu-fetihlerine-giden-yolda/" }]
+    },
+    {
+      "id": "kaka-b-amr",
+      "name": "Ka'kâ b. Amr et-Temîmî",
+      "role": "Kâdisiye, Celûlâ ve Hulvân Komutanı",
+      "group": "Komutan / Vali",
+      "lifespan": "ö. yakl. 660 M.",
+      "bio": "Yermük'ten Irak cephesine gönderilen takviye birliklerinin komutanı; Kâdisiye, Celûlâ ve Hulvân fetihlerinde gösterdiği üstün cesaretle tanındı.",
+      "links": [{ "label": "Ağırakça: Hilâfet Dönemi 1. Kısım", "path": "/kutuphane/agirakca-hz-omer/ii-bolum-hz-omer-in-hilafet-donemi-1-kisim/" }]
+    },
+    {
+      "id": "abdullah-b-omer",
+      "name": "Abdullah b. Ömer (r.a.)",
+      "role": "Fakih Sahabi ve Şûrâ Danışmanı",
+      "group": "Âlim / Kadı",
+      "lifespan": "614–693 M.",
+      "bio": "Hz. Ömer'in büyük oğlu ve Sünnet'e sıkı bağlılığıyla tanınan önde gelen fakih ve muhaddis. Babası tarafından Altılı Şûrâ'ya oy hakkı olmaksızın sadece danışman sıfatıyla dahil edildi.",
+      "links": [{ "label": "Köse: Eşleri, Çocukları ve Vefatı", "path": "/kutuphane/kose-hz-omer/10-11-esleri-cocuklari-ve-vefati/" }]
+    },
+    {
+      "id": "suheyb-b-sinan",
+      "name": "Suheyb b. Sinân er-Rûmî (r.a.)",
+      "role": "Geçici İmamet Vekili",
+      "group": "Halife / Şûra",
+      "lifespan": "587–659 M.",
+      "bio": "Şûrâ seçim süreci boyunca üç gün Mescid-i Nebevî'de cemaate namaz kıldırmakla görevlendirilen ve Hz. Ömer'in cenaze namazını kıldıran sahabi.",
+      "links": [{ "label": "Sempozyum C.2: Hz. Ömer Suikastı", "path": "/kutuphane/sempozyum-2/hz-omer-suikasti/" }]
+    },
+    {
+      "id": "bilal-b-rebah",
+      "name": "Bilâl b. Rebâh (r.a.)",
+      "role": "Müezzin ve Şam Cephesi Gönüllüsü",
+      "group": "Âlim / Kadı",
+      "lifespan": "580–641 M.",
+      "bio": "Kudüs ve Câbiye ziyaretinde Hz. Ömer'in ricasıyla ezan okuyarak bütün sahabeyi duygulandıran, Sevâd arazisi müzakeresinde görüş bildiren sahabi.",
+      "links": [{ "label": "Sallâbî: Şam Fetihleri", "path": "/kutuphane/sallabi/sam-fetihleri/" }]
+    }
+  ]
+}
